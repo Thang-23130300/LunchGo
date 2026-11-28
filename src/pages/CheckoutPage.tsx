@@ -320,7 +320,7 @@ function OrderResult({ order, menuHref }: OrderResultProps) {
           </div>
 
           <div className="order-result__actions">
-            <Link to={`/orders/${order.orderId}`} className="order-result__view-btn">
+            <Link to={`/orders/${encodeURIComponent(order.orderId)}`} state={{ fromMenu: menuHref }} className="order-result__view-btn">
               Xem đơn hàng
             </Link>
             <Link to={menuHref} className="order-result__menu-btn">
@@ -330,7 +330,7 @@ function OrderResult({ order, menuHref }: OrderResultProps) {
 
           <p className="order-result__hint">
             Đơn hàng đã được lưu và có thể xem lại tại{' '}
-            <Link to="/orders">Lịch sử mua hàng</Link>.
+            <Link to="/orders" state={{ fromMenu: menuHref }}>Lịch sử mua hàng</Link>.
           </p>
         </div>
       </div>

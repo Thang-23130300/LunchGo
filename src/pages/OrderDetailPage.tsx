@@ -1,5 +1,5 @@
 import { useCallback, useRef, useState } from 'react'
-import { Link, useParams } from 'react-router'
+import { Link, useOutletContext, useParams } from 'react-router'
 import { useAppSelector } from '@/app/hooks'
 import { usePageTitle } from '@/app/usePageTitle'
 import { selectCurrentUserId } from '@/features/auth/authSlice'
@@ -89,6 +89,11 @@ function ConfirmDialog({
 function OrderDetailPage() {
   const { orderId } = useParams<{ orderId: string }>()
   const currentUserId = useAppSelector(selectCurrentUserId)
+  return <OrderDetails key={`${currentUserId}:${orderId}`} orderId={orderId} currentUserId={currentUserId} />
+}
+
+function OrderDetails({ orderId, currentUserId }: { orderId: string | undefined; currentUserId: number | null }) {
+  const menuHref = useOutletContext<string>()
 
   // Đọc từ LocalStorage; dùng state để re-render khi cập nhật
   const [order, setOrder] = useState<Order | null>(() => {
@@ -121,7 +126,7 @@ function OrderDetailPage() {
         <div className="order-detail__not-found">
           <h1>Không tìm thấy đơn hàng</h1>
           <p>Mã đơn không tồn tại hoặc đã bị xóa.</p>
-          <Link to="/orders" className="site-button site-button--primary" style={{ marginTop: 8 }}>
+          <Link to="/orders" state={{ fromMenu: menuHref }} className="site-button site-button--primary" style={{ marginTop: 8 }}>
             Về lịch sử mua hàng
           </Link>
         </div>
@@ -137,7 +142,7 @@ function OrderDetailPage() {
         <div className="order-detail__not-found">
           <h1>Không có quyền xem đơn hàng này</h1>
           <p>Đơn hàng không thuộc tài khoản đang đăng nhập.</p>
-          <Link to="/orders" className="site-button site-button--primary" style={{ marginTop: 8 }}>
+          <Link to="/orders" state={{ fromMenu: menuHref }} className="site-button site-button--primary" style={{ marginTop: 8 }}>
             Về lịch sử mua hàng
           </Link>
         </div>
@@ -251,7 +256,7 @@ function OrderDetailPage() {
             </div>
           </div>
 
-          <Link to="/orders" className="order-detail__back">
+          <Link to="/orders" state={{ fromMenu: menuHref }} className="order-detail__back">
             ← Quay về lịch sử mua hàng
           </Link>
         </div>
@@ -300,7 +305,8 @@ function OrderDetailPage() {
                 {order.items.map((item) => (
                   <Link
                     key={item.productId}
-                    to={`/product/${item.productId}`}
+                    to={`/product/${encodeURIComponent(item.productId)}`}
+                    state={{ fromMenu: menuHref }}
                     className="order-detail__action-btn order-detail__action-btn--review"
                   >
                     Đánh giá: {item.productName}

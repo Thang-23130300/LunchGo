@@ -14,8 +14,16 @@ import AccountProfilePage from '@/pages/AccountProfilePage'
 import OrdersPage from '@/pages/OrdersPage'
 import OrderDetailPage from '@/pages/OrderDetailPage'
 import FavoritesPage from '@/pages/FavoritesPage'
+import RequireAuth from '@/components/layouts/RequireAuth'
+import { initializeAuthSession } from './authInitialization'
+import { selectIsAuthenticated } from '@/features/auth/authSlice'
 
 const catalogLoader = createCatalogLoader(store)
+
+async function accountCatalogLoader() {
+  await initializeAuthSession()
+  return selectIsAuthenticated(store.getState()) ? catalogLoader() : null
+}
 
 function AccountSectionRedirect({ to }: { to: string }) {
   const { search, hash } = useLocation()
@@ -27,13 +35,7 @@ const router = createBrowserRouter(
   createRoutesFromElements(
     <Route
       element={<CustomerLayout />}
-      hydrateFallbackElement={
-        <main className="site-shell">
-          <div className="page-content page-content--inner" aria-busy="true">
-            <p role="status">Đang tải dữ liệu LunchGo...</p>
-          </div>
-        </main>
-      }
+      hydrateFallbackElement={<CustomerLayout loading />}
     >
       <Route index element={<HomePage />} loader={catalogLoader} />
       <Route path="menu" element={<MenuPage />} loader={catalogLoader} />
@@ -41,14 +43,16 @@ const router = createBrowserRouter(
       <Route path="cart" element={<CartPage />} loader={catalogLoader} />
       <Route path="checkout" element={<CheckoutPage />} loader={catalogLoader} />
       <Route path="login" element={<LoginPage />} />
-      <Route path="account" element={<AccountLayout />}>
-        <Route index element={<AccountProfilePage />} />
-        <Route path="orders" element={<AccountSectionRedirect to="/orders" />} />
-        <Route path="favorites" element={<AccountSectionRedirect to="/favorites" />} />
+      <Route element={<RequireAuth />} loader={initializeAuthSession}>
+        <Route path="account" element={<AccountLayout />}>
+          <Route index element={<AccountProfilePage />} />
+          <Route path="orders" element={<AccountSectionRedirect to="/orders" />} />
+          <Route path="favorites" element={<AccountSectionRedirect to="/favorites" />} />
+        </Route>
+        <Route path="orders" element={<OrdersPage />} />
+        <Route path="orders/:orderId" element={<OrderDetailPage />} />
+        <Route path="favorites" element={<FavoritesPage />} loader={accountCatalogLoader} />
       </Route>
-      <Route path="orders" element={<OrdersPage />} />
-      <Route path="orders/:orderId" element={<OrderDetailPage />} />
-      <Route path="favorites" element={<FavoritesPage />} loader={catalogLoader} />
       <Route path="*" element={<NotFoundPage />} loader={catalogLoader} />
     </Route>,
   ),
