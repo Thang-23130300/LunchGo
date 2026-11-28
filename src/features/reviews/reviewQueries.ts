@@ -35,10 +35,12 @@ export function hasReviewedOrder(
 export function getReviewableOrders(
   userId: number,
   productId: string,
-  reviews: readonly Review[] = loadReviews()
+  reviews: readonly Review[] = loadReviews(),
+  orders: readonly Order[] = getCompletedOrdersByUser(userId),
 ): Order[] {
-  return getCompletedOrdersByUser(userId).filter(
+  return orders.filter(
     (order) =>
+      order.userId === userId && order.status === 'completed' &&
       order.items.some(
         (item) => item.productId === productId
       ) &&

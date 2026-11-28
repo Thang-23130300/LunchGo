@@ -1,5 +1,6 @@
 
-import { useSyncExternalStore } from 'react'
+import { useMemo, useSyncExternalStore } from 'react'
+import type { Favorite } from '@/models'
 import { useLocation, useNavigate, useOutletContext } from 'react-router'
 import { buildLoginHref } from '@/features/auth/loginForm'
 import { useAppSelector } from '@/app/hooks'
@@ -32,6 +33,8 @@ export function useFavorites() {
     subscribeFavorites,
     () => getFavorites(activeUserId),
   )
+  const favorites = useMemo<Favorite[]>(() => activeUserId === null ? [] :
+    favoriteIds.map((productId) => ({ userId: activeUserId, productId })), [activeUserId, favoriteIds])
 
   function isFavorite(productId: string): boolean {
     return favoriteIds.includes(productId)
@@ -58,6 +61,7 @@ export function useFavorites() {
   }
 
   return {
+    favorites,
     favoriteIds,
     isFavorite,
     toggleFavorite,

@@ -1,13 +1,13 @@
 # LunchGo
 
-LunchGo V1.0 là dự án web đồ ăn trưa. Kiến trúc tuần 1 chốt tại L08: React + fake API + dữ liệu local, chỉ public-user, không làm Admin.
+LunchGo V1.0 là dự án web đồ ăn trưa, dùng React, JSON Server cho Dataset V1, DummyJSON Authentication và LocalStorage cho dữ liệu của người dùng. Dự án không có trang Admin hoặc đăng ký tài khoản thật.
 
 ## Công nghệ
 
 - Frontend: ReactJS, TypeScript/TSX, Node.js, Redux, Hooks và Props/State.
 - Giao diện: Bootstrap, SCSS, HTML5/CSS3.
-- Dữ liệu demo: catalog `lunchgo-week1-v1` gồm 20 món seed dùng chung cho thực đơn và chi tiết. Các client TheMealDB và DummyJSON Recipes phục vụ việc nhập dữ liệu. Giá demo dùng VND.
-- Redux giữ state giỏ hàng. LocalStorage lưu giỏ và cache catalog theo trình duyệt và origin. Link chia sẻ mang đường dẫn và query, còn mỗi máy chạy cùng phiên bản catalog để đối chiếu kết quả.
+- Catalog hiện tại: Dataset V1 gồm 48 sản phẩm và 10 danh mục trong `db.json`, dùng chung cho Home, Menu, chi tiết và giỏ hàng. Giá dùng VND; các client/seed tuần 1 được giữ để tương thích phần cũ.
+- Redux quản lý catalog, giỏ hàng và phiên đăng nhập. LocalStorage lưu token, giỏ, hồ sơ bổ sung, yêu thích, đơn hàng và đánh giá theo quy ước L07 bên dưới. URL giữ trạng thái tìm kiếm, bộ lọc và phân trang.
 
 L02 sử dụng Vite để khởi tạo React/TypeScript; L05 sử dụng React Router `8.5.1` để điều hướng. L06 dùng Redux Toolkit `2.13.0`, React Redux `9.3.1`, Bootstrap `5.3.8` và Sass `1.107.1`. Không tự thêm backend hoặc dùng Supabase/MockAPI khi chưa được giảng viên cho phép.
 
@@ -54,12 +54,11 @@ Kiểm tra và build:
 
 ```sh
 npm run lint
-npm test
 npm run build
 npm run preview
 ```
 
-`npm ci` cài theo `package-lock.json`. `npm test` kiểm tra lưu giỏ, cache, loader catalog và tổng tiền dùng chung. `build` kiểm tra TypeScript trước khi xuất vào `dist/`. `preview` chạy bản build tại URL được in trong terminal.
+`npm ci` cài theo `package-lock.json`. `build` kiểm tra TypeScript trước khi xuất vào `dist/`. `preview` chạy bản build tại URL được in trong terminal. Các kịch bản kiểm thử chỉ chạy ở local, không commit vào repository theo quy ước nhóm; lệnh `npm test` hiện chỉ gọi Node test runner, không thay thế kiểm thử luồng trình duyệt nếu không có file test.
 
 ### API dữ liệu mẫu
 
@@ -211,7 +210,7 @@ Người dùng có thể sửa số điện thoại và địa chỉ mặc đị
 
 Hàm dùng chung tại `src/features/account/accountProfile.ts`: `getAccountContact(user)`, `loadProfileExtras(userId)`, `saveProfileExtras(userId, values)`, `formatUserAddress(address)` và `validateProfileExtras(values)`. Điện thoại chấp nhận định dạng quốc tế, 7–15 chữ số; địa chỉ tối đa 500 ký tự. Hai trường là tùy chọn. Các module sau có thể dùng `getAccountContact` để lấy dữ liệu API kết hợp thông tin bổ sung theo tài khoản.
 
-Sidebar và menu tài khoản trên Header liên kết Hồ sơ, Đơn hàng, Yêu thích và Đăng xuất. Các route tài khoản đều chờ khôi phục phiên trước khi quyết định chuyển sang Login, giữ đường dẫn đích và query/hash. Theo phạm vi L04 đã chọn, `/account/orders` và `/account/favorites` chỉ hiển thị trang cùng trạng thái trống và nút mở thực đơn; lịch sử đơn hàng và lưu yêu thích sẽ được nối ở bước sau. Không thêm đơn hàng hoặc món yêu thích mẫu.
+Sidebar và menu tài khoản trên Header liên kết Hồ sơ, Đơn hàng, Yêu thích và Đăng xuất. Các route tài khoản đều chờ khôi phục phiên trước khi quyết định chuyển sang Login, giữ đường dẫn đích và query/hash. Hai trang trống ban đầu của L04 đã được nối với chức năng thật: `/account/orders` chuyển về `/orders`, `/account/favorites` chuyển về `/favorites`; quy tắc dữ liệu theo tài khoản được mô tả ở L07.
 
 ### L05 — Header và Footer dùng chung
 
@@ -230,6 +229,29 @@ Login (`/login`) là trang công khai. My Account (`/account`), Yêu thích (`/f
 Chưa đăng nhập sẽ chuyển sang `/login?returnTo=...` bằng `replace`, giữ đường dẫn đích, query, hash và `fromMenu`. Đăng nhập thành công quay về đó; nếu không có đích thì về Home. Login cũng nhận `state.returnTo` của liên kết cũ, ưu tiên query khi được cung cấp; URL ngoài ứng dụng và vòng lặp Login được loại bỏ. Đăng xuất tại trang riêng tư đưa về Login; tại trang công khai vẫn giữ trang hiện tại. Back/Forward sau đăng xuất vẫn qua kiểm tra phiên, không hiển thị dữ liệu tài khoản trước.
 
 Không thay đổi cơ chế `q`, `category`, `sort`, `page`, `pageSize` của Menu. Liên kết đánh dấu yêu thích, danh sách/chi tiết đơn, kết quả Checkout và breadcrumb chuyển tiếp `fromMenu` để giữ bộ lọc khi quay lại. Chi tiết đơn khởi tạo lại theo `orderId` và tài khoản, tránh hiển thị dữ liệu đơn cũ khi tham số URL đổi. Mở URL con và F5 trên hosting vẫn cần SPA fallback về `index.html`, như cấu hình Vite dev/preview tại máy.
+
+### L07 — Tích hợp tài khoản, yêu thích, đơn hàng và đánh giá
+
+Giữ kiến trúc React Router, Redux và LocalStorage hiện tại. Các module dùng cùng một `Product`, `Order`, `OrderItem`, `Review` và `Favorite`, import từ `@/models`. `Favorite` gồm `{ userId, productId }`; `useFavorites()` cung cấp cả `favorites` dạng quan hệ và `favoriteIds` để tương thích giao diện hiện có. ID user là số của DummyJSON; ID sản phẩm giữ nguyên từ Excel. Các alias `LunchProduct`, `ConfirmedOrder` và `OrderDraftItem` vẫn trỏ về type chuẩn.
+
+Tài khoản hiện tại lấy từ `selectCurrentUser` và `selectCurrentUserId` trong Auth Slice, sau khi xác nhận phiên. Không hardcode user ID hoặc suy ra chủ đơn từ tên/điện thoại. Đăng xuất/đổi tài khoản sẽ bỏ giao diện và form riêng của tài khoản trước; dữ liệu đã lưu được giữ để dùng ở lần đăng nhập sau.
+
+| Dữ liệu | Khóa LocalStorage | Quy tắc |
+| --- | --- | --- |
+| Yêu thích | `lunchgo:v1:favorites:<userId>` | Mảng product ID; chỉ thao tác khi đã đăng nhập |
+| Đơn hàng | `lunchgo:v1:orders:<userId>` | `{ version: 1, orders: Order[] }`; mỗi bản ghi có `userId` khớp khóa |
+| Đơn khách | `lunchgo:v1:orders:guest` | `userId: null`, không tự gán cho tài khoản đăng nhập sau đó |
+| Đánh giá | `lunchgo:v1:reviews` | `{ version: 1, reviews: Review[] }`; lưu user ID, tên tác giả, order ID, product ID |
+| Thông tin liên hệ | `lunchgo:v1:profile:<userId>` | Điện thoại/địa chỉ bổ sung ưu tiên hơn hồ sơ API |
+| Giỏ hàng | `lunchgo:v1:cart` | Giữ giỏ chung của trình duyệt, không xóa khi đăng xuất |
+
+Đơn cũ ở `lunchgo:v1:orders` vẫn được đọc theo đúng `userId`, không xóa hoặc nhận đơn của người khác. Khi thêm/cập nhật đơn, bản ghi của user được ghi vào khóa riêng; bản mới ưu tiên hơn bản cũ trùng `(userId, orderId)`, tránh nhân đôi lịch sử/lượt bán. `loadOrders()` chỉ dùng tổng hợp lượt bán; trang tài khoản dùng `getOrdersByUserId(userId)`/`useOrders(userId)`. `getOrderById(orderId, userId)` và `updateOrderStatus(orderId, userId, status)` kiểm tra chủ đơn ngay ở tầng lưu trữ. ID không tồn tại, đơn khách và đơn của user khác đều không được trả về trên trang chi tiết tài khoản.
+
+Checkout điền họ tên và thông tin liên hệ của tài khoản, giữ nội dung người dùng đã sửa khi hồ sơ API tải xong. Chờ xác nhận phiên trước khi tạo đơn để không ghi nhầm đơn thành khách. Đặt đơn vẫn hoạt động ở chế độ khách; có liên kết đăng nhập quay về Checkout và giữ giỏ. Lưu local thất bại sẽ báo lỗi và giữ giỏ, chỉ xóa giỏ sau khi lưu thành công. POST `/orders` hiện có là bản sao demo; LocalStorage là nguồn lịch sử/trạng thái, không đọc lại đơn từ JSON Server để ghi đè dữ liệu tài khoản.
+
+Đơn `placed` có thể chuyển sang `completed` hoặc `cancelled` bởi đúng chủ đơn; hai trạng thái cuối không đổi tiếp. Khi hoàn tất, liên kết đánh giá mở `/product/:id#reviews`. Chỉ tài khoản có đơn hoàn tất chứa món mới được đánh giá, một lần cho mỗi `(userId, orderId, productId)`, từ 1–5 sao và tối đa 500 ký tự. Tên tác giả lấy từ hồ sơ Redux. Các đánh giá được hiển thị công khai theo món; quyền gửi đánh giá vẫn tách theo tài khoản. Lịch sử, quyền đánh giá và lượt bán cập nhật khi dữ liệu đơn đổi trong cùng tab hoặc tab khác.
+
+Kiểm thử tích hợp ở local với hai tài khoản: đăng nhập A → Menu → yêu thích → giỏ → Checkout → lịch sử → hoàn tất → đánh giá → F5 → đăng xuất → đăng nhập B. B không thấy yêu thích/đơn của A và không thể đổi trạng thái hoặc đánh giá dựa trên đơn của A; đăng nhập lại A vẫn còn dữ liệu. Kiểm tra thêm đơn hủy, đánh giá trùng, đường dẫn đơn trực tiếp, Back/Forward, bộ lọc Menu, khôi phục phiên chậm/lỗi và trình duyệt không cho lưu LocalStorage. Chạy `npm run lint` và `npm run build` trước khi bàn giao.
 
 ## Store và giao diện
 

@@ -6,7 +6,9 @@ import Breadcrumb from '@/components/Breadcrumb'
 import { clearCart, increaseQuantity, decreaseQuantity, removeFromCart } from '@/features/cart/cartSlice'
 import { selectCartSummary } from '@/features/cart/cartSummary'
 import { selectCatalog } from '@/features/catalog/catalogSlice'
-import { selectCurrentUser, selectCurrentUserId } from '@/features/auth/authSlice'
+import { fetchUserProfile, restoreSession, selectAuth, selectCurrentUser, selectCurrentUserId } from '@/features/auth/authSlice'
+import { getAccountContact } from '@/features/account/accountProfile'
+import { buildLoginHref } from '@/features/auth/loginForm'
 import { createOrder } from '@/api'
 import { addOrder } from '@/features/orders/orderStorage'
 import type { AppliedVoucher } from '@/models/voucher'
@@ -22,7 +24,7 @@ function formatPrice(price: number): string {
 
 function isValidPhone(value: string): boolean {
   const digits = value.replace(/\D/g, '')
-  return /^\+?[\d -]+$/.test(value.trim()) && digits.length >= 9 && digits.length <= 11
+  return /^\+?[\d\s().-]+$/.test(value.trim()) && digits.length >= 7 && digits.length <= 15
 }
 
 type FormErrors = Partial<Record<keyof CustomerInfo, string>>
@@ -33,7 +35,7 @@ function validateForm(info: CustomerInfo): FormErrors {
   if (!info.phone.trim()) {
     errors.phone = 'Vui lòng nhập số điện thoại.'
   } else if (!isValidPhone(info.phone)) {
-    errors.phone = 'Số điện thoại không hợp lệ (cần 9–11 chữ số).'
+    errors.phone = 'Số điện thoại không hợp lệ (cần 7–15 chữ số, có thể có mã quốc gia).'
   }
   if (!info.address.trim()) errors.address = 'Vui lòng nhập địa chỉ giao hàng.'
   return errors
@@ -320,18 +322,18 @@ function OrderResult({ order, menuHref }: OrderResultProps) {
           </div>
 
           <div className="order-result__actions">
-            <Link to={`/orders/${encodeURIComponent(order.orderId)}`} state={{ fromMenu: menuHref }} className="order-result__view-btn">
+            {order.userId !== null && <Link to={`/orders/${encodeURIComponent(order.orderId)}`} state={{ fromMenu: menuHref }} className="order-result__view-btn">
               Xem đơn hàng
-            </Link>
+            </Link>}
             <Link to={menuHref} className="order-result__menu-btn">
               Về thực đơn →
             </Link>
           </div>
 
-          <p className="order-result__hint">
+          {order.userId !== null ? <p className="order-result__hint">
             Đơn hàng đã được lưu và có thể xem lại tại{' '}
             <Link to="/orders" state={{ fromMenu: menuHref }}>Lịch sử mua hàng</Link>.
-          </p>
+          </p> : <p className="order-result__hint">Đơn khách đã lưu trong trình duyệt. Hãy đăng nhập trước khi đặt đơn tiếp theo để theo dõi lịch sử và đánh giá món.</p>}
         </div>
       </div>
     </div>
@@ -341,6 +343,11 @@ function OrderResult({ order, menuHref }: OrderResultProps) {
 // ─── CheckoutPage ─────────────────────────────────────────────────────────────
 
 function CheckoutPage() {
+  const userId = useAppSelector(selectCurrentUserId)
+  return <AccountCheckout key={userId ?? 'guest'} />
+}
+
+function AccountCheckout() {
   const dispatch = useAppDispatch()
   const menuHref = useOutletContext<string>()
   const { lines, total, discount, grandTotal, voucherCode, appliedVoucher, canCheckout } = useAppSelector(selectCartSummary)
@@ -348,6 +355,7 @@ function CheckoutPage() {
   const { state: revalidationState, revalidate } = useRevalidator()
   const currentUser = useAppSelector(selectCurrentUser)
   const currentUserId = useAppSelector(selectCurrentUserId)
+  const auth = useAppSelector(selectAuth)
 
   const [info, setInfo] = useState<CustomerInfo>(EMPTY_INFO)
   const [touched, setTouched] = useState<Partial<Record<keyof CustomerInfo, boolean>>>({})
@@ -357,20 +365,24 @@ function CheckoutPage() {
   const [submitError, setSubmitError] = useState<string | null>(null)
   const formRef = useRef<HTMLFormElement>(null)
   const hasConfirmed = useRef(false)
+  const editedFields = useRef(new Set<keyof CustomerInfo>())
 
   usePageTitle(confirmedOrder ? 'Kết quả đơn hàng' : 'Thanh toán')
 
-  // Auto-fill thông tin user khi đăng nhập
   useEffect(() => {
-    if (currentUser && info.customerName === '' && info.phone === '') {
-      setInfo({
-        customerName: `${currentUser.firstName} ${currentUser.lastName}`.trim(),
-        phone: currentUser.phone ?? '',
-        address: '',
-        note: '',
-      })
-    }
-  // eslint-disable-next-line react-hooks/exhaustive-deps
+    if (auth.user && auth.profileStatus === 'idle') void dispatch(fetchUserProfile())
+  }, [auth.user, auth.profileStatus, dispatch])
+
+  // Chỉ điền từ tài khoản vào trường chưa được người dùng chỉnh sửa.
+  useEffect(() => {
+    if (!currentUser) return
+    const contact = getAccountContact(currentUser)
+    setInfo((previous) => ({
+      ...previous,
+      customerName: editedFields.current.has('customerName') ? previous.customerName : `${currentUser.firstName} ${currentUser.lastName}`.trim(),
+      phone: editedFields.current.has('phone') ? previous.phone : contact.phone,
+      address: editedFields.current.has('address') ? previous.address : contact.address,
+    }))
   }, [currentUser])
 
   useEffect(() => {
@@ -403,6 +415,7 @@ function CheckoutPage() {
   }
 
   function handleChange(field: keyof CustomerInfo, value: string) {
+    editedFields.current.add(field)
     setInfo((prev) => ({ ...prev, [field]: value }))
   }
 
@@ -412,7 +425,7 @@ function CheckoutPage() {
 
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault()
-    if (!canCheckout || hasConfirmed.current || submitting) return
+    if (!canCheckout || hasConfirmed.current || submitting || auth.status === 'idle' || auth.status === 'loading' || (auth.tokens && !auth.user)) return
 
     if (Object.keys(formErrors).length > 0) {
       setInvalidAttempts((attempts) => attempts + 1)
@@ -443,14 +456,14 @@ function CheckoutPage() {
 
     try {
       // Lưu vào LocalStorage (nguồn thật)
-      addOrder(order)
+      if (!addOrder(order)) throw new Error('ORDER_STORAGE_FAILED')
       // Gửi lên fake API, lỗi không block
       void createOrder(order).catch(() => { /* silent */ })
       hasConfirmed.current = true
       setConfirmedOrder(order)
       dispatch(clearCart())
     } catch {
-      setSubmitError('Không thể tạo đơn hàng. Vui lòng kiểm tra kết nối và thử lại.')
+      setSubmitError('Không thể lưu đơn hàng. Vui lòng kiểm tra quyền lưu dữ liệu và dung lượng trình duyệt rồi thử lại. Giỏ hàng của bạn vẫn được giữ.')
     } finally {
       setSubmitting(false)
     }
@@ -459,6 +472,18 @@ function CheckoutPage() {
   // ── Kết quả đơn hàng ───────────────────────────────────────────────────────
   if (confirmedOrder) {
     return <OrderResult order={confirmedOrder} menuHref={menuHref} />
+  }
+
+  if (auth.status === 'idle' || auth.status === 'loading') {
+    return <section className="page-note"><h1>Thanh toán</h1><p role="status">Đang kiểm tra phiên đăng nhập…</p></section>
+  }
+  if (auth.tokens && !auth.user) {
+    return <section className="page-note">
+      <h1>Chưa thể xác nhận tài khoản đặt hàng</h1>
+      <p role="alert">{auth.error?.message ?? 'Vui lòng thử lại trước khi đặt hàng.'}</p>
+      <button type="button" className="site-button" onClick={() => void dispatch(restoreSession())}>Thử lại</button>{' '}
+      <Link to={buildLoginHref('/checkout')} state={{ fromMenu: menuHref }}>Đăng nhập lại</Link>
+    </section>
   }
 
   // ── Catalog đang tải ───────────────────────────────────────────────────────
@@ -529,6 +554,10 @@ function CheckoutPage() {
 
         <h1 className="checkout-page__title">Thanh toán</h1>
         <p className="checkout-page__subtitle">Điền thông tin giao hàng và xác nhận đơn hàng demo.</p>
+        {!currentUser && <p>
+          <Link to={buildLoginHref('/checkout')} state={{ fromMenu: menuHref }}>Đăng nhập</Link>{' '}
+          để lưu đơn vào lịch sử tài khoản và đánh giá món sau khi nhận hàng. Bạn vẫn có thể đặt đơn khách.
+        </p>}
 
         <div className="checkout-page__layout">
           {/* Cột trái: form */}

@@ -1,6 +1,6 @@
 
-import { useState } from 'react'
-import { Link, useLocation } from 'react-router'
+import { useEffect, useRef, useState } from 'react'
+import { Link, useLocation, useOutletContext } from 'react-router'
 import { useAppSelector } from '@/app/hooks'
 import {
   selectCurrentUser,
@@ -10,6 +10,8 @@ import {
 import { useReviews } from '@/features/reviews/useReviews'
 import { getReviewableOrders } from '@/features/reviews/reviewQueries'
 import { submitReview } from '@/features/reviews/reviewStore'
+import { useOrders } from '@/features/orders/useOrders'
+import { buildLoginHref } from '@/features/auth/loginForm'
 import { getSampleReviews } from '@/data/sampleReviews'
 import type { LunchProduct } from '@/models/product'
 import type { ReviewDraft } from '@/models/review'
@@ -24,11 +26,24 @@ function ProductReviews({
   product,
 }: ProductReviewsProps) {
   const user = useAppSelector(selectCurrentUser)
+  return <AccountProductReviews key={`${user?.id ?? 'guest'}:${product.id}`} product={product} />
+}
+
+function AccountProductReviews({
+  product,
+}: ProductReviewsProps) {
+  const user = useAppSelector(selectCurrentUser)
   const isAuthenticated = useAppSelector(
     selectIsAuthenticated
   )
   const authLoading = useAppSelector(selectAuthLoading)
   const location = useLocation()
+  const menuHref = useOutletContext<string>()
+  const orders = useOrders(isAuthenticated ? user?.id ?? null : null)
+  const sectionRef = useRef<HTMLElement>(null)
+  useEffect(() => {
+    if (location.hash === '#reviews') sectionRef.current?.scrollIntoView({ block: 'start' })
+  }, [location.hash])
 
   const [dialogOpen, setDialogOpen] = useState(false)
   const [message, setMessage] = useState('')
@@ -51,7 +66,8 @@ function ProductReviews({
       ? getReviewableOrders(
           user.id,
           product.id,
-          allReviews
+          allReviews,
+          orders,
         )
       : []
 
@@ -70,12 +86,7 @@ function ProductReviews({
       new Date(a.createdAt).getTime()
   )
 
-  const loginHref = `/login?${new URLSearchParams({
-    returnTo:
-      location.pathname +
-      location.search +
-      location.hash,
-  })}`
+  const loginHref = buildLoginHref(location.pathname + location.search + '#reviews')
 
   function handleWriteReview() {
     setMessage('')
@@ -123,6 +134,7 @@ function ProductReviews({
 
   return (
     <section
+      ref={sectionRef}
       className="product-reviews"
       id="reviews"
     >
@@ -179,6 +191,7 @@ function ProductReviews({
           {!isAuthenticated && (
             <Link
               to={loginHref}
+              state={{ fromMenu: menuHref }}
               className="site-button site-button--primary"
             >
               Đăng nhập
@@ -187,7 +200,7 @@ function ProductReviews({
 
           {isAuthenticated &&
             reviewableOrders.length === 0 && (
-              <Link to="/orders">
+              <Link to="/orders" state={{ fromMenu: menuHref }}>
                 Xem lịch sử mua hàng →
               </Link>
             )}

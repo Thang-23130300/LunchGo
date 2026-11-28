@@ -1,20 +1,10 @@
 
 import { useSyncExternalStore } from 'react'
 import { getSoldCountByProduct } from '@/features/orders/orderQueries'
-import { ORDERS_STORAGE_KEY } from '@/features/orders/orderStorage'
+import { subscribeOrders } from '@/features/orders/orderStorage'
 
 function subscribe(onStoreChange: () => void) {
-  function handleStorage(event: StorageEvent) {
-    if (
-      event.key === ORDERS_STORAGE_KEY ||
-      event.key === null
-    ) {
-      onStoreChange()
-    }
-  }
-
-  window.addEventListener('storage', handleStorage)
-  window.addEventListener('focus', onStoreChange)
+  const unsubscribe = subscribeOrders(onStoreChange)
 
   document.addEventListener(
     'visibilitychange',
@@ -22,8 +12,7 @@ function subscribe(onStoreChange: () => void) {
   )
 
   return () => {
-    window.removeEventListener('storage', handleStorage)
-    window.removeEventListener('focus', onStoreChange)
+    unsubscribe()
 
     document.removeEventListener(
       'visibilitychange',

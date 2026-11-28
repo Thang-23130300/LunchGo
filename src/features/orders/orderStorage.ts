@@ -1,143 +1,163 @@
-import type { Order, OrderStatus } from '@/models'
-import {
-  getBrowserStorage,
-  readJson,
-  writeJson,
-  type KeyValueStorage,
-} from '@/utils/safeStorage'
+import type { Order, OrderItem, OrderStatus, SelectedOption } from '@/models'
+import { getBrowserStorage, readJson, type KeyValueStorage } from '@/utils/safeStorage'
 
+/** Khóa cũ chỉ dùng để đọc tương thích dữ liệu trước L07. */
 export const ORDERS_STORAGE_KEY = 'lunchgo:v1:orders'
-const ORDERS_STORAGE_VERSION = 1
+const ORDERS_PREFIX = `${ORDERS_STORAGE_KEY}:`
+const ORDERS_CHANGED_EVENT = 'lunchgo:orders-changed'
 
-type StoredOrders = {
-  version: number
-  orders: Order[]
+export function getOrdersKey(userId: number | null): string {
+  return `${ORDERS_PREFIX}${userId ?? 'guest'}`
+}
+
+function isUserId(value: unknown): value is number {
+  return typeof value === 'number' && Number.isSafeInteger(value) && value > 0
+}
+
+function isMoney(value: unknown): value is number {
+  return typeof value === 'number' && Number.isFinite(value) && value >= 0
+}
+
+function isOption(value: unknown): value is SelectedOption {
+  if (typeof value !== 'object' || value === null) return false
+  const option = value as Record<string, unknown>
+  return typeof option.id === 'string' && typeof option.name === 'string' && isMoney(option.additionalPrice)
+}
+
+function isOrderItem(value: unknown): value is OrderItem {
+  if (typeof value !== 'object' || value === null) return false
+  const item = value as Record<string, unknown>
+  return typeof item.itemId === 'string' && typeof item.productId === 'string' &&
+    typeof item.productName === 'string' && typeof item.quantity === 'number' &&
+    Number.isSafeInteger(item.quantity) && item.quantity > 0 && isMoney(item.unitPrice) &&
+    isMoney(item.lineTotal) && Array.isArray(item.selectedOptions) && item.selectedOptions.every(isOption)
 }
 
 function isValidOrder(value: unknown): value is Order {
   if (typeof value !== 'object' || value === null) return false
-  const o = value as Record<string, unknown>
-
-  return (
-    typeof o.orderId === 'string' &&
-    (typeof o.userId === 'number' || o.userId === null) &&
-    typeof o.customer === 'object' &&
-    o.customer !== null &&
-    Array.isArray(o.items) &&
-    typeof o.subtotal === 'number' &&
-    typeof o.discount === 'number' &&
-    typeof o.total === 'number' &&
-    (o.voucherCode === null || typeof o.voucherCode === 'string') &&
-    typeof o.paymentMethod === 'string' &&
-    typeof o.status === 'string' &&
-    ['placed', 'completed', 'cancelled'].includes(o.status as string) &&
-    typeof o.createdAt === 'string'
-  )
+  const order = value as Record<string, unknown>
+  if (typeof order.customer !== 'object' || order.customer === null) return false
+  const customer = order.customer as Record<string, unknown>
+  return typeof order.orderId === 'string' && order.orderId.length > 0 &&
+    (isUserId(order.userId) || order.userId === null) &&
+    typeof customer.customerName === 'string' && typeof customer.phone === 'string' &&
+    typeof customer.address === 'string' && (customer.note === undefined || typeof customer.note === 'string') &&
+    Array.isArray(order.items) && order.items.length > 0 && order.items.every(isOrderItem) &&
+    isMoney(order.subtotal) && isMoney(order.discount) && isMoney(order.total) &&
+    (order.voucherCode === null || typeof order.voucherCode === 'string') && order.paymentMethod === 'cod' &&
+    ['placed', 'completed', 'cancelled'].includes(order.status as string) &&
+    typeof order.createdAt === 'string' && Number.isFinite(Date.parse(order.createdAt)) &&
+    (order.completedAt === undefined || (typeof order.completedAt === 'string' && Number.isFinite(Date.parse(order.completedAt)))) &&
+    (order.cancelledAt === undefined || (typeof order.cancelledAt === 'string' && Number.isFinite(Date.parse(order.cancelledAt))))
 }
 
-/** Đọc tất cả đơn hàng từ LocalStorage */
-export function loadOrders(
-  storage: KeyValueStorage | undefined = getBrowserStorage()
-): Order[] {
-  const saved = readJson(ORDERS_STORAGE_KEY, storage)
-
-  if (
-    typeof saved !== 'object' ||
-    saved === null ||
-    !('version' in saved) ||
-    saved.version !== ORDERS_STORAGE_VERSION ||
-    !('orders' in saved) ||
-    !Array.isArray(saved.orders)
-  ) {
-    return []
-  }
-
+function readOrders(key: string, storage: KeyValueStorage | undefined): Order[] {
+  const saved = readJson(key, storage)
+  if (typeof saved !== 'object' || saved === null || !('version' in saved) || saved.version !== 1 ||
+      !('orders' in saved) || !Array.isArray(saved.orders)) return []
   return saved.orders.filter(isValidOrder)
 }
 
-/** Lưu tất cả đơn hàng vào LocalStorage */
-export function saveOrders(
-  orders: Order[],
-  storage: KeyValueStorage | undefined = getBrowserStorage()
-) {
-  const data: StoredOrders = {
-    version: ORDERS_STORAGE_VERSION,
-    orders,
-  }
-  writeJson(ORDERS_STORAGE_KEY, data, storage)
+function scopedKeys(storage: KeyValueStorage | undefined): string[] {
+  const keys: string[] = []
+  try {
+    for (let i = 0; i < (storage?.length ?? 0); i++) {
+      const key = storage?.key?.(i)
+      if (key?.startsWith(ORDERS_PREFIX) && /^(guest|[1-9]\d*)$/.test(key.slice(ORDERS_PREFIX.length))) keys.push(key)
+    }
+  } catch { /* Đọc khóa cũ vẫn hoạt động nếu trình duyệt chặn duyệt storage. */ }
+  return keys
 }
 
-// ─── OrderRepository: API làm việc với orders ────────────────────────────────
-
-/** Thêm đơn hàng mới */
-export function addOrder(
-  order: Order,
-  storage?: KeyValueStorage
-): void {
-  const orders = loadOrders(storage)
-  orders.push(order)
-  saveOrders(orders, storage)
+function mergeOrders(orders: Order[]): Order[] {
+  return [...new Map(orders.map((order) => [JSON.stringify([order.userId, order.orderId]), order])).values()]
 }
 
-/** Lấy đơn hàng theo orderId */
-export function getOrderById(
-  orderId: string,
-  storage?: KeyValueStorage
-): Order | null {
-  const orders = loadOrders(storage)
-  return orders.find((o) => o.orderId === orderId) ?? null
+function loadUserOrders(userId: number | null, storage: KeyValueStorage | undefined): Order[] {
+  return mergeOrders([
+    ...readOrders(ORDERS_STORAGE_KEY, storage).filter((order) => order.userId === userId),
+    ...readOrders(getOrdersKey(userId), storage).filter((order) => order.userId === userId),
+  ])
 }
 
-/** Lấy tất cả đơn hàng của một user (sắp xếp mới nhất trước) */
-export function getOrdersByUserId(
-  userId: number,
-  storage?: KeyValueStorage
-): Order[] {
-  const orders = loadOrders(storage)
-  return orders
-    .filter((o) => o.userId === userId)
-    .sort(
-      (a, b) =>
-        new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
-    )
+/** Chỉ dùng tổng hợp lượt bán; giao diện tài khoản dùng getOrdersByUserId. */
+export function loadOrders(storage: KeyValueStorage | undefined = getBrowserStorage()): Order[] {
+  return mergeOrders([
+    ...readOrders(ORDERS_STORAGE_KEY, storage),
+    ...scopedKeys(storage).flatMap((key) => readOrders(key, storage).filter((order) => getOrdersKey(order.userId) === key)),
+  ])
 }
 
-/** Cập nhật trạng thái đơn hàng */
+function notifyOrders() {
+  if (typeof window !== 'undefined') window.dispatchEvent(new Event(ORDERS_CHANGED_EVENT))
+}
+
+function persistOrders(key: string, orders: Order[], storage: KeyValueStorage | undefined): boolean {
+  if (!storage) return false
+  try {
+    const value = JSON.stringify({ version: 1, orders })
+    storage.setItem(key, value)
+    if (storage.getItem(key) !== value) return false
+    notifyOrders()
+    return true
+  } catch { return false }
+}
+
+/** Giữ helper nhập dữ liệu cũ; Checkout ghi theo tài khoản qua addOrder. */
+export function saveOrders(orders: Order[], storage: KeyValueStorage | undefined = getBrowserStorage()): boolean {
+  return orders.every(isValidOrder) && persistOrders(ORDERS_STORAGE_KEY, orders, storage)
+}
+
+export function addOrder(order: Order, storage: KeyValueStorage | undefined = getBrowserStorage()): boolean {
+  if (!isValidOrder(order)) return false
+  const orders = loadUserOrders(order.userId, storage)
+  if (orders.some((saved) => saved.orderId === order.orderId)) return false
+  return persistOrders(getOrdersKey(order.userId), [...orders, order], storage)
+}
+
+/** Không trả đơn khách hoặc đơn thuộc tài khoản khác. */
+export function getOrderById(orderId: string, userId: number | null, storage: KeyValueStorage | undefined = getBrowserStorage()): Order | null {
+  if (!isUserId(userId)) return null
+  return loadUserOrders(userId, storage).find((order) => order.orderId === orderId) ?? null
+}
+
+export function getOrdersByUserId(userId: number, storage: KeyValueStorage | undefined = getBrowserStorage()): Order[] {
+  if (!isUserId(userId)) return []
+  return loadUserOrders(userId, storage).sort((a, b) => Date.parse(b.createdAt) - Date.parse(a.createdAt))
+}
+
 export function updateOrderStatus(
   orderId: string,
+  userId: number | null,
   newStatus: OrderStatus,
-  storage?: KeyValueStorage
+  storage: KeyValueStorage | undefined = getBrowserStorage(),
 ): Order | null {
-  const orders = loadOrders(storage)
-  const index = orders.findIndex((o) => o.orderId === orderId)
-
-  if (index === -1) return null
-
-  const order = orders[index]
-
-  // Quy tắc: completed và cancelled không được thay đổi
-  if (order.status === 'completed' || order.status === 'cancelled') {
-    return null
-  }
-
-  const now = new Date().toISOString()
+  const order = getOrderById(orderId, userId, storage)
+  if (!order || order.status !== 'placed' || (newStatus !== 'completed' && newStatus !== 'cancelled')) return null
   const updated: Order = {
-    ...order,
-    status: newStatus,
+    ...order, status: newStatus,
+    ...(newStatus === 'completed' ? { completedAt: new Date().toISOString() } : { cancelledAt: new Date().toISOString() }),
   }
-
-  if (newStatus === 'completed') {
-    updated.completedAt = now
-  } else if (newStatus === 'cancelled') {
-    updated.cancelledAt = now
-  }
-
-  orders[index] = updated
-  saveOrders(orders, storage)
-  return updated
+  const orders = loadUserOrders(userId, storage).map((saved) => saved.orderId === orderId ? updated : saved)
+  return persistOrders(getOrdersKey(userId), orders, storage) ? updated : null
 }
 
-/** Xóa tất cả đơn hàng (dùng cho dev/test) */
-export function clearAllOrders(storage?: KeyValueStorage): void {
-  saveOrders([], storage)
+/** Dành cho thao tác xóa dữ liệu local khi phát triển. */
+export function clearAllOrders(storage: KeyValueStorage | undefined = getBrowserStorage()): void {
+  for (const key of [...scopedKeys(storage), ORDERS_STORAGE_KEY]) persistOrders(key, [], storage)
+}
+
+export function subscribeOrders(listener: () => void): () => void {
+  if (typeof window === 'undefined') return () => {}
+  function handleStorage(event: StorageEvent) {
+    if (event.key === null || event.key === ORDERS_STORAGE_KEY || event.key.startsWith(ORDERS_PREFIX)) listener()
+  }
+  window.addEventListener(ORDERS_CHANGED_EVENT, listener)
+  window.addEventListener('storage', handleStorage)
+  window.addEventListener('focus', listener)
+  return () => {
+    window.removeEventListener(ORDERS_CHANGED_EVENT, listener)
+    window.removeEventListener('storage', handleStorage)
+    window.removeEventListener('focus', listener)
+  }
 }
