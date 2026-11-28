@@ -1,6 +1,7 @@
 
 import { useSyncExternalStore } from 'react'
-import { useLocation, useNavigate } from 'react-router'
+import { useLocation, useNavigate, useOutletContext } from 'react-router'
+import { buildLoginHref } from '@/features/auth/loginForm'
 import { useAppSelector } from '@/app/hooks'
 import {
   selectCurrentUserId,
@@ -23,6 +24,7 @@ export function useFavorites() {
 
   const navigate = useNavigate()
   const location = useLocation()
+  const menuHref = useOutletContext<string>()
 
   const activeUserId = isAuthenticated ? userId : null
 
@@ -45,7 +47,8 @@ export function useFavorites() {
         location.hash
 
       navigate(
-        `/login?${new URLSearchParams({ returnTo })}`,
+        buildLoginHref(returnTo),
+        { state: { fromMenu: menuHref } },
       )
 
       return

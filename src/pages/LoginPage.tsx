@@ -1,4 +1,4 @@
-import { Navigate, useOutletContext, useSearchParams } from 'react-router'
+import { Navigate, useLocation, useOutletContext, useSearchParams } from 'react-router'
 import { useAppSelector } from '@/app/hooks'
 import { usePageTitle } from '@/app/usePageTitle'
 import Breadcrumb from '@/components/Breadcrumb'
@@ -10,6 +10,7 @@ import '@/styles/login.scss'
 function LoginPage() {
   usePageTitle('Đăng nhập')
   const [searchParams] = useSearchParams()
+  const { state } = useLocation()
   const menuHref = useOutletContext<string>()
   const isAuthenticated = useAppSelector(selectIsAuthenticated)
   const restoring = useAppSelector(selectIsRestoringSession)
@@ -17,7 +18,8 @@ function LoginPage() {
     fields, fieldErrors, loading, error, showPassword, setShowPassword,
     usernameRef, passwordRef, errorRef, changeField, blurField, fillDemoCredentials, submit,
   } = useLoginForm()
-  const destination = getLoginDestination(searchParams.get('returnTo'))
+  const legacyReturnTo: unknown = (state as { returnTo?: unknown } | null)?.returnTo
+  const destination = getLoginDestination(searchParams.has('returnTo') ? searchParams.get('returnTo') : legacyReturnTo)
   const invalidCredentials = error?.code === 'INVALID_CREDENTIALS'
 
   if (isAuthenticated) return <Navigate to={destination} replace state={{ fromMenu: menuHref }} />

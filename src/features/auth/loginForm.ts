@@ -25,3 +25,7 @@ export function getLoginDestination(value: unknown): string {
     return '/'
   }
 }
+
+export function buildLoginHref(returnTo: unknown): string {
+  return `/login?${new URLSearchParams({ returnTo: getLoginDestination(returnTo) })}`
+}
