@@ -1,5 +1,5 @@
 import { useMemo } from 'react'
-import { Link } from 'react-router'
+import { Link, useOutletContext } from 'react-router'
 import { useAppSelector } from '@/app/hooks'
 import { usePageTitle } from '@/app/usePageTitle'
 import { selectCurrentUserId, selectIsAuthenticated } from '@/features/auth/authSlice'
@@ -39,7 +39,7 @@ function StatusBadge({ status }: { status: OrderStatus }) {
   )
 }
 
-function OrderCard({ order }: { order: Order }) {
+function OrderCard({ order, menuHref }: { order: Order; menuHref: string }) {
   return (
     <article className="order-card">
       <div className="order-card__header">
@@ -61,7 +61,7 @@ function OrderCard({ order }: { order: Order }) {
 
       <div className="order-card__footer">
         <span className="order-card__total">Tổng: {formatPrice(order.total)}</span>
-        <Link to={`/orders/${order.orderId}`} className="order-card__view-link">
+        <Link to={`/orders/${encodeURIComponent(order.orderId)}`} state={{ fromMenu: menuHref }} className="order-card__view-link">
           Xem chi tiết →
         </Link>
       </div>
@@ -70,6 +70,7 @@ function OrderCard({ order }: { order: Order }) {
 }
 
 function OrdersPage() {
+  const menuHref = useOutletContext<string>()
   usePageTitle('Lịch sử mua hàng')
   const isAuthenticated = useAppSelector(selectIsAuthenticated)
   const userId = useAppSelector(selectCurrentUserId)
@@ -124,14 +125,14 @@ function OrdersPage() {
           </div>
           <h2>Chưa có đơn hàng nào</h2>
           <p>Bắt đầu đặt món và đơn hàng của bạn sẽ xuất hiện ở đây.</p>
-          <Link to="/menu" className="site-button site-button--primary">
+          <Link to={menuHref} className="site-button site-button--primary">
             Khám phá thực đơn →
           </Link>
         </div>
       ) : (
         <div>
           {orders.map((order) => (
-            <OrderCard key={order.orderId} order={order} />
+            <OrderCard key={order.orderId} order={order} menuHref={menuHref} />
           ))}
         </div>
       )}

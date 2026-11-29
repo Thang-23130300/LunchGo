@@ -203,6 +203,34 @@ Mở `/login` hoặc nút **Tài khoản** trên Header. Giao diện dựa trên
 
 Login dùng AuthService độc lập với API món ăn. Các route cần catalog vẫn dùng chung `catalogLoader`; route Login không chờ tải sản phẩm/danh mục. File kiểm thử trình duyệt chỉ lưu bên ngoài repository.
 
+### L04 — My Account
+
+Mở **Tài khoản → Hồ sơ** sau khi đăng nhập hoặc truy cập `/account`. Trang dựa trên bố cục My Account trong PDF đã thống nhất: sidebar tài khoản, avatar/họ tên và bảng thông tin liên hệ. `UserProfile.address` giữ các trường địa chỉ công khai từ DummyJSON; `fetchUserProfile()` tải `/auth/me` nếu lần đăng nhập mới chỉ trả hồ sơ cơ bản. Avatar lỗi dùng chữ cái đầu của họ tên. Khi tải hồ sơ có lỗi tạm thời, trang cho phép thử lại; token hết hạn được làm mới một lần và phiên không hợp lệ được đưa về Login.
+
+Người dùng có thể sửa số điện thoại và địa chỉ mặc định trong **Thông tin bổ sung**. Lưu thành công cập nhật ngay thông tin hiển thị. Dữ liệu dùng khóa `lunchgo:v1:profile:<userId>`, cấu trúc `{ version: 1, userId, phone, address }`, tách riêng từng tài khoản và vẫn còn sau đăng xuất/F5. Thông tin lưu bổ sung được ưu tiên so với dữ liệu API; chuỗi trống là lựa chọn xóa nội dung liên hệ. Hồ sơ không ghi mật khẩu/token vào khóa này và không sửa dữ liệu DummyJSON. Dữ liệu lưu lỗi hoặc không đúng userId/phiên bản được bỏ qua để dùng dữ liệu API. Nếu trình duyệt chặn lưu hoặc hết dung lượng, trang hiển thị lỗi và giữ thông tin đã lưu trước đó.
+
+Hàm dùng chung tại `src/features/account/accountProfile.ts`: `getAccountContact(user)`, `loadProfileExtras(userId)`, `saveProfileExtras(userId, values)`, `formatUserAddress(address)` và `validateProfileExtras(values)`. Điện thoại chấp nhận định dạng quốc tế, 7–15 chữ số; địa chỉ tối đa 500 ký tự. Hai trường là tùy chọn. Các module sau có thể dùng `getAccountContact` để lấy dữ liệu API kết hợp thông tin bổ sung theo tài khoản.
+
+Sidebar và menu tài khoản trên Header liên kết Hồ sơ, Đơn hàng, Yêu thích và Đăng xuất. Các route tài khoản đều chờ khôi phục phiên trước khi quyết định chuyển sang Login, giữ đường dẫn đích và query/hash. Theo phạm vi L04 đã chọn, `/account/orders` và `/account/favorites` chỉ hiển thị trang cùng trạng thái trống và nút mở thực đơn; lịch sử đơn hàng và lưu yêu thích sẽ được nối ở bước sau. Không thêm đơn hàng hoặc món yêu thích mẫu.
+
+### L05 — Header và Footer dùng chung
+
+`CustomerLayout` hiển thị một `SiteHeader` và một `SiteFooter` trên mọi route, kể cả màn hình Loading ban đầu. Home dùng Footer bốn cột, các trang còn lại dùng Footer gọn theo PDF đã thống nhất. Các liên kết Trang chủ, Thực đơn, Yêu thích, Giỏ hàng và Tài khoản dùng chung cấu hình trong `src/components/layouts/siteNavigation.ts`; đường dẫn Thanh toán và các hướng dẫn đặt món được giữ lại.
+
+Header có các nút biểu tượng Yêu thích, Giỏ hàng và Tài khoản. Giỏ hiển thị số lượng từ Redux, rút gọn thành `99+` khi cần; tên truy cập vẫn đọc đủ số lượng. Khi chưa đăng nhập, Tài khoản mở Login với `returnTo`; sau đăng nhập, Header hiện tên người dùng và menu Hồ sơ/Đơn hàng/Yêu thích/Đăng xuất. Trong lúc kiểm tra phiên, Header hiển thị trạng thái đang tải thay vì nháy nút đăng nhập. Menu tài khoản đóng khi chọn mục, đổi trang, bấm bên ngoài hoặc nhấn Escape, và dùng được bằng bàn phím.
+
+Header/Footer cùng giữ `fromMenu` và query của thực đơn khi điều hướng. Liên kết Yêu thích mở `/favorites`; menu tài khoản giữ các đường dẫn `/account/...` tương thích và chuyển tới chức năng Đơn hàng/Yêu thích thật. Footer Tài khoản mở hồ sơ sau đăng nhập. Các liên kết có trạng thái trang hiện tại và focus rõ ràng. Header chuyển thành hai hàng trên màn hình hẹp; các nút cá nhân thu gọn thành biểu tượng trên Mobile, vẫn có tên truy cập. Footer tự xuống dòng hoặc đổi số cột để vừa màn hình nhỏ.
+
+### L06 — Route tài khoản và điều hướng
+
+Login (`/login`) là trang công khai. My Account (`/account`), Yêu thích (`/favorites`), lịch sử đơn (`/orders`) và chi tiết đơn (`/orders/:orderId`) đi qua `RequireAuth` dùng chung. Các đường dẫn `/account/orders` và `/account/favorites` vẫn tương thích, chuyển về trang chức năng tương ứng và giữ query/hash. Tất cả dùng `CustomerLayout` để giữ Header/Footer và ngữ cảnh thực đơn; Account tiếp tục dùng sidebar riêng.
+
+`initializeAuthSession()` trong `src/app/authInitialization.ts` được dùng ở cả khởi động ứng dụng và loader của nhóm route riêng tư. Việc khôi phục phiên chỉ khởi tạo một lần mỗi lần mở/F5 trang. Route Yêu thích chỉ nạp catalog sau khi tài khoản được xác nhận; khách chưa đăng nhập không phải chờ API món ăn để tới Login. Lỗi mạng khi xác nhận phiên giữ URL và token để thử lại, thay vì chuyển nhầm sang Login hoặc hiện thông báo không có quyền quá sớm.
+
+Chưa đăng nhập sẽ chuyển sang `/login?returnTo=...` bằng `replace`, giữ đường dẫn đích, query, hash và `fromMenu`. Đăng nhập thành công quay về đó; nếu không có đích thì về Home. Login cũng nhận `state.returnTo` của liên kết cũ, ưu tiên query khi được cung cấp; URL ngoài ứng dụng và vòng lặp Login được loại bỏ. Đăng xuất tại trang riêng tư đưa về Login; tại trang công khai vẫn giữ trang hiện tại. Back/Forward sau đăng xuất vẫn qua kiểm tra phiên, không hiển thị dữ liệu tài khoản trước.
+
+Không thay đổi cơ chế `q`, `category`, `sort`, `page`, `pageSize` của Menu. Liên kết đánh dấu yêu thích, danh sách/chi tiết đơn, kết quả Checkout và breadcrumb chuyển tiếp `fromMenu` để giữ bộ lọc khi quay lại. Chi tiết đơn khởi tạo lại theo `orderId` và tài khoản, tránh hiển thị dữ liệu đơn cũ khi tham số URL đổi. Mở URL con và F5 trên hosting vẫn cần SPA fallback về `index.html`, như cấu hình Vite dev/preview tại máy.
+
 ## Store và giao diện
 
 - Store: `src/app/store.ts`; `Provider` bọc ứng dụng tại `src/main.tsx`.
@@ -220,6 +248,9 @@ Login dùng AuthService độc lập với API món ăn. Các route cần catalo
 | `/cart` | Giỏ hàng |
 | `/checkout` | Thanh toán |
 | `/login` | Đăng nhập bằng tài khoản demo DummyJSON |
+| `/account` | Hồ sơ và thông tin liên hệ theo tài khoản |
+| `/account/orders` | Trang Đơn hàng, hiện có trạng thái trống |
+| `/account/favorites` | Trang Yêu thích, hiện có trạng thái trống |
 | `*` | Trang 404 cho đường dẫn không tồn tại |
 
 React Router giữ bộ lọc thực đơn khi tải lại và dùng Back/Forward. Nút quay về Thực đơn từ giỏ hoặc checkout giữ bộ lọc đang dùng.

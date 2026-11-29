@@ -2,11 +2,16 @@ import { Outlet, useLocation, useMatch } from 'react-router'
 import { useAppSelector } from '@/app/hooks'
 import SiteFooter from '@/components/SiteFooter'
 import SiteHeader from '@/components/SiteHeader'
+import { selectAuthLoading, selectCurrentUser } from '@/features/auth/authSlice'
+import { createSiteNavigation } from './siteNavigation'
+import { buildLoginHref } from '@/features/auth/loginForm'
 
-function CustomerLayout() {
+function CustomerLayout({ loading = false }: { loading?: boolean }) {
   const location = useLocation()
   const isHome = useMatch('/') !== null
   const isMenu = useMatch('/menu') !== null
+  const user = useAppSelector(selectCurrentUser)
+  const authLoading = useAppSelector(selectAuthLoading)
   const cartQuantity = useAppSelector((state) =>
     state.cart.items.reduce((quantity, item) => quantity + item.quantity, 0),
   )
@@ -16,15 +21,19 @@ function CustomerLayout() {
     ? fromMenu
     : '/menu'
   const menuHref = isMenu ? `/menu${location.search}` : savedMenuHref
+  const loginHref = /^\/login\/?$/i.test(location.pathname)
+    ? `/login${location.search}`
+    : buildLoginHref(location.pathname + location.search + location.hash)
+  const navigation = createSiteNavigation(menuHref, user || authLoading ? '/account' : loginHref)
 
   return (
     <div className="site-shell">
       <a className="site-skip-link" href="#noi-dung-chinh">Bỏ qua đến nội dung chính</a>
-      <SiteHeader menuHref={menuHref} cartQuantity={cartQuantity} />
-      <main id="noi-dung-chinh" tabIndex={-1} className={isHome ? 'page-content' : 'page-content page-content--inner'}>
-        <Outlet context={menuHref} />
+      <SiteHeader menuHref={menuHref} cartQuantity={cartQuantity} navigation={navigation} user={user} authLoading={authLoading} />
+      <main id="noi-dung-chinh" tabIndex={-1} aria-busy={loading || undefined} className={isHome ? 'page-content' : 'page-content page-content--inner'}>
+        {loading ? <p className={isHome ? 'site-container py-4' : undefined} role="status">Đang tải dữ liệu LunchGo...</p> : <Outlet context={menuHref} />}
       </main>
-      <SiteFooter menuHref={menuHref} compact={!isHome} />
+      <SiteFooter menuHref={menuHref} compact={!isHome} navigation={navigation} />
     </div>
   )
 }

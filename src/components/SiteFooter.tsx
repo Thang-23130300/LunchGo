@@ -1,6 +1,7 @@
-import { Link } from 'react-router'
+import { Link, NavLink } from 'react-router'
+import type { SiteNavigation } from '@/components/layouts/siteNavigation'
 
-function SiteFooter({ menuHref, compact }: { menuHref: string; compact: boolean }) {
+function SiteFooter({ menuHref, compact, navigation }: { menuHref: string; compact: boolean; navigation: SiteNavigation }) {
   const navigationState = { fromMenu: menuHref }
 
   if (compact) {
@@ -15,10 +16,8 @@ function SiteFooter({ menuHref, compact }: { menuHref: string; compact: boolean 
               <p className="site-footer__description">Đồ án Front End · Website đặt món ăn trưa demo.</p>
             </div>
             <nav aria-label="Điều hướng cuối trang">
-              <Link to="/" state={navigationState}>Trang chủ</Link>
-              <Link to={menuHref}>Thực đơn</Link>
-              <Link to="/cart" state={navigationState}>Giỏ hàng</Link>
-              <Link to="/checkout" state={navigationState}>Thanh toán</Link>
+              {Object.values(navigation).map(({ id, to, label }) => <NavLink key={id} to={to} state={navigationState} end>{label}</NavLink>)}
+              <NavLink to="/checkout" state={navigationState}>Thanh toán</NavLink>
             </nav>
           </div>
           <small className="site-footer__copyright">© 2026 LunchGo · Không thu tiền thật.</small>
@@ -41,18 +40,20 @@ function SiteFooter({ menuHref, compact }: { menuHref: string; compact: boolean 
           </div>
           <nav className="site-footer__group" aria-labelledby="footer-discover">
             <h2 id="footer-discover">Khám phá</h2>
-            <Link to="/" state={navigationState}>Trang chủ</Link>
-            <Link to={menuHref}>Thực đơn</Link>
-            <Link to="/#mon-goi-y" state={navigationState}>Chi tiết món</Link>
+            <NavLink to={navigation.home.to} state={navigationState} end>Trang chủ</NavLink>
+            <NavLink to={navigation.menu.to} state={navigationState} end>Thực đơn</NavLink>
+            <NavLink to={navigation.favorites.to} state={navigationState}>Yêu thích</NavLink>
+            <Link to="/#mon-goi-y" state={navigationState}>Món nổi bật</Link>
           </nav>
           <nav className="site-footer__group" aria-labelledby="footer-order">
             <h2 id="footer-order">Đặt món</h2>
-            <Link to="/cart" state={navigationState}>Giỏ hàng</Link>
-            <Link to="/checkout" state={navigationState}>Thanh toán COD</Link>
+            <NavLink to={navigation.cart.to} state={navigationState}>Giỏ hàng</NavLink>
+            <NavLink to="/checkout" state={navigationState}>Thanh toán COD</NavLink>
             <Link to="/#cach-dat-mon" state={navigationState}>Hướng dẫn đặt món</Link>
           </nav>
           <div className="site-footer__group">
             <h2>Về LunchGo</h2>
+            <NavLink to={navigation.account.to} state={navigationState}>Tài khoản</NavLink>
             <span>Dự án Front End</span>
             <span>Không thanh toán thật</span>
             <span>Giao diện học phần</span>
