@@ -55,7 +55,7 @@ export function submitReview(
     }
   }
 
-  const order = getOrderById(draft.orderId)
+  const order = getOrderById(draft.orderId, userId)
 
   if (
     !order ||

@@ -1,9 +1,8 @@
-import { useMemo } from 'react'
 import { Link, useOutletContext } from 'react-router'
 import { useAppSelector } from '@/app/hooks'
 import { usePageTitle } from '@/app/usePageTitle'
 import { selectCurrentUserId, selectIsAuthenticated } from '@/features/auth/authSlice'
-import { getOrdersByUserId } from '@/features/orders/orderStorage'
+import { useOrders } from '@/features/orders/useOrders'
 import type { Order, OrderStatus } from '@/models'
 import Breadcrumb from '@/components/Breadcrumb'
 import '@/styles/orders.scss'
@@ -75,10 +74,7 @@ function OrdersPage() {
   const isAuthenticated = useAppSelector(selectIsAuthenticated)
   const userId = useAppSelector(selectCurrentUserId)
 
-  const orders = useMemo(() => {
-    if (!userId) return []
-    return getOrdersByUserId(userId)
-  }, [userId])
+  const orders = useOrders(isAuthenticated ? userId : null)
 
   if (!isAuthenticated || !userId) {
     return (

@@ -5,7 +5,7 @@
  * Import từ '@/features/orders/orderQueries'
  */
 
-import { loadOrders } from './orderStorage'
+import { getOrdersByUserId, loadOrders } from './orderStorage'
 import type { Order } from '@/models'
 
 /**
@@ -58,8 +58,8 @@ export function getSoldCountByProduct(productId: string): number {
  * @param userId - ID số của tài khoản DummyJSON
  */
 export function getCompletedOrdersByUser(userId: number): Order[] {
-  return getCompletedOrders()
-    .filter((o) => o.userId === userId)
+  return getOrdersByUserId(userId)
+    .filter((o) => o.status === 'completed')
     .sort(
       (a, b) =>
         new Date(b.completedAt ?? b.createdAt).getTime() -

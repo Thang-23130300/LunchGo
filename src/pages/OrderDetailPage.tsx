@@ -3,8 +3,9 @@ import { Link, useOutletContext, useParams } from 'react-router'
 import { useAppSelector } from '@/app/hooks'
 import { usePageTitle } from '@/app/usePageTitle'
 import { selectCurrentUserId } from '@/features/auth/authSlice'
-import { getOrderById, updateOrderStatus } from '@/features/orders/orderStorage'
-import type { Order, OrderStatus } from '@/models'
+import { updateOrderStatus } from '@/features/orders/orderStorage'
+import { useOrders } from '@/features/orders/useOrders'
+import type { OrderStatus } from '@/models'
 import Breadcrumb from '@/components/Breadcrumb'
 import '@/styles/orders.scss'
 
@@ -95,27 +96,25 @@ function OrderDetailPage() {
 function OrderDetails({ orderId, currentUserId }: { orderId: string | undefined; currentUserId: number | null }) {
   const menuHref = useOutletContext<string>()
 
-  // Đọc từ LocalStorage; dùng state để re-render khi cập nhật
-  const [order, setOrder] = useState<Order | null>(() => {
-    if (!orderId) return null
-    return getOrderById(orderId)
-  })
+  const orders = useOrders(currentUserId)
+  const order = orders.find((saved) => saved.orderId === orderId) ?? null
 
   usePageTitle(order ? `Đơn hàng ${order.orderId}` : 'Chi tiết đơn hàng')
 
   const completeDialogRef = useRef<HTMLDialogElement>(null)
   const cancelDialogRef = useRef<HTMLDialogElement>(null)
   const [updating, setUpdating] = useState(false)
+  const [updateError, setUpdateError] = useState('')
 
   const handleUpdateStatus = useCallback(
     (newStatus: OrderStatus) => {
       if (!orderId || updating) return
       setUpdating(true)
-      const updated = updateOrderStatus(orderId, newStatus)
-      if (updated) setOrder(updated)
+      const updated = updateOrderStatus(orderId, currentUserId, newStatus)
+      setUpdateError(updated ? '' : 'Không thể cập nhật đơn hàng. Vui lòng tải lại hoặc kiểm tra quyền lưu dữ liệu của trình duyệt.')
       setUpdating(false)
     },
-    [orderId, updating]
+    [orderId, currentUserId, updating]
   )
 
   // ── Không tìm thấy đơn ──────────────────────────────────────────────────────
@@ -125,7 +124,7 @@ function OrderDetails({ orderId, currentUserId }: { orderId: string | undefined;
         <Breadcrumb items={[{ label: 'Lịch sử mua hàng', to: '/orders' }, { label: 'Chi tiết đơn hàng' }]} />
         <div className="order-detail__not-found">
           <h1>Không tìm thấy đơn hàng</h1>
-          <p>Mã đơn không tồn tại hoặc đã bị xóa.</p>
+          <p>Mã đơn không tồn tại hoặc không thuộc tài khoản đang đăng nhập.</p>
           <Link to="/orders" state={{ fromMenu: menuHref }} className="site-button site-button--primary" style={{ marginTop: 8 }}>
             Về lịch sử mua hàng
           </Link>
@@ -135,7 +134,7 @@ function OrderDetails({ orderId, currentUserId }: { orderId: string | undefined;
   }
 
   // ── Đơn không thuộc tài khoản hiện tại ─────────────────────────────────────
-  if (order.userId !== null && order.userId !== currentUserId) {
+  if (order.userId !== currentUserId) {
     return (
       <section className="orders-page">
         <Breadcrumb items={[{ label: 'Lịch sử mua hàng', to: '/orders' }, { label: 'Chi tiết đơn hàng' }]} />
@@ -266,6 +265,7 @@ function OrderDetails({ orderId, currentUserId }: { orderId: string | undefined;
           <div className="order-detail__status-card">
             <h2 className="order-detail__status-title">Trạng thái đơn hàng</h2>
             <StatusBadge status={order.status} />
+            {updateError && <p role="alert">{updateError}</p>}
 
             <div className="order-detail__status-time">
               {isPlaced && (
@@ -305,7 +305,7 @@ function OrderDetails({ orderId, currentUserId }: { orderId: string | undefined;
                 {order.items.map((item) => (
                   <Link
                     key={item.productId}
-                    to={`/product/${encodeURIComponent(item.productId)}`}
+                    to={`/product/${encodeURIComponent(item.productId)}#reviews`}
                     state={{ fromMenu: menuHref }}
                     className="order-detail__action-btn order-detail__action-btn--review"
                   >
