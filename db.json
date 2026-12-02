@@ -1055,6 +1055,233 @@
       "ingredients": [],
       "isAvailable": true,
       "isFeatured": false
+    },
+    {
+      "id": "FOOD055",
+      "name": "Cơm thịt kho trứng",
+      "type": "FOOD",
+      "categoryId": "CAT01",
+      "category": "Com",
+      "description": "Cơm trắng dùng với thịt ba chỉ kho trứng đậm đà, ăn kèm rau và dưa leo.",
+      "price": 50000,
+      "image": "/products/Com/com-thit-kho-trung.jpg",
+      "imageFileName": "com-thit-kho-trung.jpg",
+      "source": "local",
+      "ingredients": [
+        "Cơm",
+        "thịt ba chỉ",
+        "trứng",
+        "nước dừa",
+        "dưa leo"
+      ],
+      "isAvailable": true,
+      "isFeatured": false
+    },
+    {
+      "id": "FOOD056",
+      "name": "Cơm chay thập cẩm",
+      "type": "FOOD",
+      "categoryId": "CAT01",
+      "category": "Com",
+      "description": "Cơm trắng kèm đậu hũ, nấm và rau củ xào, dùng cùng nước tương.",
+      "price": 40000,
+      "image": "/products/Com/com-chay-thap-cam.jpg",
+      "imageFileName": "com-chay-thap-cam.jpg",
+      "source": "local",
+      "ingredients": [
+        "Cơm",
+        "đậu hũ",
+        "nấm",
+        "rau củ"
+      ],
+      "isAvailable": true,
+      "isFeatured": false
+    },
+    {
+      "id": "FOOD057",
+      "name": "Cơm heo quay",
+      "type": "FOOD",
+      "categoryId": "CAT01",
+      "category": "Com",
+      "description": "Cơm nóng ăn kèm heo quay da giòn, đồ chua, dưa leo và nước sốt.",
+      "price": 55000,
+      "image": "/products/Com/com-heo-quay.jpg",
+      "imageFileName": "com-heo-quay.jpg",
+      "source": "local",
+      "ingredients": [
+        "Cơm",
+        "heo quay",
+        "dưa leo",
+        "đồ chua"
+      ],
+      "isAvailable": true,
+      "isFeatured": false
+    },
+    {
+      "id": "FOOD058",
+      "name": "Cơm gà nướng",
+      "type": "FOOD",
+      "categoryId": "CAT01",
+      "category": "Com",
+      "description": "Cơm trắng dùng với đùi gà nướng thơm, rau ăn kèm và nước chấm.",
+      "price": 52000,
+      "image": "/products/Com/com-ga-nuong.jpg",
+      "imageFileName": "com-ga-nuong.jpg",
+      "source": "local",
+      "ingredients": [
+        "Cơm",
+        "đùi gà nướng",
+        "rau",
+        "nước chấm"
+      ],
+      "isAvailable": true,
+      "isFeatured": false
+    },
+    {
+      "id": "FOOD059",
+      "name": "Cơm tôm rim mặn",
+      "type": "FOOD",
+      "categoryId": "CAT01",
+      "category": "Com",
+      "description": "Cơm trắng ăn cùng tôm rim mắm đậm vị và rau luộc theo ngày.",
+      "price": 55000,
+      "image": "/products/Com/com-tom-rim-man.jpg",
+      "imageFileName": "com-tom-rim-man.jpg",
+      "source": "local",
+      "ingredients": [
+        "Cơm",
+        "tôm",
+        "nước mắm",
+        "tỏi",
+        "rau luộc"
+      ],
+      "isAvailable": true,
+      "isFeatured": false
+    },
+    {
+      "id": "FOOD060",
+      "name": "Bún chả Hà Nội",
+      "type": "FOOD",
+      "categoryId": "CAT02",
+      "category": "Bun",
+      "description": "Bún tươi cùng thịt heo nướng và chả viên, rau thơm, nước mắm chua ngọt.",
+      "price": 55000,
+      "image": "/products/Bun/bun-cha-ha-noi.jpg",
+      "imageFileName": "bun-cha-ha-noi.jpg",
+      "source": "local",
+      "ingredients": [
+        "Bún",
+        "thịt nướng",
+        "chả viên",
+        "rau",
+        "nước mắm"
+      ],
+      "isAvailable": true,
+      "isFeatured": false
+    },
+    {
+      "id": "FOOD061",
+      "name": "Bún mắm",
+      "type": "FOOD",
+      "categoryId": "CAT02",
+      "category": "Bun",
+      "description": "Bún nước dùng mắm đậm đà với tôm, mực, cá và rau sống.",
+      "price": 60000,
+      "image": "/products/Bun/bun-mam.jpg",
+      "imageFileName": "bun-mam.jpg",
+      "source": "local",
+      "ingredients": [
+        "Bún",
+        "mắm cá",
+        "tôm",
+        "mực",
+        "cá",
+        "rau"
+      ],
+      "isAvailable": true,
+      "isFeatured": false
+    },
+    {
+      "id": "FOOD062",
+      "name": "Bún mọc",
+      "type": "FOOD",
+      "categoryId": "CAT02",
+      "category": "Bun",
+      "description": "Bún nước xương thanh ngọt với mọc thịt nấm mèo, chả lụa và hành ngò.",
+      "price": 45000,
+      "image": "/products/Bun/bun-moc.jpg",
+      "imageFileName": "bun-moc.jpg",
+      "source": "local",
+      "ingredients": [
+        "Bún",
+        "mọc thịt",
+        "nấm mèo",
+        "chả lụa"
+      ],
+      "isAvailable": true,
+      "isFeatured": false
+    },
+    {
+      "id": "FOOD063",
+      "name": "Bún đậu mắm tôm",
+      "type": "FOOD",
+      "categoryId": "CAT02",
+      "category": "Bun",
+      "description": "Mẹt bún lá với đậu hũ chiên, thịt luộc, chả cốm, rau thơm và mắm tôm.",
+      "price": 60000,
+      "image": "/products/Bun/bun-dau-mam-tom.jpg",
+      "imageFileName": "bun-dau-mam-tom.jpg",
+      "source": "local",
+      "ingredients": [
+        "Bún lá",
+        "đậu hũ",
+        "thịt luộc",
+        "chả cốm",
+        "rau"
+      ],
+      "isAvailable": true,
+      "isFeatured": false
+    },
+    {
+      "id": "FOOD064",
+      "name": "Bún măng vịt",
+      "type": "FOOD",
+      "categoryId": "CAT02",
+      "category": "Bun",
+      "description": "Bún nóng dùng với thịt vịt mềm, măng, rau thơm và nước dùng ngọt thanh.",
+      "price": 55000,
+      "image": "/products/Bun/bun-mang-vit.jpg",
+      "imageFileName": "bun-mang-vit.jpg",
+      "source": "local",
+      "ingredients": [
+        "Bún",
+        "thịt vịt",
+        "măng",
+        "hành",
+        "rau"
+      ],
+      "isAvailable": true,
+      "isFeatured": false
+    },
+    {
+      "id": "FOOD065",
+      "name": "Bún ốc",
+      "type": "FOOD",
+      "categoryId": "CAT02",
+      "category": "Bun",
+      "description": "Bún với ốc, cà chua, rau thơm và nước dùng chua thanh.",
+      "price": 48000,
+      "image": "/products/Bun/bun-oc.jpg",
+      "imageFileName": "bun-oc.jpg",
+      "source": "local",
+      "ingredients": [
+        "Bún",
+        "ốc",
+        "cà chua",
+        "rau thơm"
+      ],
+      "isAvailable": true,
+      "isFeatured": false
     }
   ],
   "categories": [
