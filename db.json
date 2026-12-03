@@ -1282,6 +1282,147 @@
       ],
       "isAvailable": true,
       "isFeatured": false
+    },
+    {
+      "id": "FOOD066",
+      "name": "Bánh mì heo quay",
+      "type": "FOOD",
+      "categoryId": "CAT05",
+      "category": "BanhMi",
+      "description": "Bánh mì giòn kẹp heo quay da giòn, đồ chua, dưa leo và rau ngò.",
+      "price": 35000,
+      "image": "/products/BanhMi/banh-mi-heo-quay.jpg",
+      "imageFileName": "banh-mi-heo-quay.jpg",
+      "source": "local",
+      "ingredients": [
+        "Bánh mì",
+        "heo quay",
+        "rau",
+        "dưa leo"
+      ],
+      "isAvailable": true,
+      "isFeatured": false
+    },
+    {
+      "id": "FOOD067",
+      "name": "Bánh mì xíu mại",
+      "type": "FOOD",
+      "categoryId": "CAT05",
+      "category": "BanhMi",
+      "description": "Bánh mì ăn với xíu mại sốt cà chua, rau ngò và dưa leo.",
+      "price": 35000,
+      "image": "/products/BanhMi/banh-mi-xiu-mai.jpg",
+      "imageFileName": "banh-mi-xiu-mai.jpg",
+      "source": "local",
+      "ingredients": [
+        "Bánh mì",
+        "xíu mại",
+        "sốt cà chua",
+        "rau"
+      ],
+      "isAvailable": true,
+      "isFeatured": false
+    },
+    {
+      "id": "FOOD068",
+      "name": "Bánh mì đậu hũ chay",
+      "type": "FOOD",
+      "categoryId": "CAT05",
+      "category": "BanhMi",
+      "description": "Bánh mì giòn kẹp đậu hũ, rau củ, đồ chua và sốt chay.",
+      "price": 30000,
+      "image": "/products/BanhMi/banh-mi-dau-hu-chay.jpg",
+      "imageFileName": "banh-mi-dau-hu-chay.jpg",
+      "source": "local",
+      "ingredients": [
+        "Bánh mì",
+        "đậu hũ",
+        "rau",
+        "đồ chua",
+        "sốt chay"
+      ],
+      "isAvailable": true,
+      "isFeatured": false
+    },
+    {
+      "id": "FOOD069",
+      "name": "Bánh mì bò kho",
+      "type": "FOOD",
+      "categoryId": "CAT05",
+      "category": "BanhMi",
+      "description": "Bánh mì giòn ăn kèm bò kho mềm, cà rốt và nước sốt đậm đà.",
+      "price": 45000,
+      "image": "/products/BanhMi/banh-mi-bo-kho.jpg",
+      "imageFileName": "banh-mi-bo-kho.jpg",
+      "source": "local",
+      "ingredients": [
+        "Bánh mì",
+        "thịt bò kho",
+        "cà rốt",
+        "gia vị"
+      ],
+      "isAvailable": true,
+      "isFeatured": false
+    },
+    {
+      "id": "FOOD070",
+      "name": "Bánh mì chả cá",
+      "type": "FOOD",
+      "categoryId": "CAT05",
+      "category": "BanhMi",
+      "description": "Bánh mì nóng kẹp chả cá chiên, rau thơm, dưa leo và tương ớt.",
+      "price": 30000,
+      "image": "/products/BanhMi/banh-mi-cha-ca.jpg",
+      "imageFileName": "banh-mi-cha-ca.jpg",
+      "source": "local",
+      "ingredients": [
+        "Bánh mì",
+        "chả cá",
+        "rau",
+        "dưa leo"
+      ],
+      "isAvailable": true,
+      "isFeatured": false
+    },
+    {
+      "id": "FOOD071",
+      "name": "Bánh mì thịt nướng",
+      "type": "FOOD",
+      "categoryId": "CAT05",
+      "category": "BanhMi",
+      "description": "Bánh mì giòn kẹp thịt heo nướng, đồ chua, dưa leo và rau thơm.",
+      "price": 35000,
+      "image": "/products/BanhMi/banh-mi-thit-nuong.jpg",
+      "imageFileName": "banh-mi-thit-nuong.jpg",
+      "source": "local",
+      "ingredients": [
+        "Bánh mì",
+        "thịt heo nướng",
+        "đồ chua",
+        "rau"
+      ],
+      "isAvailable": true,
+      "isFeatured": false
+    },
+    {
+      "id": "FOOD072",
+      "name": "Bánh mì chà bông",
+      "type": "FOOD",
+      "categoryId": "CAT05",
+      "category": "BanhMi",
+      "description": "Bánh mì giòn kẹp chà bông, rau thơm và sốt nhẹ.",
+      "price": 28000,
+      "image": "/products/BanhMi/banh-mi-cha-bong.jpg",
+      "imageFileName": "banh-mi-cha-bong.jpg",
+      "source": "local",
+      "ingredients": [
+        "Bánh mì",
+        "chà bông",
+        "rau",
+        "sốt"
+      ],
+      "isAvailable": true,
+      "isFeatured": false
     }
   ],
   "categories": [
@@ -1353,6 +1494,168 @@
       "isRequired": false,
       "minSelection": 0,
       "maxSelection": 5
+    },
+    {
+      "id": "GRP-FOOD055-01",
+      "productId": "FOOD055",
+      "name": "Thêm topping",
+      "selectionType": "MULTIPLE",
+      "isRequired": false,
+      "minSelection": 0,
+      "maxSelection": 3
+    },
+    {
+      "id": "GRP-FOOD056-01",
+      "productId": "FOOD056",
+      "name": "Thêm topping",
+      "selectionType": "MULTIPLE",
+      "isRequired": false,
+      "minSelection": 0,
+      "maxSelection": 3
+    },
+    {
+      "id": "GRP-FOOD057-01",
+      "productId": "FOOD057",
+      "name": "Thêm topping",
+      "selectionType": "MULTIPLE",
+      "isRequired": false,
+      "minSelection": 0,
+      "maxSelection": 3
+    },
+    {
+      "id": "GRP-FOOD058-01",
+      "productId": "FOOD058",
+      "name": "Thêm topping",
+      "selectionType": "MULTIPLE",
+      "isRequired": false,
+      "minSelection": 0,
+      "maxSelection": 3
+    },
+    {
+      "id": "GRP-FOOD059-01",
+      "productId": "FOOD059",
+      "name": "Thêm topping",
+      "selectionType": "MULTIPLE",
+      "isRequired": false,
+      "minSelection": 0,
+      "maxSelection": 3
+    },
+    {
+      "id": "GRP-FOOD060-01",
+      "productId": "FOOD060",
+      "name": "Thêm topping",
+      "selectionType": "MULTIPLE",
+      "isRequired": false,
+      "minSelection": 0,
+      "maxSelection": 3
+    },
+    {
+      "id": "GRP-FOOD061-01",
+      "productId": "FOOD061",
+      "name": "Thêm topping",
+      "selectionType": "MULTIPLE",
+      "isRequired": false,
+      "minSelection": 0,
+      "maxSelection": 3
+    },
+    {
+      "id": "GRP-FOOD062-01",
+      "productId": "FOOD062",
+      "name": "Thêm topping",
+      "selectionType": "MULTIPLE",
+      "isRequired": false,
+      "minSelection": 0,
+      "maxSelection": 3
+    },
+    {
+      "id": "GRP-FOOD063-01",
+      "productId": "FOOD063",
+      "name": "Thêm topping",
+      "selectionType": "MULTIPLE",
+      "isRequired": false,
+      "minSelection": 0,
+      "maxSelection": 3
+    },
+    {
+      "id": "GRP-FOOD064-01",
+      "productId": "FOOD064",
+      "name": "Thêm topping",
+      "selectionType": "MULTIPLE",
+      "isRequired": false,
+      "minSelection": 0,
+      "maxSelection": 3
+    },
+    {
+      "id": "GRP-FOOD065-01",
+      "productId": "FOOD065",
+      "name": "Thêm topping",
+      "selectionType": "MULTIPLE",
+      "isRequired": false,
+      "minSelection": 0,
+      "maxSelection": 3
+    },
+    {
+      "id": "GRP-FOOD066-01",
+      "productId": "FOOD066",
+      "name": "Thêm topping",
+      "selectionType": "MULTIPLE",
+      "isRequired": false,
+      "minSelection": 0,
+      "maxSelection": 3
+    },
+    {
+      "id": "GRP-FOOD067-01",
+      "productId": "FOOD067",
+      "name": "Thêm topping",
+      "selectionType": "MULTIPLE",
+      "isRequired": false,
+      "minSelection": 0,
+      "maxSelection": 3
+    },
+    {
+      "id": "GRP-FOOD068-01",
+      "productId": "FOOD068",
+      "name": "Thêm topping",
+      "selectionType": "MULTIPLE",
+      "isRequired": false,
+      "minSelection": 0,
+      "maxSelection": 3
+    },
+    {
+      "id": "GRP-FOOD069-01",
+      "productId": "FOOD069",
+      "name": "Thêm topping",
+      "selectionType": "MULTIPLE",
+      "isRequired": false,
+      "minSelection": 0,
+      "maxSelection": 3
+    },
+    {
+      "id": "GRP-FOOD070-01",
+      "productId": "FOOD070",
+      "name": "Thêm topping",
+      "selectionType": "MULTIPLE",
+      "isRequired": false,
+      "minSelection": 0,
+      "maxSelection": 3
+    },
+    {
+      "id": "GRP-FOOD071-01",
+      "productId": "FOOD071",
+      "name": "Thêm topping",
+      "selectionType": "MULTIPLE",
+      "isRequired": false,
+      "minSelection": 0,
+      "maxSelection": 3
+    },
+    {
+      "id": "GRP-FOOD072-01",
+      "productId": "FOOD072",
+      "name": "Thêm topping",
+      "selectionType": "MULTIPLE",
+      "isRequired": false,
+      "minSelection": 0,
+      "maxSelection": 3
     }
   ],
   "options": [
@@ -1403,6 +1706,384 @@
       "groupId": "GRP-FOOD016-02",
       "name": "Thêm trứng cút",
       "additionalPrice": 10000,
+      "isActive": true
+    },
+    {
+      "id": "OPT-FOOD055-01",
+      "groupId": "GRP-FOOD055-01",
+      "name": "Thêm thịt kho",
+      "additionalPrice": 15000,
+      "isActive": true
+    },
+    {
+      "id": "OPT-FOOD055-02",
+      "groupId": "GRP-FOOD055-01",
+      "name": "Thêm trứng",
+      "additionalPrice": 7000,
+      "isActive": true
+    },
+    {
+      "id": "OPT-FOOD055-03",
+      "groupId": "GRP-FOOD055-01",
+      "name": "Thêm cơm",
+      "additionalPrice": 5000,
+      "isActive": true
+    },
+    {
+      "id": "OPT-FOOD056-01",
+      "groupId": "GRP-FOOD056-01",
+      "name": "Thêm đậu hũ",
+      "additionalPrice": 8000,
+      "isActive": true
+    },
+    {
+      "id": "OPT-FOOD056-02",
+      "groupId": "GRP-FOOD056-01",
+      "name": "Thêm nấm",
+      "additionalPrice": 8000,
+      "isActive": true
+    },
+    {
+      "id": "OPT-FOOD056-03",
+      "groupId": "GRP-FOOD056-01",
+      "name": "Thêm cơm",
+      "additionalPrice": 5000,
+      "isActive": true
+    },
+    {
+      "id": "OPT-FOOD057-01",
+      "groupId": "GRP-FOOD057-01",
+      "name": "Thêm heo quay",
+      "additionalPrice": 18000,
+      "isActive": true
+    },
+    {
+      "id": "OPT-FOOD057-02",
+      "groupId": "GRP-FOOD057-01",
+      "name": "Thêm cơm",
+      "additionalPrice": 5000,
+      "isActive": true
+    },
+    {
+      "id": "OPT-FOOD057-03",
+      "groupId": "GRP-FOOD057-01",
+      "name": "Thêm trứng",
+      "additionalPrice": 7000,
+      "isActive": true
+    },
+    {
+      "id": "OPT-FOOD058-01",
+      "groupId": "GRP-FOOD058-01",
+      "name": "Thêm gà nướng",
+      "additionalPrice": 18000,
+      "isActive": true
+    },
+    {
+      "id": "OPT-FOOD058-02",
+      "groupId": "GRP-FOOD058-01",
+      "name": "Thêm cơm",
+      "additionalPrice": 5000,
+      "isActive": true
+    },
+    {
+      "id": "OPT-FOOD058-03",
+      "groupId": "GRP-FOOD058-01",
+      "name": "Thêm trứng",
+      "additionalPrice": 7000,
+      "isActive": true
+    },
+    {
+      "id": "OPT-FOOD059-01",
+      "groupId": "GRP-FOOD059-01",
+      "name": "Thêm tôm",
+      "additionalPrice": 20000,
+      "isActive": true
+    },
+    {
+      "id": "OPT-FOOD059-02",
+      "groupId": "GRP-FOOD059-01",
+      "name": "Thêm cơm",
+      "additionalPrice": 5000,
+      "isActive": true
+    },
+    {
+      "id": "OPT-FOOD059-03",
+      "groupId": "GRP-FOOD059-01",
+      "name": "Thêm rau",
+      "additionalPrice": 5000,
+      "isActive": true
+    },
+    {
+      "id": "OPT-FOOD060-01",
+      "groupId": "GRP-FOOD060-01",
+      "name": "Thêm chả nướng",
+      "additionalPrice": 18000,
+      "isActive": true
+    },
+    {
+      "id": "OPT-FOOD060-02",
+      "groupId": "GRP-FOOD060-01",
+      "name": "Thêm thịt nướng",
+      "additionalPrice": 18000,
+      "isActive": true
+    },
+    {
+      "id": "OPT-FOOD060-03",
+      "groupId": "GRP-FOOD060-01",
+      "name": "Thêm bún",
+      "additionalPrice": 5000,
+      "isActive": true
+    },
+    {
+      "id": "OPT-FOOD061-01",
+      "groupId": "GRP-FOOD061-01",
+      "name": "Thêm tôm",
+      "additionalPrice": 15000,
+      "isActive": true
+    },
+    {
+      "id": "OPT-FOOD061-02",
+      "groupId": "GRP-FOOD061-01",
+      "name": "Thêm mực",
+      "additionalPrice": 15000,
+      "isActive": true
+    },
+    {
+      "id": "OPT-FOOD061-03",
+      "groupId": "GRP-FOOD061-01",
+      "name": "Thêm bún",
+      "additionalPrice": 5000,
+      "isActive": true
+    },
+    {
+      "id": "OPT-FOOD062-01",
+      "groupId": "GRP-FOOD062-01",
+      "name": "Thêm mọc",
+      "additionalPrice": 12000,
+      "isActive": true
+    },
+    {
+      "id": "OPT-FOOD062-02",
+      "groupId": "GRP-FOOD062-01",
+      "name": "Thêm chả lụa",
+      "additionalPrice": 10000,
+      "isActive": true
+    },
+    {
+      "id": "OPT-FOOD062-03",
+      "groupId": "GRP-FOOD062-01",
+      "name": "Thêm bún",
+      "additionalPrice": 5000,
+      "isActive": true
+    },
+    {
+      "id": "OPT-FOOD063-01",
+      "groupId": "GRP-FOOD063-01",
+      "name": "Thêm đậu hũ",
+      "additionalPrice": 8000,
+      "isActive": true
+    },
+    {
+      "id": "OPT-FOOD063-02",
+      "groupId": "GRP-FOOD063-01",
+      "name": "Thêm chả cốm",
+      "additionalPrice": 15000,
+      "isActive": true
+    },
+    {
+      "id": "OPT-FOOD063-03",
+      "groupId": "GRP-FOOD063-01",
+      "name": "Thêm thịt luộc",
+      "additionalPrice": 15000,
+      "isActive": true
+    },
+    {
+      "id": "OPT-FOOD064-01",
+      "groupId": "GRP-FOOD064-01",
+      "name": "Thêm thịt vịt",
+      "additionalPrice": 20000,
+      "isActive": true
+    },
+    {
+      "id": "OPT-FOOD064-02",
+      "groupId": "GRP-FOOD064-01",
+      "name": "Thêm măng",
+      "additionalPrice": 8000,
+      "isActive": true
+    },
+    {
+      "id": "OPT-FOOD064-03",
+      "groupId": "GRP-FOOD064-01",
+      "name": "Thêm bún",
+      "additionalPrice": 5000,
+      "isActive": true
+    },
+    {
+      "id": "OPT-FOOD065-01",
+      "groupId": "GRP-FOOD065-01",
+      "name": "Thêm ốc",
+      "additionalPrice": 15000,
+      "isActive": true
+    },
+    {
+      "id": "OPT-FOOD065-02",
+      "groupId": "GRP-FOOD065-01",
+      "name": "Thêm đậu hũ",
+      "additionalPrice": 7000,
+      "isActive": true
+    },
+    {
+      "id": "OPT-FOOD065-03",
+      "groupId": "GRP-FOOD065-01",
+      "name": "Thêm bún",
+      "additionalPrice": 5000,
+      "isActive": true
+    },
+    {
+      "id": "OPT-FOOD066-01",
+      "groupId": "GRP-FOOD066-01",
+      "name": "Thêm heo quay",
+      "additionalPrice": 15000,
+      "isActive": true
+    },
+    {
+      "id": "OPT-FOOD066-02",
+      "groupId": "GRP-FOOD066-01",
+      "name": "Thêm pate",
+      "additionalPrice": 5000,
+      "isActive": true
+    },
+    {
+      "id": "OPT-FOOD066-03",
+      "groupId": "GRP-FOOD066-01",
+      "name": "Thêm rau",
+      "additionalPrice": 3000,
+      "isActive": true
+    },
+    {
+      "id": "OPT-FOOD067-01",
+      "groupId": "GRP-FOOD067-01",
+      "name": "Thêm xíu mại",
+      "additionalPrice": 10000,
+      "isActive": true
+    },
+    {
+      "id": "OPT-FOOD067-02",
+      "groupId": "GRP-FOOD067-01",
+      "name": "Thêm trứng",
+      "additionalPrice": 7000,
+      "isActive": true
+    },
+    {
+      "id": "OPT-FOOD067-03",
+      "groupId": "GRP-FOOD067-01",
+      "name": "Thêm pate",
+      "additionalPrice": 5000,
+      "isActive": true
+    },
+    {
+      "id": "OPT-FOOD068-01",
+      "groupId": "GRP-FOOD068-01",
+      "name": "Thêm đậu hũ",
+      "additionalPrice": 8000,
+      "isActive": true
+    },
+    {
+      "id": "OPT-FOOD068-02",
+      "groupId": "GRP-FOOD068-01",
+      "name": "Thêm nấm",
+      "additionalPrice": 7000,
+      "isActive": true
+    },
+    {
+      "id": "OPT-FOOD068-03",
+      "groupId": "GRP-FOOD068-01",
+      "name": "Thêm rau",
+      "additionalPrice": 3000,
+      "isActive": true
+    },
+    {
+      "id": "OPT-FOOD069-01",
+      "groupId": "GRP-FOOD069-01",
+      "name": "Thêm bò kho",
+      "additionalPrice": 20000,
+      "isActive": true
+    },
+    {
+      "id": "OPT-FOOD069-02",
+      "groupId": "GRP-FOOD069-01",
+      "name": "Thêm bánh mì",
+      "additionalPrice": 8000,
+      "isActive": true
+    },
+    {
+      "id": "OPT-FOOD069-03",
+      "groupId": "GRP-FOOD069-01",
+      "name": "Thêm cà rốt",
+      "additionalPrice": 4000,
+      "isActive": true
+    },
+    {
+      "id": "OPT-FOOD070-01",
+      "groupId": "GRP-FOOD070-01",
+      "name": "Thêm chả cá",
+      "additionalPrice": 12000,
+      "isActive": true
+    },
+    {
+      "id": "OPT-FOOD070-02",
+      "groupId": "GRP-FOOD070-01",
+      "name": "Thêm rau",
+      "additionalPrice": 3000,
+      "isActive": true
+    },
+    {
+      "id": "OPT-FOOD070-03",
+      "groupId": "GRP-FOOD070-01",
+      "name": "Thêm pate",
+      "additionalPrice": 5000,
+      "isActive": true
+    },
+    {
+      "id": "OPT-FOOD071-01",
+      "groupId": "GRP-FOOD071-01",
+      "name": "Thêm thịt nướng",
+      "additionalPrice": 12000,
+      "isActive": true
+    },
+    {
+      "id": "OPT-FOOD071-02",
+      "groupId": "GRP-FOOD071-01",
+      "name": "Thêm pate",
+      "additionalPrice": 5000,
+      "isActive": true
+    },
+    {
+      "id": "OPT-FOOD071-03",
+      "groupId": "GRP-FOOD071-01",
+      "name": "Thêm trứng",
+      "additionalPrice": 7000,
+      "isActive": true
+    },
+    {
+      "id": "OPT-FOOD072-01",
+      "groupId": "GRP-FOOD072-01",
+      "name": "Thêm chà bông",
+      "additionalPrice": 10000,
+      "isActive": true
+    },
+    {
+      "id": "OPT-FOOD072-02",
+      "groupId": "GRP-FOOD072-01",
+      "name": "Thêm phô mai",
+      "additionalPrice": 6000,
+      "isActive": true
+    },
+    {
+      "id": "OPT-FOOD072-03",
+      "groupId": "GRP-FOOD072-01",
+      "name": "Thêm pate",
+      "additionalPrice": 5000,
       "isActive": true
     }
   ],

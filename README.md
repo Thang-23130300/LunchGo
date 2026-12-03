@@ -6,7 +6,7 @@ LunchGo V1.0 là dự án web đồ ăn trưa, dùng React, JSON Server cho Data
 
 - Frontend: ReactJS, TypeScript/TSX, Node.js, Redux, Hooks và Props/State.
 - Giao diện: Bootstrap, SCSS, HTML5/CSS3.
-- Catalog hiện tại: Dataset V1 gồm 48 sản phẩm và 10 danh mục trong `db.json`, dùng chung cho Home, Menu, chi tiết và giỏ hàng. Giá dùng VND; các client/seed tuần 1 được giữ để tương thích phần cũ.
+- Catalog hiện tại: 84 sản phẩm (72 món ăn, 12 nước uống) và 10 danh mục trong `db.json`, gồm Dataset V1 và các đợt bổ sung V2, dùng chung cho Home, Menu, chi tiết và giỏ hàng. Giá dùng VND; các client/seed tuần 1 được giữ để tương thích phần cũ.
 - Redux quản lý catalog, giỏ hàng và phiên đăng nhập. LocalStorage lưu token, giỏ, hồ sơ bổ sung, yêu thích, đơn hàng và đánh giá theo quy ước L07 bên dưới. URL giữ trạng thái tìm kiếm, bộ lọc và phân trang.
 
 L02 sử dụng Vite để khởi tạo React/TypeScript; L05 sử dụng React Router `8.5.1` để điều hướng. L06 dùng Redux Toolkit `2.13.0`, React Redux `9.3.1`, Bootstrap `5.3.8` và Sass `1.107.1`. Không tự thêm backend hoặc dùng Supabase/MockAPI khi chưa được giảng viên cho phép.
@@ -72,16 +72,32 @@ API phục vụ `db.json` tại `http://127.0.0.1:3001`. Chạy giao diện bằ
 
 | Collection | URL | Dữ liệu mẫu |
 | --- | --- | --- |
-| products | `/products` | 48 sản phẩm — 36 món ăn và 12 nước uống |
+| products | `/products` | 84 sản phẩm — 72 món ăn và 12 nước uống |
 | categories | `/categories` | 10 danh mục |
-| optionGroups | `/optionGroups` | 3 nhóm tùy chọn |
-| options | `/options` | 7 lựa chọn |
+| optionGroups | `/optionGroups` | 21 nhóm tùy chọn |
+| options | `/options` | 61 lựa chọn |
 
 Toàn bộ 48 sản phẩm được nhập từ sheet **Nhập dữ liệu**, dòng 6–53 của `LunchGo_Dataset_V1.xlsx`. ID sản phẩm giữ nguyên `FOOD001`–`FOOD036` và `DRINK001`–`DRINK012`. Mười danh mục lấy từ sheet **Phân công & hướng dẫn**, dòng 20–29, giữ ID `CAT01`–`CAT10` và đổi tên theo quy ước ASCII đã thống nhất. Giá cơ bản dùng VND. Ba nhóm và bảy lựa chọn đã nhập cho `FOOD015`, `FOOD016` được giữ trong API, với giá thêm đã nhân 1.000 theo xác nhận của người cung cấp dữ liệu.
 
 Quan hệ dữ liệu là `products.categoryId → categories.id`, `optionGroups.productId → products.id` và `options.groupId → optionGroups.id`. Có thể kiểm tra `/products/FOOD015`, `/optionGroups?productId=FOOD016` và `/options?groupId=GRP-FOOD016-02`.
 
 `image` là đường dẫn `/products/<tên danh mục>/<tên file ảnh>`, tương ứng với file trong `src/assets/products/`. Toàn bộ 48 ảnh đã được kiểm tra tên file và định dạng JPG/PNG theo Excel. `imageFileName` giữ chính xác tên và đuôi ảnh gốc, `imageSourceUrl` giữ nguồn ảnh trong Excel. `ingredients` là mảng rỗng vì Excel chưa có cột nguyên liệu riêng. `Có`/`Không` được chuyển thành boolean cho `isAvailable` và `isFeatured`.
+
+### Bổ sung V2 — 18 món của Người 1
+
+Nhập từ sheet **Sản phẩm và Topping** của `LunchGo_Nguoi1_V2_18_mon_Topping_1_sheet_ID_chinh_thuc.xlsx`: 18 món ở dòng 6–23 và 54 topping ở dòng 28–81. Giữ nguyên các món hiện có mang ID `FOOD037`–`FOOD054`; theo xác nhận của người cung cấp dữ liệu, cấp ID mới cho đợt nhập này:
+
+| ID trong Excel | ID trong ứng dụng | Danh mục | Số món |
+| --- | --- | --- | --- |
+| FOOD037–FOOD041 | FOOD055–FOOD059 | Com / CAT01 | 5 |
+| FOOD042–FOOD047 | FOOD060–FOOD065 | Bun / CAT02 | 6 |
+| FOOD048–FOOD054 | FOOD066–FOOD072 | BanhMi / CAT05 | 7 |
+
+Mã nhóm và topping đổi cùng ID sản phẩm: ví dụ `GRP-FOOD037-01` → `GRP-FOOD055-01`, `OPT-FOOD037-01` → `OPT-FOOD055-01`. Mỗi món có một nhóm MULTIPLE, không bắt buộc, chọn 0–3 topping. Giá món và phụ thu giữ nguyên đơn vị VNĐ trong Excel, không nhân 1.000; nguyên liệu tách theo dấu `;`. Cả 18 món đều đang bán và không đánh dấu nổi bật.
+
+18 nhóm và 54 topping mới được thêm vào cả `db.json` và `src/data/optionGroups.json` / `src/data/options.json` để giao diện chi tiết, giỏ và Checkout dùng được ngay. Dữ liệu có trước ở mỗi nơi được giữ nguyên, vì vậy tổng số nhóm/lựa chọn của API và file giao diện có thể khác nhau.
+
+Chưa có ảnh cho 18 món mới. `imageFileName` giữ nguyên tên `.jpg` trong Excel, `image` là `/products/<danh mục>/<tên file>`. Thêm ảnh vào `src/assets/products/Com/`, `src/assets/products/Bun/` hoặc `src/assets/products/BanhMi/` đúng tên đã khai báo, rồi build lại. Không đổi tên/định dạng hoặc tạo ảnh thay thế; giao diện tiếp tục dùng ảnh dự phòng sẵn có trong lúc chờ ảnh thật.
 
 ### Thư mục ảnh sản phẩm
 

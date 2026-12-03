@@ -169,5 +169,167 @@
     "isRequired": false,
     "minSelection": 0,
     "maxSelection": 1
+  },
+  {
+    "id": "GRP-FOOD055-01",
+    "productId": "FOOD055",
+    "name": "Thêm topping",
+    "selectionType": "MULTIPLE",
+    "isRequired": false,
+    "minSelection": 0,
+    "maxSelection": 3
+  },
+  {
+    "id": "GRP-FOOD056-01",
+    "productId": "FOOD056",
+    "name": "Thêm topping",
+    "selectionType": "MULTIPLE",
+    "isRequired": false,
+    "minSelection": 0,
+    "maxSelection": 3
+  },
+  {
+    "id": "GRP-FOOD057-01",
+    "productId": "FOOD057",
+    "name": "Thêm topping",
+    "selectionType": "MULTIPLE",
+    "isRequired": false,
+    "minSelection": 0,
+    "maxSelection": 3
+  },
+  {
+    "id": "GRP-FOOD058-01",
+    "productId": "FOOD058",
+    "name": "Thêm topping",
+    "selectionType": "MULTIPLE",
+    "isRequired": false,
+    "minSelection": 0,
+    "maxSelection": 3
+  },
+  {
+    "id": "GRP-FOOD059-01",
+    "productId": "FOOD059",
+    "name": "Thêm topping",
+    "selectionType": "MULTIPLE",
+    "isRequired": false,
+    "minSelection": 0,
+    "maxSelection": 3
+  },
+  {
+    "id": "GRP-FOOD060-01",
+    "productId": "FOOD060",
+    "name": "Thêm topping",
+    "selectionType": "MULTIPLE",
+    "isRequired": false,
+    "minSelection": 0,
+    "maxSelection": 3
+  },
+  {
+    "id": "GRP-FOOD061-01",
+    "productId": "FOOD061",
+    "name": "Thêm topping",
+    "selectionType": "MULTIPLE",
+    "isRequired": false,
+    "minSelection": 0,
+    "maxSelection": 3
+  },
+  {
+    "id": "GRP-FOOD062-01",
+    "productId": "FOOD062",
+    "name": "Thêm topping",
+    "selectionType": "MULTIPLE",
+    "isRequired": false,
+    "minSelection": 0,
+    "maxSelection": 3
+  },
+  {
+    "id": "GRP-FOOD063-01",
+    "productId": "FOOD063",
+    "name": "Thêm topping",
+    "selectionType": "MULTIPLE",
+    "isRequired": false,
+    "minSelection": 0,
+    "maxSelection": 3
+  },
+  {
+    "id": "GRP-FOOD064-01",
+    "productId": "FOOD064",
+    "name": "Thêm topping",
+    "selectionType": "MULTIPLE",
+    "isRequired": false,
+    "minSelection": 0,
+    "maxSelection": 3
+  },
+  {
+    "id": "GRP-FOOD065-01",
+    "productId": "FOOD065",
+    "name": "Thêm topping",
+    "selectionType": "MULTIPLE",
+    "isRequired": false,
+    "minSelection": 0,
+    "maxSelection": 3
+  },
+  {
+    "id": "GRP-FOOD066-01",
+    "productId": "FOOD066",
+    "name": "Thêm topping",
+    "selectionType": "MULTIPLE",
+    "isRequired": false,
+    "minSelection": 0,
+    "maxSelection": 3
+  },
+  {
+    "id": "GRP-FOOD067-01",
+    "productId": "FOOD067",
+    "name": "Thêm topping",
+    "selectionType": "MULTIPLE",
+    "isRequired": false,
+    "minSelection": 0,
+    "maxSelection": 3
+  },
+  {
+    "id": "GRP-FOOD068-01",
+    "productId": "FOOD068",
+    "name": "Thêm topping",
+    "selectionType": "MULTIPLE",
+    "isRequired": false,
+    "minSelection": 0,
+    "maxSelection": 3
+  },
+  {
+    "id": "GRP-FOOD069-01",
+    "productId": "FOOD069",
+    "name": "Thêm topping",
+    "selectionType": "MULTIPLE",
+    "isRequired": false,
+    "minSelection": 0,
+    "maxSelection": 3
+  },
+  {
+    "id": "GRP-FOOD070-01",
+    "productId": "FOOD070",
+    "name": "Thêm topping",
+    "selectionType": "MULTIPLE",
+    "isRequired": false,
+    "minSelection": 0,
+    "maxSelection": 3
+  },
+  {
+    "id": "GRP-FOOD071-01",
+    "productId": "FOOD071",
+    "name": "Thêm topping",
+    "selectionType": "MULTIPLE",
+    "isRequired": false,
+    "minSelection": 0,
+    "maxSelection": 3
+  },
+  {
+    "id": "GRP-FOOD072-01",
+    "productId": "FOOD072",
+    "name": "Thêm topping",
+    "selectionType": "MULTIPLE",
+    "isRequired": false,
+    "minSelection": 0,
+    "maxSelection": 3
   }
 ]
