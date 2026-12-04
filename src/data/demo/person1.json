@@ -1,7 +1,7 @@
 {
   "owner": "person1",
   "version": 2,
-  "enabled": false,
+  "enabled": true,
   "productIds": [
     "FOOD001",
     "FOOD002",
@@ -2758,5 +2758,351 @@
       }
     }
   ],
-  "orders": []
+  "orders": [
+    {
+      "templateId": "01",
+      "deliveryAddress": "18 Nguyễn Thị Minh Khai, phường Đa Kao, TP. Hồ Chí Minh",
+      "note": "Giao tại sảnh, gọi trước khi đến.",
+      "items": [
+        {
+          "itemId": "P1-LINE-01-0-FOOD001",
+          "productId": "FOOD001",
+          "productName": "Cơm tấm sườn bì chả",
+          "quantity": 1,
+          "unitPrice": 59000,
+          "selectedOptions": [],
+          "lineTotal": 59000
+        }
+      ],
+      "subtotal": 59000,
+      "discount": 0,
+      "voucherCode": null,
+      "total": 59000,
+      "paymentMethod": "cod",
+      "status": "completed",
+      "createdAt": "2026-12-02T04:10:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person1",
+        "version": 2
+      },
+      "completedAt": "2026-12-02T05:05:00.000Z",
+      "useAccountAddress": false
+    },
+    {
+      "templateId": "02",
+      "deliveryAddress": "42 Nguyễn Đình Chiểu, phường Tân Định, TP. Hồ Chí Minh",
+      "note": "Để nước chấm và rau riêng giúp mình.",
+      "items": [
+        {
+          "itemId": "P1-LINE-02-0-FOOD055",
+          "productId": "FOOD055",
+          "productName": "Cơm thịt kho trứng",
+          "quantity": 2,
+          "unitPrice": 72000,
+          "selectedOptions": [
+            {
+              "id": "OPT-FOOD055-01",
+              "name": "Thêm thịt kho",
+              "additionalPrice": 15000
+            },
+            {
+              "id": "OPT-FOOD055-02",
+              "name": "Thêm trứng",
+              "additionalPrice": 7000
+            }
+          ],
+          "lineTotal": 144000
+        },
+        {
+          "itemId": "P1-LINE-02-1-FOOD060",
+          "productId": "FOOD060",
+          "productName": "Bún chả Hà Nội",
+          "quantity": 1,
+          "unitPrice": 73000,
+          "selectedOptions": [
+            {
+              "id": "OPT-FOOD060-01",
+              "name": "Thêm chả nướng",
+              "additionalPrice": 18000
+            }
+          ],
+          "lineTotal": 73000
+        },
+        {
+          "itemId": "P1-LINE-02-2-FOOD012",
+          "productId": "FOOD012",
+          "productName": "Bánh mì pate trứng",
+          "quantity": 1,
+          "unitPrice": 25000,
+          "selectedOptions": [],
+          "lineTotal": 25000
+        }
+      ],
+      "subtotal": 242000,
+      "discount": 24200,
+      "voucherCode": "WELCOME10",
+      "total": 217800,
+      "paymentMethod": "cod",
+      "status": "completed",
+      "createdAt": "2026-12-04T04:25:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person1",
+        "version": 2
+      },
+      "completedAt": "2026-12-04T05:12:00.000Z",
+      "useAccountAddress": false
+    },
+    {
+      "templateId": "03",
+      "deliveryAddress": "26 Trần Quốc Thảo, phường Xuân Hòa, TP. Hồ Chí Minh",
+      "note": "Bánh mì ít tương ớt, cảm ơn quán.",
+      "items": [
+        {
+          "itemId": "P1-LINE-03-0-FOOD066",
+          "productId": "FOOD066",
+          "productName": "Bánh mì heo quay",
+          "quantity": 2,
+          "unitPrice": 43000,
+          "selectedOptions": [
+            {
+              "id": "OPT-FOOD066-02",
+              "name": "Thêm pate",
+              "additionalPrice": 5000
+            },
+            {
+              "id": "OPT-FOOD066-03",
+              "name": "Thêm rau",
+              "additionalPrice": 3000
+            }
+          ],
+          "lineTotal": 86000
+        },
+        {
+          "itemId": "P1-LINE-03-1-FOOD007",
+          "productId": "FOOD007",
+          "productName": "Bún riêu cua",
+          "quantity": 1,
+          "unitPrice": 45000,
+          "selectedOptions": [],
+          "lineTotal": 45000
+        }
+      ],
+      "subtotal": 131000,
+      "discount": 20000,
+      "voucherCode": "SAVE20K",
+      "total": 111000,
+      "paymentMethod": "cod",
+      "status": "completed",
+      "createdAt": "2026-12-07T04:15:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person1",
+        "version": 2
+      },
+      "completedAt": "2026-12-07T05:00:00.000Z",
+      "useAccountAddress": false
+    },
+    {
+      "templateId": "04",
+      "deliveryAddress": "65 Võ Thị Sáu, phường Tân Định, TP. Hồ Chí Minh",
+      "note": "Không lấy dụng cụ dùng một lần.",
+      "items": [
+        {
+          "itemId": "P1-LINE-04-0-FOOD059",
+          "productId": "FOOD059",
+          "productName": "Cơm tôm rim mặn",
+          "quantity": 1,
+          "unitPrice": 75000,
+          "selectedOptions": [
+            {
+              "id": "OPT-FOOD059-01",
+              "name": "Thêm tôm",
+              "additionalPrice": 20000
+            }
+          ],
+          "lineTotal": 75000
+        },
+        {
+          "itemId": "P1-LINE-04-1-FOOD068",
+          "productId": "FOOD068",
+          "productName": "Bánh mì đậu hũ chay",
+          "quantity": 1,
+          "unitPrice": 38000,
+          "selectedOptions": [
+            {
+              "id": "OPT-FOOD068-01",
+              "name": "Thêm đậu hũ",
+              "additionalPrice": 8000
+            }
+          ],
+          "lineTotal": 38000
+        },
+        {
+          "itemId": "P1-LINE-04-2-FOOD058",
+          "productId": "FOOD058",
+          "productName": "Cơm gà nướng",
+          "quantity": 1,
+          "unitPrice": 57000,
+          "selectedOptions": [
+            {
+              "id": "OPT-FOOD058-02",
+              "name": "Thêm cơm",
+              "additionalPrice": 5000
+            }
+          ],
+          "lineTotal": 57000
+        },
+        {
+          "itemId": "P1-LINE-04-3-FOOD065",
+          "productId": "FOOD065",
+          "productName": "Bún ốc",
+          "quantity": 1,
+          "unitPrice": 63000,
+          "selectedOptions": [
+            {
+              "id": "OPT-FOOD065-01",
+              "name": "Thêm ốc",
+              "additionalPrice": 15000
+            }
+          ],
+          "lineTotal": 63000
+        }
+      ],
+      "subtotal": 233000,
+      "discount": 34950,
+      "voucherCode": "VIP200K",
+      "total": 198050,
+      "paymentMethod": "cod",
+      "status": "placed",
+      "createdAt": "2026-12-08T04:05:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person1",
+        "version": 2
+      },
+      "useAccountAddress": false
+    },
+    {
+      "templateId": "05",
+      "deliveryAddress": "91 Cách Mạng Tháng Tám, phường Bến Thành, TP. Hồ Chí Minh",
+      "note": "Mắm tôm để riêng, giao ở quầy lễ tân.",
+      "items": [
+        {
+          "itemId": "P1-LINE-05-0-FOOD063",
+          "productId": "FOOD063",
+          "productName": "Bún đậu mắm tôm",
+          "quantity": 1,
+          "unitPrice": 75000,
+          "selectedOptions": [
+            {
+              "id": "OPT-FOOD063-02",
+              "name": "Thêm chả cốm",
+              "additionalPrice": 15000
+            }
+          ],
+          "lineTotal": 75000
+        },
+        {
+          "itemId": "P1-LINE-05-1-FOOD071",
+          "productId": "FOOD071",
+          "productName": "Bánh mì thịt nướng",
+          "quantity": 3,
+          "unitPrice": 47000,
+          "selectedOptions": [
+            {
+              "id": "OPT-FOOD071-01",
+              "name": "Thêm thịt nướng",
+              "additionalPrice": 12000
+            }
+          ],
+          "lineTotal": 141000
+        }
+      ],
+      "subtotal": 216000,
+      "discount": 0,
+      "voucherCode": null,
+      "total": 216000,
+      "paymentMethod": "cod",
+      "status": "placed",
+      "createdAt": "2026-12-09T03:50:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person1",
+        "version": 2
+      },
+      "useAccountAddress": true
+    },
+    {
+      "templateId": "06",
+      "deliveryAddress": "37 Nguyễn Văn Thủ, phường Đa Kao, TP. Hồ Chí Minh",
+      "note": "Lịch ăn trưa thay đổi, đã hủy trước khi chuẩn bị.",
+      "items": [
+        {
+          "itemId": "P1-LINE-06-0-FOOD056",
+          "productId": "FOOD056",
+          "productName": "Cơm chay thập cẩm",
+          "quantity": 1,
+          "unitPrice": 48000,
+          "selectedOptions": [
+            {
+              "id": "OPT-FOOD056-02",
+              "name": "Thêm nấm",
+              "additionalPrice": 8000
+            }
+          ],
+          "lineTotal": 48000
+        },
+        {
+          "itemId": "P1-LINE-06-1-FOOD011",
+          "productId": "FOOD011",
+          "productName": "Bánh mì gà xé",
+          "quantity": 1,
+          "unitPrice": 32000,
+          "selectedOptions": [],
+          "lineTotal": 32000
+        },
+        {
+          "itemId": "P1-LINE-06-2-FOOD067",
+          "productId": "FOOD067",
+          "productName": "Bánh mì xíu mại",
+          "quantity": 1,
+          "unitPrice": 45000,
+          "selectedOptions": [
+            {
+              "id": "OPT-FOOD067-01",
+              "name": "Thêm xíu mại",
+              "additionalPrice": 10000
+            }
+          ],
+          "lineTotal": 45000
+        }
+      ],
+      "subtotal": 125000,
+      "discount": 50000,
+      "voucherCode": "LUCKY50",
+      "total": 75000,
+      "paymentMethod": "cod",
+      "status": "cancelled",
+      "createdAt": "2026-12-06T04:20:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person1",
+        "version": 2
+      },
+      "cancelledAt": "2026-12-06T04:32:00.000Z",
+      "useAccountAddress": false
+    }
+  ],
+  "legacyOrderStates": {
+    "1": {
+      "01": "completed",
+      "02": "completed",
+      "03": "completed",
+      "04": "placed",
+      "05": "placed",
+      "06": "cancelled"
+    }
+  }
 }
