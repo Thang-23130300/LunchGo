@@ -207,6 +207,7 @@
     padding: 12px;
     border: 1px solid var(--site-border);
     background: var(--site-tint);
+    overflow: hidden;
   }
 
   &__applied-info {
@@ -214,9 +215,22 @@
     flex-direction: column;
     gap: 2px;
     min-width: 0;
+    overflow: hidden;
 
-    strong { color: var(--site-deep); font-size: 14px; }
-    span { color: var(--site-muted); font-size: 12px; }
+    strong {
+      color: var(--site-deep);
+      font-size: 14px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    span {
+      color: var(--site-muted);
+      font-size: 12px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
   }
 
   &__remove { flex-shrink: 0; min-height: 30px; font-size: 13px; }

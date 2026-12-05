@@ -1,9 +1,9 @@
-import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react'
+import { useEffect, useMemo, useRef, useState, type FormEvent, type KeyboardEvent } from 'react'
 import { Link, useOutletContext, useRevalidator } from 'react-router'
 import { useAppDispatch, useAppSelector } from '@/app/hooks'
 import { usePageTitle } from '@/app/usePageTitle'
 import Breadcrumb from '@/components/Breadcrumb'
-import { clearCart, increaseQuantity, decreaseQuantity, removeFromCart } from '@/features/cart/cartSlice'
+import { clearCart, increaseQuantity, decreaseQuantity, removeFromCart, applyVoucher, removeVoucher } from '@/features/cart/cartSlice'
 import { selectCartSummary } from '@/features/cart/cartSummary'
 import { selectCatalog } from '@/features/catalog/catalogSlice'
 import { fetchUserProfile, restoreSession, selectAuth, selectCurrentUser, selectCurrentUserId } from '@/features/auth/authSlice'
@@ -27,6 +27,18 @@ function isValidPhone(value: string): boolean {
   return /^\+?[\d\s().-]+$/.test(value.trim()) && digits.length >= 7 && digits.length <= 15
 }
 
+/**
+ * Kiểm tra địa chỉ giao hàng hợp lệ.
+ * Yêu cầu: ít nhất 10 ký tự, có cả chữ lẫn số (số nhà + tên đường/phường).
+ */
+function isValidAddress(value: string): boolean {
+  const trimmed = value.trim()
+  if (trimmed.length < 10) return false
+  const hasLetter = /[a-zA-ZÀ-ỹ]/.test(trimmed)
+  const hasDigit = /\d/.test(trimmed)
+  return hasLetter && hasDigit
+}
+
 type FormErrors = Partial<Record<keyof CustomerInfo, string>>
 
 function validateForm(info: CustomerInfo): FormErrors {
@@ -37,7 +49,11 @@ function validateForm(info: CustomerInfo): FormErrors {
   } else if (!isValidPhone(info.phone)) {
     errors.phone = 'Số điện thoại không hợp lệ (cần 7–15 chữ số, có thể có mã quốc gia).'
   }
-  if (!info.address.trim()) errors.address = 'Vui lòng nhập địa chỉ giao hàng.'
+  if (!info.address.trim()) {
+    errors.address = 'Vui lòng nhập địa chỉ giao hàng.'
+  } else if (!isValidAddress(info.address)) {
+    errors.address = 'Địa chỉ chưa hợp lệ. Vui lòng nhập đầy đủ số nhà, tên đường, phường/xã, quận/huyện.'
+  }
   return errors
 }
 
@@ -51,17 +67,39 @@ type OrderSummaryProps = {
   discount: number
   grandTotal: number
   appliedVoucher: AppliedVoucher | undefined
+  voucherError: string | undefined
   canCheckout: boolean
   submitting: boolean
   onIncrease: (productId: string) => void
   onDecrease: (productId: string) => void
   onRemove: (productId: string) => void
+  onApplyVoucher: (code: string) => void
+  onRemoveVoucher: () => void
 }
 
 function OrderSummary({
-  items, total, discount, grandTotal, appliedVoucher, canCheckout, submitting,
-  onIncrease, onDecrease, onRemove,
+  items, total, discount, grandTotal, appliedVoucher, voucherError, canCheckout, submitting,
+  onIncrease, onDecrease, onRemove, onApplyVoucher, onRemoveVoucher,
 }: OrderSummaryProps) {
+  const [voucherInput, setVoucherInput] = useState('')
+  const [voucherTouched, setVoucherTouched] = useState(false)
+
+  function handleApply() {
+    setVoucherTouched(true)
+    if (!voucherInput.trim()) return
+    onApplyVoucher(voucherInput)
+  }
+
+  function handleRemove() {
+    onRemoveVoucher()
+    setVoucherInput('')
+    setVoucherTouched(false)
+  }
+
+  function handleKeyDown(e: KeyboardEvent<HTMLInputElement>) {
+    if (e.key === 'Enter') { e.preventDefault(); handleApply() }
+  }
+
   return (
     <aside className="checkout-summary" aria-labelledby="checkout-summary-title">
       <h2 id="checkout-summary-title" className="checkout-summary__title">Tóm tắt đơn hàng</h2>
@@ -128,6 +166,54 @@ function OrderSummary({
           ))}
 
           <div className="checkout-summary__pricing">
+            {/* Voucher */}
+            <div className="checkout-summary__voucher">
+              {appliedVoucher ? (
+                <div className="checkout-summary__voucher-applied">
+                  <div className="checkout-summary__voucher-info">
+                    <strong>{appliedVoucher.code}</strong>
+                    <span>{appliedVoucher.description}</span>
+                  </div>
+                  <button
+                    type="button"
+                    className="checkout-summary__voucher-remove"
+                    onClick={handleRemove}
+                    aria-label={`Bỏ voucher ${appliedVoucher.code}`}
+                  >
+                    Bỏ
+                  </button>
+                </div>
+              ) : (
+                <>
+                  <label htmlFor="checkout-voucher-input" className="checkout-summary__voucher-label">
+                    Mã voucher
+                  </label>
+                  <div className="checkout-summary__voucher-row">
+                    <input
+                      id="checkout-voucher-input"
+                      type="text"
+                      value={voucherInput}
+                      placeholder="Nhập mã voucher"
+                      autoComplete="off"
+                      onChange={(e) => setVoucherInput(e.target.value)}
+                      onKeyDown={handleKeyDown}
+                    />
+                    <button
+                      type="button"
+                      className="site-button"
+                      onClick={handleApply}
+                      disabled={!voucherInput.trim()}
+                    >
+                      Áp dụng
+                    </button>
+                  </div>
+                  {voucherTouched && voucherError && (
+                    <p className="checkout-summary__voucher-error" role="alert">{voucherError}</p>
+                  )}
+                </>
+              )}
+            </div>
+
             <div className="checkout-summary__row">
               <span>Tạm tính</span>
               <span>{formatPrice(total)}</span>
@@ -350,7 +436,7 @@ function CheckoutPage() {
 function AccountCheckout() {
   const dispatch = useAppDispatch()
   const menuHref = useOutletContext<string>()
-  const { lines, total, discount, grandTotal, voucherCode, appliedVoucher, canCheckout } = useAppSelector(selectCartSummary)
+  const { lines, total, discount, grandTotal, voucherCode, voucherError, appliedVoucher, canCheckout } = useAppSelector(selectCartSummary)
   const { status: catalogStatus } = useAppSelector(selectCatalog)
   const { state: revalidationState, revalidate } = useRevalidator()
   const currentUser = useAppSelector(selectCurrentUser)
@@ -659,11 +745,14 @@ function AccountCheckout() {
             discount={discount}
             grandTotal={grandTotal}
             appliedVoucher={appliedVoucher}
+            voucherError={voucherError}
             canCheckout={canCheckout}
             submitting={submitting}
             onIncrease={(id) => dispatch(increaseQuantity(id))}
             onDecrease={(id) => dispatch(decreaseQuantity(id))}
             onRemove={(id) => dispatch(removeFromCart(id))}
+            onApplyVoucher={(code) => dispatch(applyVoucher(code))}
+            onRemoveVoucher={() => dispatch(removeVoucher())}
           />
         </div>
       </div>
