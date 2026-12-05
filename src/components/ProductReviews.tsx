@@ -235,7 +235,7 @@ function AccountProductReviews({
 
                   <small>
                     {review.isSample
-                      ? 'Đánh giá mẫu'
+                      ? 'Nhận xét món ăn'
                       : 'Đã mua món này'}
                   </small>
                 </div>
