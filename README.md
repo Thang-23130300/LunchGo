@@ -76,6 +76,11 @@ API phục vụ `db.json` tại `http://127.0.0.1:3001`. Chạy giao diện bằ
 | categories | `/categories` | 10 danh mục |
 | optionGroups | `/optionGroups` | 56 nhóm tùy chọn |
 | options | `/options` | 161 lựa chọn |
+| pickupSlots | `/pickupSlots` | 8 khung nhận món đã chốt, từ 11:00 đến 13:00 |
+| pickupRules | `/pickupRules/default` | Tối đa 20 phần FOOD/ngày/khung; không tính đồ uống |
+| deliverySettings | `/deliverySettings/default` | Khoảng ETA mô phỏng 30–45 phút, cấu hình riêng |
+
+Phần API và nghiệp vụ nhận tại quầy/giao tận nơi dùng chung được mô tả tại [API đơn hàng](docs/pickup-api.md), gồm cấu trúc đơn tương thích dữ liệu cũ, sức chứa Pickup, khoảng ETA Delivery và ranh giới tích hợp với Checkout/lịch sử hiện tại.
 
 48 sản phẩm ban đầu được nhập từ sheet **Nhập dữ liệu**, dòng 6–53 của `LunchGo_Dataset_V1.xlsx`. ID sản phẩm giữ nguyên `FOOD001`–`FOOD036` và `DRINK001`–`DRINK012`. Mười danh mục lấy từ sheet **Phân công & hướng dẫn**, dòng 20–29, giữ ID `CAT01`–`CAT10` và đổi tên theo quy ước ASCII đã thống nhất. Giá cơ bản dùng VND. Ba nhóm và bảy lựa chọn đã nhập cho `FOOD015`, `FOOD016` được giữ trong API, với giá thêm đã nhân 1.000 theo xác nhận của người cung cấp dữ liệu.
 
