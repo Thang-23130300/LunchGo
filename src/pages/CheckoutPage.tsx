@@ -14,6 +14,8 @@ import { addOrder } from '@/features/orders/orderStorage'
 import type { AppliedVoucher } from '@/models/voucher'
 import type { ConfirmedOrder, CustomerInfo, OrderDraftItem } from '@/features/checkout/orderTypes'
 import { generateOrderId } from '@/features/checkout/orderTypes'
+import PickupForm from '@/features/checkout/PickupForm'
+import DeliveryForm from '@/features/checkout/DeliveryForm'
 import '../styles/checkout.scss'
 
 // ─── helpers ────────────────────────────────────────────────────────────────
@@ -250,60 +252,6 @@ function OrderSummary({
 
 // ─── FormField ────────────────────────────────────────────────────────────────
 
-type FieldProps = {
-  id: string
-  label: string
-  required?: boolean
-  value: string
-  error?: string
-  type?: string
-  as?: 'input' | 'textarea'
-  inputMode?: React.InputHTMLAttributes<HTMLInputElement>['inputMode']
-  autoComplete?: string
-  placeholder?: string
-  onChange: (value: string) => void
-  onBlur?: () => void
-}
-
-function FormField({
-  id, label, required, value, error, type = 'text',
-  as = 'input', inputMode, autoComplete, placeholder, onChange, onBlur,
-}: FieldProps) {
-  const invalid = !!error
-  const commonProps = {
-    id,
-    value,
-    autoComplete,
-    placeholder,
-    required,
-    'aria-invalid': invalid || undefined,
-    'aria-describedby': invalid ? `${id}-error` : undefined,
-    className: `form-control${invalid ? ' is-invalid' : ''}`,
-    onChange: (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
-      onChange(e.target.value),
-    onBlur,
-  }
-
-  return (
-    <div className="mb-3">
-      <label htmlFor={id} className="form-label">
-        {label}
-        {required && <span className="required-mark" aria-hidden="true">*</span>}
-      </label>
-      {as === 'textarea' ? (
-        <textarea {...commonProps} rows={3} />
-      ) : (
-        <input {...commonProps} type={type} inputMode={inputMode} />
-      )}
-      {invalid && (
-        <div id={`${id}-error`} className="invalid-feedback">
-          {error}
-        </div>
-      )}
-    </div>
-  )
-}
-
 // ─── OrderResult ──────────────────────────────────────────────────────────────
 
 type OrderResultProps = {
@@ -434,6 +382,7 @@ function CheckoutPage() {
 }
 
 function AccountCheckout() {
+  const [mode, setMode] = useState<'pickup' | 'delivery'>('delivery')
   const dispatch = useAppDispatch()
   const menuHref = useOutletContext<string>()
   const { lines, total, discount, grandTotal, voucherCode, voucherError, appliedVoucher, canCheckout } = useAppSelector(selectCartSummary)
@@ -495,6 +444,7 @@ function AccountCheckout() {
   }, [lines])
 
   const formErrors = validateForm(info)
+  if (mode === 'pickup') delete formErrors.address
 
   function visibleError(field: keyof CustomerInfo) {
     return invalidAttempts > 0 || touched[field] ? formErrors[field] : undefined
@@ -511,7 +461,7 @@ function AccountCheckout() {
 
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault()
-    if (!canCheckout || hasConfirmed.current || submitting || auth.status === 'idle' || auth.status === 'loading' || (auth.tokens && !auth.user)) return
+    if (mode === 'pickup' || !canCheckout || hasConfirmed.current || submitting || auth.status === 'idle' || auth.status === 'loading' || (auth.tokens && !auth.user)) return
 
     if (Object.keys(formErrors).length > 0) {
       setInvalidAttempts((attempts) => attempts + 1)
@@ -639,7 +589,7 @@ function AccountCheckout() {
         <Breadcrumb items={[{ label: 'Giỏ hàng', to: '/cart' }, { label: 'Thanh toán' }]} />
 
         <h1 className="checkout-page__title">Thanh toán</h1>
-        <p className="checkout-page__subtitle">Điền thông tin giao hàng và xác nhận đơn hàng demo.</p>
+        <p className="checkout-page__subtitle">Chọn hình thức nhận món và điền thông tin đặt hàng.</p>
         {!currentUser && <p>
           <Link to={buildLoginHref('/checkout')} state={{ fromMenu: menuHref }}>Đăng nhập</Link>{' '}
           để lưu đơn vào lịch sử tài khoản và đánh giá món sau khi nhận hàng. Bạn vẫn có thể đặt đơn khách.
@@ -650,54 +600,18 @@ function AccountCheckout() {
           <div>
             <form ref={formRef} id="checkout-form" onSubmit={handleSubmit} noValidate aria-label="Biểu mẫu thanh toán">
               <div className="checkout-form-card">
-                <h2 className="checkout-form-card__section-title">Thông tin giao hàng</h2>
+                <h2 className="checkout-form-card__section-title">Thông tin người nhận</h2>
                 <div className="checkout-form-card__divider" />
 
-                <FormField
-                  id="checkout-name"
-                  label="Họ và tên"
-                  required
-                  value={info.customerName}
-                  error={visibleError('customerName')}
-                  autoComplete="name"
-                  placeholder="Nguyễn Văn A"
-                  onChange={(v) => handleChange('customerName', v)}
-                  onBlur={() => handleBlur('customerName')}
-                />
-                <FormField
-                  id="checkout-phone"
-                  label="Số điện thoại"
-                  required
-                  type="tel"
-                  inputMode="tel"
-                  value={info.phone}
-                  error={visibleError('phone')}
-                  autoComplete="tel"
-                  placeholder="0901 234 567"
-                  onChange={(v) => handleChange('phone', v)}
-                  onBlur={() => handleBlur('phone')}
-                />
-                <FormField
-                  id="checkout-address"
-                  label="Địa chỉ giao hàng"
-                  required
-                  value={info.address}
-                  error={visibleError('address')}
-                  autoComplete="street-address"
-                  placeholder="Số nhà, đường, phường, quận"
-                  onChange={(v) => handleChange('address', v)}
-                  onBlur={() => handleBlur('address')}
-                />
-                <FormField
-                  id="checkout-note"
-                  label="Ghi chú"
-                  as="textarea"
-                  value={info.note}
-                  autoComplete="off"
-                  placeholder="Ví dụ: giao giờ hành chính"
-                  onChange={(v) => handleChange('note', v)}
-                  onBlur={() => handleBlur('note')}
-                />
+                <fieldset className="checkout-fulfillment" disabled={submitting}>
+                  <legend>Hình thức nhận món</legend>
+                  <div className="checkout-fulfillment__options">
+                    <label><input type="radio" name="fulfillment" checked={mode === 'pickup'} onChange={() => setMode('pickup')} /> Nhận tại quầy (Click & Collect)</label>
+                    <label><input type="radio" name="fulfillment" checked={mode === 'delivery'} onChange={() => setMode('delivery')} /> Giao tận nơi (Delivery)</label>
+                  </div>
+                </fieldset>
+                {mode === 'pickup' ? <PickupForm {...{ info, visibleError, handleChange, handleBlur }} /> : <DeliveryForm {...{ info, visibleError, handleChange, handleBlur }} />}
+                {mode === 'pickup' && <p role="status">Chức năng đặt món tại quầy đang được hoàn thiện.</p>}
 
                 <h2 className="checkout-form-card__section-title" style={{ marginTop: 8 }}>
                   Phương thức thanh toán
@@ -746,7 +660,7 @@ function AccountCheckout() {
             grandTotal={grandTotal}
             appliedVoucher={appliedVoucher}
             voucherError={voucherError}
-            canCheckout={canCheckout}
+            canCheckout={canCheckout && mode === 'delivery'}
             submitting={submitting}
             onIncrease={(id) => dispatch(increaseQuantity(id))}
             onDecrease={(id) => dispatch(decreaseQuantity(id))}
