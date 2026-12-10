@@ -44,3 +44,14 @@ export async function postJson<T>(path: string, body: unknown, signal?: AbortSig
 
   return response.json() as Promise<T>
 }
+
+export async function patchJson<T>(path: string, body: unknown, signal?: AbortSignal): Promise<T> {
+  const response = await fetch(`${API_BASE_URL}/${path}`, {
+    method: 'PATCH',
+    headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+    body: JSON.stringify(body),
+    signal,
+  })
+  if (!response.ok) throw new ApiError(response.status, path)
+  return response.json() as Promise<T>
+}

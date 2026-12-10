@@ -1,5 +1,6 @@
-import type { DemoSeedMetadata, DemoOrderStateHistory, Order, OrderItem, OrderStatus, SelectedOption } from '@/models'
+import type { DemoSeedMetadata, DemoOrderStateHistory, Order, OrderStatus } from '@/models'
 import { getBrowserStorage, readJson, type KeyValueStorage } from '@/utils/safeStorage'
+import { isDemoSeed, isUserId, isValidOrder } from './orderValidation'
 
 /** Khóa cũ chỉ dùng để đọc tương thích dữ liệu trước L07. */
 export const ORDERS_STORAGE_KEY = 'lunchgo:v1:orders'
@@ -8,56 +9,6 @@ const ORDERS_CHANGED_EVENT = 'lunchgo:orders-changed'
 
 export function getOrdersKey(userId: number | null): string {
   return `${ORDERS_PREFIX}${userId ?? 'guest'}`
-}
-
-function isUserId(value: unknown): value is number {
-  return typeof value === 'number' && Number.isSafeInteger(value) && value > 0
-}
-
-function isMoney(value: unknown): value is number {
-  return typeof value === 'number' && Number.isFinite(value) && value >= 0
-}
-
-function isDemoSeed(value: unknown): value is DemoSeedMetadata {
-  if (typeof value !== 'object' || value === null) return false
-  const seed = value as Record<string, unknown>
-  return seed.source === 'lunchgo-demo' && ['person1', 'person2', 'person3'].includes(seed.owner as string) &&
-    typeof seed.version === 'number' && Number.isSafeInteger(seed.version) && seed.version >= 0 &&
-    (seed.userModified === undefined || typeof seed.userModified === 'boolean')
-}
-
-function isOption(value: unknown): value is SelectedOption {
-  if (typeof value !== 'object' || value === null) return false
-  const option = value as Record<string, unknown>
-  return typeof option.id === 'string' && typeof option.name === 'string' && isMoney(option.additionalPrice)
-}
-
-function isOrderItem(value: unknown): value is OrderItem {
-  if (typeof value !== 'object' || value === null) return false
-  const item = value as Record<string, unknown>
-  return typeof item.itemId === 'string' && typeof item.productId === 'string' &&
-    typeof item.productName === 'string' && typeof item.quantity === 'number' &&
-    Number.isSafeInteger(item.quantity) && item.quantity > 0 && isMoney(item.unitPrice) &&
-    isMoney(item.lineTotal) && Array.isArray(item.selectedOptions) && item.selectedOptions.every(isOption)
-}
-
-function isValidOrder(value: unknown): value is Order {
-  if (typeof value !== 'object' || value === null) return false
-  const order = value as Record<string, unknown>
-  if (typeof order.customer !== 'object' || order.customer === null) return false
-  const customer = order.customer as Record<string, unknown>
-  return typeof order.orderId === 'string' && order.orderId.length > 0 &&
-    (order.demoSeed === undefined || isDemoSeed(order.demoSeed)) &&
-    (isUserId(order.userId) || order.userId === null) &&
-    typeof customer.customerName === 'string' && typeof customer.phone === 'string' &&
-    typeof customer.address === 'string' && (customer.note === undefined || typeof customer.note === 'string') &&
-    Array.isArray(order.items) && order.items.length > 0 && order.items.every(isOrderItem) &&
-    isMoney(order.subtotal) && isMoney(order.discount) && isMoney(order.total) &&
-    (order.voucherCode === null || typeof order.voucherCode === 'string') && order.paymentMethod === 'cod' &&
-    ['placed', 'completed', 'cancelled'].includes(order.status as string) &&
-    typeof order.createdAt === 'string' && Number.isFinite(Date.parse(order.createdAt)) &&
-    (order.completedAt === undefined || (typeof order.completedAt === 'string' && Number.isFinite(Date.parse(order.completedAt)))) &&
-    (order.cancelledAt === undefined || (typeof order.cancelledAt === 'string' && Number.isFinite(Date.parse(order.cancelledAt))))
 }
 
 function readOrders(key: string, storage: KeyValueStorage | undefined): Order[] {
