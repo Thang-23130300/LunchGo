@@ -1,14 +1,16 @@
+import type { usePickupSchedule } from './usePickupSchedule'
 import type { CustomerInfo } from './orderTypes'
 import FormField from './FormField'
 
 type Props = {
+  schedule: ReturnType<typeof usePickupSchedule>
   info: CustomerInfo
   visibleError: (field: keyof CustomerInfo) => string | undefined
   handleChange: (field: keyof CustomerInfo, value: string) => void
   handleBlur: (field: keyof CustomerInfo) => void
 }
 
-export default function PickupForm({ info, visibleError, handleChange, handleBlur }: Props) {
+export default function PickupForm({ info, visibleError, handleChange, handleBlur, schedule }: Props) {
   return (
     <>
       <FormField
@@ -47,6 +49,31 @@ export default function PickupForm({ info, visibleError, handleChange, handleBlu
                   onBlur={() => handleBlur('note')}
                 />
       <p className="checkout-pickup-location">Địa điểm nhận món: Quầy LunchGo</p>
+      <section className="checkout-schedule" aria-label="Lịch nhận món">
+        <label htmlFor="pickup-date">Ngày nhận món *</label>
+        <input id="pickup-date" className="form-control" type="date" value={schedule.date} onChange={e => schedule.setDate(e.target.value)} />
+        <p>Số phần FOOD trong giỏ: {schedule.mealCount ?? '—'} / 20</p>
+        {schedule.loading && <p role="status">Đang kiểm tra sức chứa…</p>}
+        {schedule.error && <p role="alert">{schedule.error}</p>}
+        <button type="button" className="btn btn-outline-secondary" onClick={schedule.retry}>Tải lại khung giờ</button>
+        <fieldset disabled={schedule.loading || !!schedule.error}>
+          <legend>Khung giờ nhận món *</legend>
+          <div className="checkout-schedule__slots">
+            {schedule.slots.map(slot => {
+              const capacity = schedule.capacities.find(c => c.pickupSlotId === slot.id)
+              const available = slot.isActive && capacity?.isAvailable === true && !schedule.loading && !schedule.error
+              return <label key={slot.id} className="checkout-schedule__slot">
+                <input type="radio" name="pickup-slot" checked={schedule.slotId === slot.id} disabled={!available} onChange={() => schedule.setSlotId(slot.id)} />
+                <strong>{slot.startTime} – {slot.endTime}</strong>
+                <span>{!slot.isActive ? 'Ngừng hoạt động' : capacity ? 'Đã đặt ' + capacity.reservedMeals + ' · Còn ' + capacity.remainingMeals + ' phần' : 'Chưa có dữ liệu'}</span>
+                {slot.isActive && capacity && !capacity.isAvailable && <span>Không đủ sức chứa</span>}
+              </label>
+            })}
+          </div>
+        </fieldset>
+        {schedule.mealCount !== null && schedule.mealCount > 20 && <p role="alert">Giỏ vượt giới hạn 20 phần FOOD.</p>}
+        {schedule.valid && <p role="status">Lịch nhận món hợp lệ.</p>}
+      </section>
     </>
   )
 }

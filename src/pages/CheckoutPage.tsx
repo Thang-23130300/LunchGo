@@ -15,6 +15,7 @@ import type { AppliedVoucher } from '@/models/voucher'
 import type { ConfirmedOrder, CustomerInfo, OrderDraftItem } from '@/features/checkout/orderTypes'
 import { generateOrderId } from '@/features/checkout/orderTypes'
 import PickupForm from '@/features/checkout/PickupForm'
+import { usePickupSchedule } from '@/features/checkout/usePickupSchedule'
 import DeliveryForm from '@/features/checkout/DeliveryForm'
 import '../styles/checkout.scss'
 
@@ -443,6 +444,8 @@ function AccountCheckout() {
     })
   }, [lines])
 
+  const pickupProducts = useMemo(() => lines.flatMap(line => line.product ? [line.product] : []), [lines])
+  const schedule = usePickupSchedule(mode === 'pickup', orderItems, pickupProducts)
   const formErrors = validateForm(info)
   if (mode === 'pickup') delete formErrors.address
 
@@ -610,8 +613,8 @@ function AccountCheckout() {
                     <label><input type="radio" name="fulfillment" checked={mode === 'delivery'} onChange={() => setMode('delivery')} /> Giao tận nơi (Delivery)</label>
                   </div>
                 </fieldset>
-                {mode === 'pickup' ? <PickupForm {...{ info, visibleError, handleChange, handleBlur }} /> : <DeliveryForm {...{ info, visibleError, handleChange, handleBlur }} />}
-                {mode === 'pickup' && <p role="status">Chức năng đặt món tại quầy đang được hoàn thiện.</p>}
+                {mode === 'pickup' ? <PickupForm {...{ info, visibleError, handleChange, handleBlur }} schedule={schedule} /> : <DeliveryForm {...{ info, visibleError, handleChange, handleBlur }} />}
+                {mode === 'pickup' && <p role="status">Chức năng gửi đơn tại quầy sẽ được mở sau khi tích hợp thanh toán và xác nhận đơn.</p>}
 
                 <h2 className="checkout-form-card__section-title" style={{ marginTop: 8 }}>
                   Phương thức thanh toán
