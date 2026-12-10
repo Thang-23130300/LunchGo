@@ -7,6 +7,7 @@ import { loadCart, saveCart } from '@/features/cart/cartStorage'
 import { getBrowserStorage } from '@/utils/safeStorage'
 import type { KeyValueStorage } from '@/utils/safeStorage'
 import { seedDemoDataForUser } from '@/features/demo/seedDemoData'
+import { seedSampleOrders } from '@/data/sampleOrders'
 
 export function createAppStore(storage: KeyValueStorage | undefined = getBrowserStorage()) {
   const appStore = configureStore({
@@ -33,7 +34,11 @@ export function createAppStore(storage: KeyValueStorage | undefined = getBrowser
     }
     const auth = appStore.getState().auth
     if (auth.status !== 'authenticated' || !auth.user) seededUserId = null
-    else if (seededUserId !== auth.user.id && seedDemoDataForUser(auth.user, storage)) seededUserId = auth.user.id
+    else if (seededUserId !== auth.user.id) {
+      const ownDataReady = seedDemoDataForUser(auth.user, storage)
+      const teammateDataReady = seedSampleOrders(auth.user.id, storage)
+      if (ownDataReady && teammateDataReady) seededUserId = auth.user.id
+    }
   })
 
   return appStore

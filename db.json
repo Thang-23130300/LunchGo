@@ -538,7 +538,10 @@
       "source": "local",
       "ingredients": [],
       "isAvailable": true,
-      "isFeatured": false
+      "isFeatured": false,
+      "baseSoldCount": 72,
+      "baseRating": 4.6,
+      "baseReviewCount": 18
     },
     {
       "id": "FOOD026",
@@ -554,7 +557,10 @@
       "source": "local",
       "ingredients": [],
       "isAvailable": true,
-      "isFeatured": false
+      "isFeatured": false,
+      "baseSoldCount": 85,
+      "baseRating": 4.5,
+      "baseReviewCount": 21
     },
     {
       "id": "FOOD027",
@@ -570,7 +576,10 @@
       "source": "local",
       "ingredients": [],
       "isAvailable": true,
-      "isFeatured": false
+      "isFeatured": false,
+      "baseSoldCount": 58,
+      "baseRating": 4.4,
+      "baseReviewCount": 15
     },
     {
       "id": "FOOD028",
@@ -586,7 +595,10 @@
       "source": "local",
       "ingredients": [],
       "isAvailable": true,
-      "isFeatured": false
+      "isFeatured": false,
+      "baseSoldCount": 90,
+      "baseRating": 4.7,
+      "baseReviewCount": 23
     },
     {
       "id": "FOOD029",
@@ -602,7 +614,10 @@
       "source": "local",
       "ingredients": [],
       "isAvailable": true,
-      "isFeatured": false
+      "isFeatured": false,
+      "baseSoldCount": 95,
+      "baseRating": 4.8,
+      "baseReviewCount": 25
     },
     {
       "id": "FOOD030",
@@ -618,7 +633,10 @@
       "source": "local",
       "ingredients": [],
       "isAvailable": true,
-      "isFeatured": false
+      "isFeatured": false,
+      "baseSoldCount": 110,
+      "baseRating": 4.5,
+      "baseReviewCount": 22
     },
     {
       "id": "FOOD031",
@@ -634,7 +652,10 @@
       "source": "local",
       "ingredients": [],
       "isAvailable": true,
-      "isFeatured": false
+      "isFeatured": false,
+      "baseSoldCount": 130,
+      "baseRating": 4.4,
+      "baseReviewCount": 24
     },
     {
       "id": "FOOD032",
@@ -650,7 +671,10 @@
       "source": "local",
       "ingredients": [],
       "isAvailable": true,
-      "isFeatured": false
+      "isFeatured": false,
+      "baseSoldCount": 68,
+      "baseRating": 4.6,
+      "baseReviewCount": 17
     },
     {
       "id": "FOOD033",
@@ -666,7 +690,10 @@
       "source": "local",
       "ingredients": [],
       "isAvailable": true,
-      "isFeatured": false
+      "isFeatured": false,
+      "baseSoldCount": 55,
+      "baseRating": 4.3,
+      "baseReviewCount": 14
     },
     {
       "id": "FOOD034",
@@ -682,7 +709,10 @@
       "source": "local",
       "ingredients": [],
       "isAvailable": true,
-      "isFeatured": false
+      "isFeatured": false,
+      "baseSoldCount": 48,
+      "baseRating": 4.5,
+      "baseReviewCount": 13
     },
     {
       "id": "FOOD035",
@@ -698,7 +728,10 @@
       "source": "local",
       "ingredients": [],
       "isAvailable": true,
-      "isFeatured": false
+      "isFeatured": false,
+      "baseSoldCount": 38,
+      "baseRating": 4.2,
+      "baseReviewCount": 11
     },
     {
       "id": "FOOD036",
@@ -714,7 +747,10 @@
       "source": "local",
       "ingredients": [],
       "isAvailable": true,
-      "isFeatured": false
+      "isFeatured": false,
+      "baseSoldCount": 44,
+      "baseRating": 4.6,
+      "baseReviewCount": 12
     },
     {
       "id": "DRINK009",
@@ -794,7 +830,10 @@
       "source": "local",
       "ingredients": [],
       "isAvailable": true,
-      "isFeatured": false
+      "isFeatured": false,
+      "baseSoldCount": 100,
+      "baseRating": 4.7,
+      "baseReviewCount": 26
     },
     {
       "id": "FOOD038",
@@ -810,7 +849,10 @@
       "source": "local",
       "ingredients": [],
       "isAvailable": true,
-      "isFeatured": false
+      "isFeatured": false,
+      "baseSoldCount": 76,
+      "baseRating": 4.5,
+      "baseReviewCount": 19
     },
     {
       "id": "FOOD039",
@@ -826,7 +868,10 @@
       "source": "local",
       "ingredients": [],
       "isAvailable": true,
-      "isFeatured": false
+      "isFeatured": false,
+      "baseSoldCount": 62,
+      "baseRating": 4.4,
+      "baseReviewCount": 16
     },
     {
       "id": "FOOD040",
@@ -842,7 +887,10 @@
       "source": "local",
       "ingredients": [],
       "isAvailable": true,
-      "isFeatured": false
+      "isFeatured": false,
+      "baseSoldCount": 54,
+      "baseRating": 4.5,
+      "baseReviewCount": 14
     },
     {
       "id": "FOOD041",
@@ -858,7 +906,10 @@
       "source": "local",
       "ingredients": [],
       "isAvailable": true,
-      "isFeatured": false
+      "isFeatured": false,
+      "baseSoldCount": 45,
+      "baseRating": 4.6,
+      "baseReviewCount": 13
     },
     {
       "id": "FOOD042",
@@ -874,7 +925,10 @@
       "source": "local",
       "ingredients": [],
       "isAvailable": true,
-      "isFeatured": false
+      "isFeatured": false,
+      "baseSoldCount": 50,
+      "baseRating": 4.3,
+      "baseReviewCount": 12
     },
     {
       "id": "FOOD043",
@@ -890,7 +944,10 @@
       "source": "local",
       "ingredients": [],
       "isAvailable": true,
-      "isFeatured": false
+      "isFeatured": false,
+      "baseSoldCount": 80,
+      "baseRating": 4.5,
+      "baseReviewCount": 20
     },
     {
       "id": "FOOD044",
@@ -906,7 +963,10 @@
       "source": "local",
       "ingredients": [],
       "isAvailable": true,
-      "isFeatured": false
+      "isFeatured": false,
+      "baseSoldCount": 92,
+      "baseRating": 4.6,
+      "baseReviewCount": 22
     },
     {
       "id": "FOOD045",
@@ -922,7 +982,10 @@
       "source": "local",
       "ingredients": [],
       "isAvailable": true,
-      "isFeatured": false
+      "isFeatured": false,
+      "baseSoldCount": 75,
+      "baseRating": 4.7,
+      "baseReviewCount": 19
     },
     {
       "id": "FOOD046",
@@ -938,7 +1001,10 @@
       "source": "local",
       "ingredients": [],
       "isAvailable": true,
-      "isFeatured": false
+      "isFeatured": false,
+      "baseSoldCount": 88,
+      "baseRating": 4.8,
+      "baseReviewCount": 24
     },
     {
       "id": "FOOD047",
@@ -954,7 +1020,10 @@
       "source": "local",
       "ingredients": [],
       "isAvailable": true,
-      "isFeatured": false
+      "isFeatured": false,
+      "baseSoldCount": 97,
+      "baseRating": 4.6,
+      "baseReviewCount": 23
     },
     {
       "id": "FOOD048",
@@ -970,7 +1039,10 @@
       "source": "local",
       "ingredients": [],
       "isAvailable": true,
-      "isFeatured": false
+      "isFeatured": false,
+      "baseSoldCount": 83,
+      "baseRating": 4.5,
+      "baseReviewCount": 21
     },
     {
       "id": "FOOD049",
@@ -986,7 +1058,10 @@
       "source": "local",
       "ingredients": [],
       "isAvailable": true,
-      "isFeatured": false
+      "isFeatured": false,
+      "baseSoldCount": 65,
+      "baseRating": 4.6,
+      "baseReviewCount": 17
     },
     {
       "id": "FOOD050",
@@ -1002,7 +1077,10 @@
       "source": "local",
       "ingredients": [],
       "isAvailable": true,
-      "isFeatured": false
+      "isFeatured": false,
+      "baseSoldCount": 72,
+      "baseRating": 4.5,
+      "baseReviewCount": 18
     },
     {
       "id": "FOOD051",
@@ -1018,7 +1096,10 @@
       "source": "local",
       "ingredients": [],
       "isAvailable": true,
-      "isFeatured": false
+      "isFeatured": false,
+      "baseSoldCount": 58,
+      "baseRating": 4.4,
+      "baseReviewCount": 15
     },
     {
       "id": "FOOD052",
@@ -1034,7 +1115,10 @@
       "source": "local",
       "ingredients": [],
       "isAvailable": true,
-      "isFeatured": false
+      "isFeatured": false,
+      "baseSoldCount": 42,
+      "baseRating": 4.4,
+      "baseReviewCount": 11
     },
     {
       "id": "FOOD053",
@@ -1050,7 +1134,10 @@
       "source": "local",
       "ingredients": [],
       "isAvailable": true,
-      "isFeatured": false
+      "isFeatured": false,
+      "baseSoldCount": 47,
+      "baseRating": 4.5,
+      "baseReviewCount": 12
     },
     {
       "id": "FOOD054",
@@ -1066,7 +1153,10 @@
       "source": "local",
       "ingredients": [],
       "isAvailable": true,
-      "isFeatured": false
+      "isFeatured": false,
+      "baseSoldCount": 40,
+      "baseRating": 4.4,
+      "baseReviewCount": 10
     },
     {
       "id": "FOOD055",
