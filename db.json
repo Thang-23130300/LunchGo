@@ -3665,5 +3665,69 @@
       "isActive": true
     }
   ],
-  "orders": []
+  "orders": [],
+  "pickupSlots": [
+    {
+      "id": "PICKUP001",
+      "startTime": "11:00",
+      "endTime": "11:15",
+      "isActive": true
+    },
+    {
+      "id": "PICKUP002",
+      "startTime": "11:15",
+      "endTime": "11:30",
+      "isActive": true
+    },
+    {
+      "id": "PICKUP003",
+      "startTime": "11:30",
+      "endTime": "11:45",
+      "isActive": true
+    },
+    {
+      "id": "PICKUP004",
+      "startTime": "11:45",
+      "endTime": "12:00",
+      "isActive": true
+    },
+    {
+      "id": "PICKUP005",
+      "startTime": "12:00",
+      "endTime": "12:15",
+      "isActive": true
+    },
+    {
+      "id": "PICKUP006",
+      "startTime": "12:15",
+      "endTime": "12:30",
+      "isActive": true
+    },
+    {
+      "id": "PICKUP007",
+      "startTime": "12:30",
+      "endTime": "12:45",
+      "isActive": true
+    },
+    {
+      "id": "PICKUP008",
+      "startTime": "12:45",
+      "endTime": "13:00",
+      "isActive": true
+    }
+  ],
+  "pickupRules": [
+    {
+      "id": "default",
+      "maxMealsPerSlot": 20,
+      "mealProductType": "FOOD"
+    }
+  ],
+  "deliverySettings": [
+    {
+      "id": "default",
+      "minMinutes": 30,
+      "maxMinutes": 45
+    }
+  ]
 }

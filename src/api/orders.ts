@@ -1,7 +1,133 @@
-import type { Order } from '@/models'
-import { postJson } from './client'
+import type { ApiOrder, DeliveryOrderInput, DeliverySettings, FulfillmentType, Order, OrderStatus, PaymentStatus, PickupCapacity, PickupOrder, PickupRules, PickupSlot } from '@/models'
+import { getJson, patchJson, postJson } from './client'
+import { getProducts } from './products'
+import { calculateMealCount, checkPickupCapacity, isPickupDate, isPickupRules, isPickupSlot, PickupError, validatePickupOrder } from '@/features/pickup'
+import { isValidOrder, getOrderFulfillmentType } from '@/features/orders/orderValidation'
+import { calculateDeliveryEstimate, isDeliverySettings, validateDeliveryOrder } from '@/features/delivery'
 
-/** Gửi đơn hàng lên Fake API (JSON Server) qua POST /orders. */
-export function createOrder(order: Order, signal?: AbortSignal): Promise<Order> {
-  return postJson<Order>('orders', order, signal)
+export interface OrderFilters {
+  userId?: number | null
+  pickupDate?: string
+  pickupSlotId?: string
+  status?: OrderStatus
+  fulfillmentType?: FulfillmentType
+}
+
+export function getOrders(filters: OrderFilters = {}, signal?: AbortSignal): Promise<ApiOrder[]> {
+  const query = new URLSearchParams()
+  for (const [key, value] of Object.entries(filters)) if (value !== undefined) query.set(key, String(value))
+  return getJson<ApiOrder[]>(`orders${query.size ? `?${query}` : ''}`, signal)
+}
+
+export async function getOrderByOrderId(orderId: string, signal?: AbortSignal): Promise<ApiOrder | null> {
+  if (!orderId.trim()) throw new TypeError('Mã đơn hàng không được để trống.')
+  const orders = await getJson<ApiOrder[]>(`orders?${new URLSearchParams({ orderId })}`, signal)
+  if (orders.length > 1) throw new PickupError('ORDER_EXISTS', 'Có nhiều bản ghi API cùng mã đơn hàng; cần xử lý dữ liệu trùng trước khi cập nhật.')
+  return orders[0] ?? null
+}
+
+export async function getPickupSlots(signal?: AbortSignal): Promise<PickupSlot[]> {
+  const slots = await getJson<PickupSlot[]>('pickupSlots', signal)
+  if (!Array.isArray(slots) || !slots.every(isPickupSlot) || new Set(slots.map((slot) => slot.id)).size !== slots.length) throw new PickupError('INVALID_SLOT', 'Dữ liệu khung giờ nhận món không hợp lệ.')
+  return slots
+}
+
+export async function getPickupRules(signal?: AbortSignal): Promise<PickupRules> {
+  const rules = await getJson<PickupRules>('pickupRules/default', signal)
+  if (!isPickupRules(rules)) throw new PickupError('INVALID_RULES', 'Quy tắc nhận món phải giới hạn 20 phần FOOD mỗi ngày và khung giờ.')
+  return rules
+}
+
+export async function getPickupCapacity(pickupDate: string, pickupSlotId: string, requestedMeals = 0, signal?: AbortSignal): Promise<PickupCapacity> {
+  if (!isPickupDate(pickupDate)) throw new PickupError('INVALID_DATE', 'Ngày nhận món không hợp lệ.')
+  const [slots, , orders, products] = await Promise.all([
+    getPickupSlots(signal), getPickupRules(signal), getOrders({ pickupDate, pickupSlotId }, signal), getProducts(signal),
+  ])
+  const slot = slots.find((candidate) => candidate.id === pickupSlotId)
+  if (!slot) throw new PickupError('INVALID_SLOT', 'Không tìm thấy khung giờ nhận món.')
+  return checkPickupCapacity(pickupDate, slot, requestedMeals, orders.filter(isValidOrder), products)
+}
+
+async function submitPickupOrder(order: PickupOrder, signal?: AbortSignal): Promise<ApiOrder> {
+  if (!isValidOrder(order)) throw new PickupError('INVALID_ORDER', 'Cấu trúc đơn nhận tại quầy không hợp lệ.')
+  const [products, existing] = await Promise.all([getProducts(signal), getOrderByOrderId(order.orderId, signal)])
+  if (existing) throw new PickupError('ORDER_EXISTS', 'Mã đơn này đã được sử dụng. Kiểm tra lại đơn trước khi gửi lại.')
+  validatePickupOrder(order, products)
+  const capacity = await getPickupCapacity(order.pickupDate, order.pickupSlotId, calculateMealCount(order.items, products), signal)
+  if (!capacity.isAvailable) throw new PickupError('SLOT_FULL', `Khung giờ này chỉ còn ${capacity.remainingMeals} phần ăn.`)
+  return postJson<ApiOrder>('orders', order, signal)
+}
+
+let orderWriteQueue: Promise<void> = Promise.resolve()
+
+/** Tuần tự hóa việc đặt trong cùng tab; JSON Server không có giao dịch giữ chỗ giữa nhiều máy/tab. */
+export function createPickupOrder(order: PickupOrder, signal?: AbortSignal): Promise<ApiOrder> {
+  const snapshot = structuredClone(order)
+  // Đọc alias counter cũ, nhưng đơn mới ghi hình thức và phương thức chuẩn.
+  if (snapshot.fulfillmentType === undefined) snapshot.fulfillmentType = 'pickup'
+  if (snapshot.paymentMethod === 'counter') snapshot.paymentMethod = 'pay_at_counter'
+  const write = orderWriteQueue.then(() => submitPickupOrder(snapshot, signal))
+  orderWriteQueue = write.then(() => undefined, () => undefined)
+  return write
+}
+
+export async function getDeliverySettings(signal?: AbortSignal): Promise<DeliverySettings> {
+  const settings = await getJson<DeliverySettings>('deliverySettings/default', signal)
+  if (!isDeliverySettings(settings)) throw new PickupError('INVALID_RULES', 'Cấu hình ETA Delivery không hợp lệ.')
+  return settings
+}
+
+async function submitDeliveryOrder(order: DeliveryOrderInput, signal?: AbortSignal): Promise<ApiOrder> {
+  const [products, settings, existing] = await Promise.all([
+    getProducts(signal), getDeliverySettings(signal), getOrderByOrderId(order.orderId, signal),
+  ])
+  if (existing) throw new PickupError('ORDER_EXISTS', 'Mã đơn này đã được sử dụng. Kiểm tra lại đơn trước khi gửi lại.')
+  const snapshot = { ...order, estimatedDelivery: calculateDeliveryEstimate(order.createdAt, settings) }
+  validateDeliveryOrder(snapshot, products)
+  return postJson<ApiOrder>('orders', snapshot, signal)
+}
+
+/** Delivery không đọc khung giờ hoặc sức chứa Pickup; vẫn chặn gửi trùng mã trong cùng tab. */
+export function createDeliveryOrder(order: DeliveryOrderInput, signal?: AbortSignal): Promise<ApiOrder> {
+  const snapshot = structuredClone(order)
+  const write = orderWriteQueue.then(() => submitDeliveryOrder(snapshot, signal))
+  orderWriteQueue = write.then(() => undefined, () => undefined)
+  return write
+}
+
+/** Hai hình thức cùng POST /orders. Payload COD cũ thiếu fulfillmentType vẫn được giữ nguyên. */
+export function createOrder(order: Order, signal?: AbortSignal): Promise<ApiOrder> {
+  if (order.fulfillmentType === 'delivery') return createDeliveryOrder(order as DeliveryOrderInput, signal)
+  if (getOrderFulfillmentType(order) === 'pickup' || order.paymentMethod === 'pay_at_counter' || order.pickupDate !== undefined || order.pickupSlotId !== undefined || order.mealCount !== undefined) {
+    return createPickupOrder(order as PickupOrder, signal)
+  }
+  if (order.fulfillmentType !== undefined || order.estimatedDelivery !== undefined || order.paymentMethod !== 'cod') {
+    return Promise.reject(new PickupError('INVALID_ORDER', 'Hình thức nhận hàng hoặc phương thức thanh toán không hợp lệ.'))
+  }
+  return postJson<ApiOrder>('orders', order, signal)
+}
+
+async function requireOrder(orderId: string, signal?: AbortSignal): Promise<ApiOrder> {
+  const order = await getOrderByOrderId(orderId, signal)
+  if (!order) throw new PickupError('ORDER_NOT_FOUND', 'Không tìm thấy đơn hàng trên API.')
+  if (!isValidOrder(order) || typeof order.id !== 'string' || !order.id) throw new PickupError('INVALID_ORDER', 'Đơn hàng không hợp lệ hoặc thiếu id bản ghi JSON Server.')
+  return order
+}
+
+export async function updateOrderStatus(orderId: string, status: OrderStatus, signal?: AbortSignal): Promise<ApiOrder> {
+  const order = await requireOrder(orderId, signal)
+  if (order.status === status) return order
+  if (order.status !== 'placed' || (status !== 'completed' && status !== 'cancelled')) throw new PickupError('INVALID_TRANSITION', 'Chỉ đơn đã đặt mới được chuyển sang hoàn tất hoặc hủy.')
+  return patchJson<ApiOrder>(`orders/${encodeURIComponent(order.id)}`, {
+    status,
+    ...(status === 'completed' ? { completedAt: new Date().toISOString() } : { cancelledAt: new Date().toISOString() }),
+  }, signal)
+}
+
+export async function updateOrderPaymentStatus(orderId: string, paymentStatus: PaymentStatus, signal?: AbortSignal): Promise<ApiOrder> {
+  const order = await requireOrder(orderId, signal)
+  if (paymentStatus !== 'unpaid' && paymentStatus !== 'paid') throw new PickupError('INVALID_ORDER', 'Trạng thái thanh toán không hợp lệ.')
+  if (order.paymentStatus === paymentStatus) return order
+  if (getOrderFulfillmentType(order) === undefined || order.status === 'cancelled' || order.paymentStatus === 'paid' || paymentStatus !== 'paid') throw new PickupError('INVALID_TRANSITION', 'Chỉ xác nhận đã thanh toán cho đơn Pickup/Delivery chưa thanh toán và chưa hủy.')
+  return patchJson<ApiOrder>(`orders/${encodeURIComponent(order.id)}`, { paymentStatus }, signal)
 }

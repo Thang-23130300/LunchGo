@@ -1,7 +1,7 @@
 export type { Product, Category, Nutrition, ProductSource, LunchProduct } from './product'
 export type { OptionGroup, Option, SelectedOption, SelectionType, CustomizationOption } from './customization'
 export type { CartItem } from './cart'
-export type { Order, OrderItem, OrderDraft, OrderStatus } from './order'
+export type { Order, OrderItem, OrderDraft, OrderStatus, FulfillmentType, PaymentMethod, PaymentStatus, PickupOrder, DeliveryOrder, DeliveryOrderInput, ApiOrder, PickupSlot, PickupRules, PickupCapacity, DeliverySettings, DeliveryEstimate } from './order'
 export type { Review, ReviewDraft, ReviewRating, ReviewSummary } from './review'
 export type { Favorite } from './favorite'
 export type { DemoDataOwner, DemoSeedMetadata, DemoOrderStateHistory } from './demo'
