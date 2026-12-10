@@ -7,14 +7,32 @@
     "FOOD014",
     "FOOD015",
     "FOOD016",
+    "FOOD073",
+    "FOOD074",
+    "FOOD075",
+    "FOOD076",
+    "FOOD077",
+    "FOOD078",
     "FOOD017",
     "FOOD018",
     "FOOD019",
     "FOOD020",
+    "FOOD079",
+    "FOOD080",
+    "FOOD081",
+    "FOOD082",
+    "FOOD083",
+    "FOOD084",
     "FOOD021",
     "FOOD022",
     "FOOD023",
     "FOOD024",
+    "FOOD085",
+    "FOOD086",
+    "FOOD087",
+    "FOOD088",
+    "FOOD089",
+    "FOOD090",
     "DRINK001",
     "DRINK002",
     "DRINK003",
@@ -28,7 +46,3700 @@
     "DRINK011",
     "DRINK012"
   ],
-  "productStats": [],
-  "reviews": [],
+  "productStats": [
+    {
+      "productId": "FOOD013",
+      "baseSoldCount": 1420
+    },
+    {
+      "productId": "FOOD014",
+      "baseSoldCount": 890
+    },
+    {
+      "productId": "FOOD015",
+      "baseSoldCount": 1120
+    },
+    {
+      "productId": "FOOD016",
+      "baseSoldCount": 1250
+    },
+    {
+      "productId": "FOOD073",
+      "baseSoldCount": 780
+    },
+    {
+      "productId": "FOOD074",
+      "baseSoldCount": 530
+    },
+    {
+      "productId": "FOOD075",
+      "baseSoldCount": 640
+    },
+    {
+      "productId": "FOOD076",
+      "baseSoldCount": 410
+    },
+    {
+      "productId": "FOOD077",
+      "baseSoldCount": 590
+    },
+    {
+      "productId": "FOOD078",
+      "baseSoldCount": 290
+    },
+    {
+      "productId": "FOOD017",
+      "baseSoldCount": 560
+    },
+    {
+      "productId": "FOOD018",
+      "baseSoldCount": 710
+    },
+    {
+      "productId": "FOOD019",
+      "baseSoldCount": 680
+    },
+    {
+      "productId": "FOOD020",
+      "baseSoldCount": 740
+    },
+    {
+      "productId": "FOOD079",
+      "baseSoldCount": 820
+    },
+    {
+      "productId": "FOOD080",
+      "baseSoldCount": 470
+    },
+    {
+      "productId": "FOOD081",
+      "baseSoldCount": 510
+    },
+    {
+      "productId": "FOOD082",
+      "baseSoldCount": 950
+    },
+    {
+      "productId": "FOOD083",
+      "baseSoldCount": 610
+    },
+    {
+      "productId": "FOOD084",
+      "baseSoldCount": 310
+    },
+    {
+      "productId": "FOOD021",
+      "baseSoldCount": 980
+    },
+    {
+      "productId": "FOOD022",
+      "baseSoldCount": 760
+    },
+    {
+      "productId": "FOOD023",
+      "baseSoldCount": 870
+    },
+    {
+      "productId": "FOOD024",
+      "baseSoldCount": 620
+    },
+    {
+      "productId": "FOOD085",
+      "baseSoldCount": 480
+    },
+    {
+      "productId": "FOOD086",
+      "baseSoldCount": 450
+    },
+    {
+      "productId": "FOOD087",
+      "baseSoldCount": 540
+    },
+    {
+      "productId": "FOOD088",
+      "baseSoldCount": 330
+    },
+    {
+      "productId": "FOOD089",
+      "baseSoldCount": 260
+    },
+    {
+      "productId": "FOOD090",
+      "baseSoldCount": 580
+    },
+    {
+      "productId": "DRINK001",
+      "baseSoldCount": 1520
+    },
+    {
+      "productId": "DRINK002",
+      "baseSoldCount": 1380
+    },
+    {
+      "productId": "DRINK003",
+      "baseSoldCount": 910
+    },
+    {
+      "productId": "DRINK004",
+      "baseSoldCount": 1150
+    },
+    {
+      "productId": "DRINK005",
+      "baseSoldCount": 790
+    },
+    {
+      "productId": "DRINK006",
+      "baseSoldCount": 720
+    },
+    {
+      "productId": "DRINK007",
+      "baseSoldCount": 460
+    },
+    {
+      "productId": "DRINK008",
+      "baseSoldCount": 630
+    },
+    {
+      "productId": "DRINK009",
+      "baseSoldCount": 590
+    },
+    {
+      "productId": "DRINK010",
+      "baseSoldCount": 680
+    },
+    {
+      "productId": "DRINK011",
+      "baseSoldCount": 740
+    },
+    {
+      "productId": "DRINK012",
+      "baseSoldCount": 520
+    }
+  ],
+  "reviews": [
+    {
+      "id": "DEMO-P2-REVIEW-FOOD013-01",
+      "productId": "FOOD013",
+      "userName": "Minh Anh",
+      "rating": 5,
+      "comment": "Nước phở thơm mùi hồi.",
+      "createdAt": "2026-10-15T03:00:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-FOOD013-02",
+      "productId": "FOOD013",
+      "userName": "Gia Huy",
+      "rating": 4,
+      "comment": "Thịt tái mềm; mình thấy khá ổn.",
+      "createdAt": "2026-10-20T04:07:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-FOOD013-03",
+      "productId": "FOOD013",
+      "userName": "Mai Chi",
+      "rating": 5,
+      "comment": "Bánh phở không bị nát. Lần sau sẽ cân nhắc đặt lại.",
+      "createdAt": "2026-10-25T05:14:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-FOOD013-04",
+      "productId": "FOOD013",
+      "userName": "Hải Đăng",
+      "rating": 4,
+      "comment": "Rau thơm tươi. Giao đến vẫn dùng được ngay.",
+      "createdAt": "2026-10-30T06:21:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-FOOD013-05",
+      "productId": "FOOD013",
+      "userName": "Lucas Chen",
+      "rating": 2,
+      "comment": "Nước dùng hơi mặn với mình. Mong quán cải thiện thêm.",
+      "createdAt": "2026-11-04T07:28:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-FOOD014-01",
+      "productId": "FOOD014",
+      "userName": "Khánh Duy",
+      "rating": 5,
+      "comment": "Bò viên dai vừa phải; mình thấy khá ổn.",
+      "createdAt": "2026-10-18T04:13:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-FOOD014-02",
+      "productId": "FOOD014",
+      "userName": "Yến Nhi",
+      "rating": 4,
+      "comment": "Nước dùng ngọt thanh. Lần sau sẽ cân nhắc đặt lại.",
+      "createdAt": "2026-10-23T05:20:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-FOOD014-03",
+      "productId": "FOOD014",
+      "userName": "Emily Tran",
+      "rating": 5,
+      "comment": "Bánh phở mềm. Giao đến vẫn dùng được ngay.",
+      "createdAt": "2026-10-28T06:27:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-FOOD014-04",
+      "productId": "FOOD014",
+      "userName": "Mỹ Duyên",
+      "rating": 4,
+      "comment": "Viên bò khá to. Mong quán cải thiện thêm.",
+      "createdAt": "2026-11-02T07:34:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-FOOD014-05",
+      "productId": "FOOD014",
+      "userName": "Hải Yến",
+      "rating": 3,
+      "comment": "Muốn thêm chút hành. Phù hợp bữa trưa của mình.",
+      "createdAt": "2026-11-07T08:41:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-FOOD014-06",
+      "productId": "FOOD014",
+      "userName": "Đăng Khoa",
+      "rating": 5,
+      "comment": "Khẩu phần vừa đủ. Trải nghiệm nhìn chung tốt.",
+      "createdAt": "2026-11-12T09:48:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-FOOD015-01",
+      "productId": "FOOD015",
+      "userName": "Tú Anh",
+      "rating": 5,
+      "comment": "Thịt gà mềm thơm. Lần sau sẽ cân nhắc đặt lại.",
+      "createdAt": "2026-10-21T05:26:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-FOOD015-02",
+      "productId": "FOOD015",
+      "userName": "Anna Pham",
+      "rating": 4,
+      "comment": "Nước phở thanh nhẹ. Giao đến vẫn dùng được ngay.",
+      "createdAt": "2026-10-26T06:33:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-FOOD015-03",
+      "productId": "FOOD015",
+      "userName": "Bích Thảo",
+      "rating": 5,
+      "comment": "Bánh phở vừa chín. Mong quán cải thiện thêm.",
+      "createdAt": "2026-10-31T07:40:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-FOOD015-04",
+      "productId": "FOOD015",
+      "userName": "Phúc An",
+      "rating": 4,
+      "comment": "Gà không bị khô. Phù hợp bữa trưa của mình.",
+      "createdAt": "2026-11-05T08:47:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-FOOD015-05",
+      "productId": "FOOD015",
+      "userName": "Quốc Bảo",
+      "rating": 3,
+      "comment": "Hơi ít rau thơm. Trải nghiệm nhìn chung tốt.",
+      "createdAt": "2026-11-10T09:54:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-FOOD015-06",
+      "productId": "FOOD015",
+      "userName": "Bảo Ngọc",
+      "rating": 5,
+      "comment": "Phần ăn khá no.",
+      "createdAt": "2026-11-15T10:01:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-FOOD015-07",
+      "productId": "FOOD015",
+      "userName": "Hữu Phúc",
+      "rating": 4,
+      "comment": "Đóng riêng nước dùng tiện.",
+      "createdAt": "2026-11-20T11:08:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-FOOD016-01",
+      "productId": "FOOD016",
+      "userName": "Đình Phong",
+      "rating": 5,
+      "comment": "Tôm và thịt khá tươi. Giao đến vẫn dùng được ngay.",
+      "createdAt": "2026-10-24T06:39:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-FOOD016-02",
+      "productId": "FOOD016",
+      "userName": "James Park",
+      "rating": 4,
+      "comment": "Sợi hủ tiếu dai. Mong quán cải thiện thêm.",
+      "createdAt": "2026-10-29T07:46:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-FOOD016-03",
+      "productId": "FOOD016",
+      "userName": "Minh Anh",
+      "rating": 5,
+      "comment": "Nước dùng đậm đà. Phù hợp bữa trưa của mình.",
+      "createdAt": "2026-11-03T08:53:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-FOOD016-04",
+      "productId": "FOOD016",
+      "userName": "Gia Huy",
+      "rating": 4,
+      "comment": "Topping phong phú. Trải nghiệm nhìn chung tốt.",
+      "createdAt": "2026-11-08T09:00:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-FOOD016-05",
+      "productId": "FOOD016",
+      "userName": "Mai Chi",
+      "rating": 3,
+      "comment": "Muốn thêm chút giá.",
+      "createdAt": "2026-11-13T10:07:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-FOOD016-06",
+      "productId": "FOOD016",
+      "userName": "Hải Đăng",
+      "rating": 5,
+      "comment": "Phần ăn đáng tiền.",
+      "createdAt": "2026-11-18T11:14:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-FOOD016-07",
+      "productId": "FOOD016",
+      "userName": "Lucas Chen",
+      "rating": 4,
+      "comment": "Hộp đóng chắc chắn; mình thấy khá ổn.",
+      "createdAt": "2026-11-23T12:21:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-FOOD016-08",
+      "productId": "FOOD016",
+      "userName": "Tấn Tài",
+      "rating": 5,
+      "comment": "Vị tỏi phi thơm. Lần sau sẽ cân nhắc đặt lại.",
+      "createdAt": "2026-11-28T13:28:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-FOOD073-01",
+      "productId": "FOOD073",
+      "userName": "Thu Hà",
+      "rating": 5,
+      "comment": "Nạm bò mềm. Mong quán cải thiện thêm.",
+      "createdAt": "2026-10-27T07:52:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-FOOD073-02",
+      "productId": "FOOD073",
+      "userName": "Ngọc Hân",
+      "rating": 4,
+      "comment": "Nước phở thơm. Phù hợp bữa trưa của mình.",
+      "createdAt": "2026-11-01T08:59:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-FOOD073-03",
+      "productId": "FOOD073",
+      "userName": "Khánh Duy",
+      "rating": 5,
+      "comment": "Thịt có chút gân ngon. Trải nghiệm nhìn chung tốt.",
+      "createdAt": "2026-11-06T09:06:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-FOOD073-04",
+      "productId": "FOOD073",
+      "userName": "Yến Nhi",
+      "rating": 4,
+      "comment": "Bánh phở vừa miệng.",
+      "createdAt": "2026-11-11T10:13:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-FOOD073-05",
+      "productId": "FOOD073",
+      "userName": "Emily Tran",
+      "rating": 3,
+      "comment": "Nạm hơi nhiều mỡ với mình.",
+      "createdAt": "2026-11-16T11:20:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-FOOD074-01",
+      "productId": "FOOD074",
+      "userName": "Thanh Trúc",
+      "rating": 5,
+      "comment": "Sốt vang thơm gia vị. Phù hợp bữa trưa của mình.",
+      "createdAt": "2026-10-30T08:05:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-FOOD074-02",
+      "productId": "FOOD074",
+      "userName": "Anh Khoa",
+      "rating": 4,
+      "comment": "Bò hầm mềm. Trải nghiệm nhìn chung tốt.",
+      "createdAt": "2026-11-04T09:12:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-FOOD074-03",
+      "productId": "FOOD074",
+      "userName": "Tú Anh",
+      "rating": 5,
+      "comment": "Nước dùng sánh nhẹ.",
+      "createdAt": "2026-11-09T10:19:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-FOOD074-04",
+      "productId": "FOOD074",
+      "userName": "Anna Pham",
+      "rating": 4,
+      "comment": "Bánh phở thấm vị.",
+      "createdAt": "2026-11-14T11:26:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-FOOD074-05",
+      "productId": "FOOD074",
+      "userName": "Bích Thảo",
+      "rating": 3,
+      "comment": "Vị hơi đậm; mình thấy khá ổn.",
+      "createdAt": "2026-11-19T12:33:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-FOOD074-06",
+      "productId": "FOOD074",
+      "userName": "Phúc An",
+      "rating": 5,
+      "comment": "Thịt bò khá nhiều. Lần sau sẽ cân nhắc đặt lại.",
+      "createdAt": "2026-11-24T13:40:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-FOOD075-01",
+      "productId": "FOOD075",
+      "userName": "Trọng Nghĩa",
+      "rating": 5,
+      "comment": "Bò kho thơm sả. Trải nghiệm nhìn chung tốt.",
+      "createdAt": "2026-11-02T09:18:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-FOOD075-02",
+      "productId": "FOOD075",
+      "userName": "Daniel Nguyen",
+      "rating": 4,
+      "comment": "Thịt hầm mềm.",
+      "createdAt": "2026-11-07T10:25:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-FOOD075-03",
+      "productId": "FOOD075",
+      "userName": "Đình Phong",
+      "rating": 5,
+      "comment": "Hủ tiếu dai nhẹ.",
+      "createdAt": "2026-11-12T11:32:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-FOOD075-04",
+      "productId": "FOOD075",
+      "userName": "James Park",
+      "rating": 4,
+      "comment": "Cà rốt vừa chín; mình thấy khá ổn.",
+      "createdAt": "2026-11-17T12:39:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-FOOD075-05",
+      "productId": "FOOD075",
+      "userName": "Minh Anh",
+      "rating": 3,
+      "comment": "Nước kho hơi đậm. Lần sau sẽ cân nhắc đặt lại.",
+      "createdAt": "2026-11-22T13:46:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-FOOD075-06",
+      "productId": "FOOD075",
+      "userName": "Gia Huy",
+      "rating": 5,
+      "comment": "Ăn trưa khá no. Giao đến vẫn dùng được ngay.",
+      "createdAt": "2026-11-27T14:53:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-FOOD075-07",
+      "productId": "FOOD075",
+      "userName": "Mai Chi",
+      "rating": 4,
+      "comment": "Nước kho để riêng tiện. Mong quán cải thiện thêm.",
+      "createdAt": "2026-12-02T15:00:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-FOOD076-01",
+      "productId": "FOOD076",
+      "userName": "Vân Anh",
+      "rating": 5,
+      "comment": "Mực giòn ngọt.",
+      "createdAt": "2026-11-05T10:31:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-FOOD076-02",
+      "productId": "FOOD076",
+      "userName": "Trung Hiếu",
+      "rating": 4,
+      "comment": "Nước dùng thanh.",
+      "createdAt": "2026-11-10T11:38:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-FOOD076-03",
+      "productId": "FOOD076",
+      "userName": "Thu Hà",
+      "rating": 5,
+      "comment": "Sợi hủ tiếu ngon; mình thấy khá ổn.",
+      "createdAt": "2026-11-15T12:45:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-FOOD076-04",
+      "productId": "FOOD076",
+      "userName": "Ngọc Hân",
+      "rating": 4,
+      "comment": "Mực không tanh. Lần sau sẽ cân nhắc đặt lại.",
+      "createdAt": "2026-11-20T13:52:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-FOOD076-05",
+      "productId": "FOOD076",
+      "userName": "Khánh Duy",
+      "rating": 2,
+      "comment": "Muốn nhiều mực hơn. Giao đến vẫn dùng được ngay.",
+      "createdAt": "2026-11-25T14:59:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-FOOD076-06",
+      "productId": "FOOD076",
+      "userName": "Yến Nhi",
+      "rating": 5,
+      "comment": "Khẩu phần vừa phải. Mong quán cải thiện thêm.",
+      "createdAt": "2026-11-30T15:06:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-FOOD076-07",
+      "productId": "FOOD076",
+      "userName": "Emily Tran",
+      "rating": 4,
+      "comment": "Hộp sạch sẽ. Phù hợp bữa trưa của mình.",
+      "createdAt": "2026-10-16T16:13:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-FOOD076-08",
+      "productId": "FOOD076",
+      "userName": "Mỹ Duyên",
+      "rating": 5,
+      "comment": "Rau ăn kèm hợp vị. Trải nghiệm nhìn chung tốt.",
+      "createdAt": "2026-10-21T03:20:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-FOOD077-01",
+      "productId": "FOOD077",
+      "userName": "Chloe Le",
+      "rating": 5,
+      "comment": "Sườn mềm dễ ăn.",
+      "createdAt": "2026-11-08T11:44:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-FOOD077-02",
+      "productId": "FOOD077",
+      "userName": "Hoàng Nam",
+      "rating": 4,
+      "comment": "Nước dùng ngọt xương; mình thấy khá ổn.",
+      "createdAt": "2026-11-13T12:51:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-FOOD077-03",
+      "productId": "FOOD077",
+      "userName": "Thanh Trúc",
+      "rating": 5,
+      "comment": "Hủ tiếu không bở. Lần sau sẽ cân nhắc đặt lại.",
+      "createdAt": "2026-11-18T13:58:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-FOOD077-04",
+      "productId": "FOOD077",
+      "userName": "Anh Khoa",
+      "rating": 4,
+      "comment": "Thịt sườn thơm. Giao đến vẫn dùng được ngay.",
+      "createdAt": "2026-11-23T14:05:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-FOOD077-05",
+      "productId": "FOOD077",
+      "userName": "Tú Anh",
+      "rating": 3,
+      "comment": "Hơi ít thịt trên xương. Mong quán cải thiện thêm.",
+      "createdAt": "2026-11-28T15:12:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-FOOD078-01",
+      "productId": "FOOD078",
+      "userName": "Tuấn Kiệt",
+      "rating": 5,
+      "comment": "Nước dùng rau củ thanh; mình thấy khá ổn.",
+      "createdAt": "2026-11-11T12:57:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-FOOD078-02",
+      "productId": "FOOD078",
+      "userName": "Hà My",
+      "rating": 4,
+      "comment": "Nấm thơm. Lần sau sẽ cân nhắc đặt lại.",
+      "createdAt": "2026-11-16T13:04:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-FOOD078-03",
+      "productId": "FOOD078",
+      "userName": "Trọng Nghĩa",
+      "rating": 5,
+      "comment": "Sợi hủ tiếu mềm. Giao đến vẫn dùng được ngay.",
+      "createdAt": "2026-11-21T14:11:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-FOOD078-04",
+      "productId": "FOOD078",
+      "userName": "Daniel Nguyen",
+      "rating": 4,
+      "comment": "Vị chay dễ ăn. Mong quán cải thiện thêm.",
+      "createdAt": "2026-11-26T15:18:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-FOOD078-05",
+      "productId": "FOOD078",
+      "userName": "Đình Phong",
+      "rating": 3,
+      "comment": "Muốn thêm rau củ. Phù hợp bữa trưa của mình.",
+      "createdAt": "2026-12-01T16:25:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-FOOD078-06",
+      "productId": "FOOD078",
+      "userName": "James Park",
+      "rating": 5,
+      "comment": "Phần ăn nhẹ bụng. Trải nghiệm nhìn chung tốt.",
+      "createdAt": "2026-10-17T03:32:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-FOOD017-01",
+      "productId": "FOOD017",
+      "userName": "Kim Ngân",
+      "rating": 5,
+      "comment": "Vịt tiềm thơm gia vị. Lần sau sẽ cân nhắc đặt lại.",
+      "createdAt": "2026-11-14T13:10:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-FOOD017-02",
+      "productId": "FOOD017",
+      "userName": "Quỳnh Trang",
+      "rating": 4,
+      "comment": "Thịt vịt mềm. Giao đến vẫn dùng được ngay.",
+      "createdAt": "2026-11-19T14:17:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-FOOD017-03",
+      "productId": "FOOD017",
+      "userName": "Vân Anh",
+      "rating": 5,
+      "comment": "Mì dai vừa. Mong quán cải thiện thêm.",
+      "createdAt": "2026-11-24T15:24:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-FOOD017-04",
+      "productId": "FOOD017",
+      "userName": "Trung Hiếu",
+      "rating": 4,
+      "comment": "Nước tiềm đậm vị. Phù hợp bữa trưa của mình.",
+      "createdAt": "2026-11-29T16:31:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-FOOD017-05",
+      "productId": "FOOD017",
+      "userName": "Thu Hà",
+      "rating": 3,
+      "comment": "Mùi thuốc bắc hơi mạnh. Trải nghiệm nhìn chung tốt.",
+      "createdAt": "2026-10-15T03:38:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-FOOD017-06",
+      "productId": "FOOD017",
+      "userName": "Ngọc Hân",
+      "rating": 5,
+      "comment": "Phần vịt khá lớn.",
+      "createdAt": "2026-10-20T04:45:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-FOOD017-07",
+      "productId": "FOOD017",
+      "userName": "Khánh Duy",
+      "rating": 4,
+      "comment": "Hộp nước kín.",
+      "createdAt": "2026-10-25T05:52:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-FOOD018-01",
+      "productId": "FOOD018",
+      "userName": "Sophie Martin",
+      "rating": 5,
+      "comment": "Mì giòn ngon. Giao đến vẫn dùng được ngay.",
+      "createdAt": "2026-11-17T14:23:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-FOOD018-02",
+      "productId": "FOOD018",
+      "userName": "Hồng Nhung",
+      "rating": 4,
+      "comment": "Sốt xào vừa miệng. Mong quán cải thiện thêm.",
+      "createdAt": "2026-11-22T15:30:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-FOOD018-03",
+      "productId": "FOOD018",
+      "userName": "Chloe Le",
+      "rating": 5,
+      "comment": "Rau củ còn giòn. Phù hợp bữa trưa của mình.",
+      "createdAt": "2026-11-27T16:37:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-FOOD018-04",
+      "productId": "FOOD018",
+      "userName": "Hoàng Nam",
+      "rating": 4,
+      "comment": "Topping khá đầy. Trải nghiệm nhìn chung tốt.",
+      "createdAt": "2026-12-02T03:44:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-FOOD018-05",
+      "productId": "FOOD018",
+      "userName": "Thanh Trúc",
+      "rating": 3,
+      "comment": "Mì hơi mềm khi giao tới.",
+      "createdAt": "2026-10-18T04:51:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-FOOD018-06",
+      "productId": "FOOD018",
+      "userName": "Anh Khoa",
+      "rating": 5,
+      "comment": "Khẩu phần lớn.",
+      "createdAt": "2026-10-23T05:58:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-FOOD018-07",
+      "productId": "FOOD018",
+      "userName": "Tú Anh",
+      "rating": 4,
+      "comment": "Đóng riêng sốt rất tiện; mình thấy khá ổn.",
+      "createdAt": "2026-10-28T06:05:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-FOOD018-08",
+      "productId": "FOOD018",
+      "userName": "Anna Pham",
+      "rating": 5,
+      "comment": "Mùi xào thơm. Lần sau sẽ cân nhắc đặt lại.",
+      "createdAt": "2026-11-02T07:12:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-FOOD019-01",
+      "productId": "FOOD019",
+      "userName": "Ngọc Mai",
+      "rating": 5,
+      "comment": "Sợi mì mềm vừa. Mong quán cải thiện thêm.",
+      "createdAt": "2026-11-20T15:36:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-FOOD019-02",
+      "productId": "FOOD019",
+      "userName": "Hoài An",
+      "rating": 4,
+      "comment": "Rau xào tươi. Phù hợp bữa trưa của mình.",
+      "createdAt": "2026-11-25T16:43:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-FOOD019-03",
+      "productId": "FOOD019",
+      "userName": "Tuấn Kiệt",
+      "rating": 5,
+      "comment": "Sốt bám đều. Trải nghiệm nhìn chung tốt.",
+      "createdAt": "2026-11-30T03:50:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-FOOD019-04",
+      "productId": "FOOD019",
+      "userName": "Hà My",
+      "rating": 4,
+      "comment": "Mì không bị vón.",
+      "createdAt": "2026-10-16T04:57:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-FOOD019-05",
+      "productId": "FOOD019",
+      "userName": "Trọng Nghĩa",
+      "rating": 3,
+      "comment": "Hơi nhiều dầu.",
+      "createdAt": "2026-10-21T05:04:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-FOOD020-01",
+      "productId": "FOOD020",
+      "userName": "Thảo Vy",
+      "rating": 5,
+      "comment": "Hoành thánh nhân thơm. Phù hợp bữa trưa của mình.",
+      "createdAt": "2026-11-23T16:49:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-FOOD020-02",
+      "productId": "FOOD020",
+      "userName": "Đức Minh",
+      "rating": 4,
+      "comment": "Nước dùng thanh. Trải nghiệm nhìn chung tốt.",
+      "createdAt": "2026-11-28T03:56:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-FOOD020-03",
+      "productId": "FOOD020",
+      "userName": "Kim Ngân",
+      "rating": 5,
+      "comment": "Sợi mì dai.",
+      "createdAt": "2026-12-03T04:03:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-FOOD020-04",
+      "productId": "FOOD020",
+      "userName": "Quỳnh Trang",
+      "rating": 4,
+      "comment": "Vỏ hoành thánh mềm.",
+      "createdAt": "2026-10-19T05:10:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-FOOD020-05",
+      "productId": "FOOD020",
+      "userName": "Vân Anh",
+      "rating": 3,
+      "comment": "Muốn thêm hoành thánh; mình thấy khá ổn.",
+      "createdAt": "2026-10-24T06:17:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-FOOD020-06",
+      "productId": "FOOD020",
+      "userName": "Trung Hiếu",
+      "rating": 5,
+      "comment": "Phần ăn vừa đủ. Lần sau sẽ cân nhắc đặt lại.",
+      "createdAt": "2026-10-29T07:24:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-FOOD079-01",
+      "productId": "FOOD079",
+      "userName": "Nhật Quang",
+      "rating": 5,
+      "comment": "Bò xào mềm. Trải nghiệm nhìn chung tốt.",
+      "createdAt": "2026-11-26T03:02:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-FOOD079-02",
+      "productId": "FOOD079",
+      "userName": "Linh Đan",
+      "rating": 4,
+      "comment": "Mì thấm gia vị.",
+      "createdAt": "2026-12-01T04:09:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-FOOD079-03",
+      "productId": "FOOD079",
+      "userName": "Sophie Martin",
+      "rating": 5,
+      "comment": "Rau củ giòn.",
+      "createdAt": "2026-10-17T05:16:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-FOOD079-04",
+      "productId": "FOOD079",
+      "userName": "Hồng Nhung",
+      "rating": 4,
+      "comment": "Thịt bò không dai; mình thấy khá ổn.",
+      "createdAt": "2026-10-22T06:23:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-FOOD079-05",
+      "productId": "FOOD079",
+      "userName": "Chloe Le",
+      "rating": 2,
+      "comment": "Hơi nhiều dầu với mình. Lần sau sẽ cân nhắc đặt lại.",
+      "createdAt": "2026-10-27T07:30:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-FOOD079-06",
+      "productId": "FOOD079",
+      "userName": "Hoàng Nam",
+      "rating": 5,
+      "comment": "Phần bò khá đầy. Giao đến vẫn dùng được ngay.",
+      "createdAt": "2026-11-01T08:37:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-FOOD079-07",
+      "productId": "FOOD079",
+      "userName": "Thanh Trúc",
+      "rating": 4,
+      "comment": "Hộp giữ nhiệt tốt. Mong quán cải thiện thêm.",
+      "createdAt": "2026-11-06T09:44:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-FOOD080-01",
+      "productId": "FOOD080",
+      "userName": "Samuel Lee",
+      "rating": 5,
+      "comment": "Thịt bằm đậm vị.",
+      "createdAt": "2026-11-29T04:15:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-FOOD080-02",
+      "productId": "FOOD080",
+      "userName": "Thiên Ân",
+      "rating": 4,
+      "comment": "Mì trộn đều sốt.",
+      "createdAt": "2026-10-15T05:22:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-FOOD080-03",
+      "productId": "FOOD080",
+      "userName": "Ngọc Mai",
+      "rating": 5,
+      "comment": "Sợi mì dai; mình thấy khá ổn.",
+      "createdAt": "2026-10-20T06:29:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-FOOD080-04",
+      "productId": "FOOD080",
+      "userName": "Hoài An",
+      "rating": 4,
+      "comment": "Gia vị dễ ăn. Lần sau sẽ cân nhắc đặt lại.",
+      "createdAt": "2026-10-25T07:36:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-FOOD080-05",
+      "productId": "FOOD080",
+      "userName": "Tuấn Kiệt",
+      "rating": 3,
+      "comment": "Muốn thêm chút rau. Giao đến vẫn dùng được ngay.",
+      "createdAt": "2026-10-30T08:43:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-FOOD080-06",
+      "productId": "FOOD080",
+      "userName": "Hà My",
+      "rating": 5,
+      "comment": "Giá hợp khẩu phần. Mong quán cải thiện thêm.",
+      "createdAt": "2026-11-04T09:50:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-FOOD080-07",
+      "productId": "FOOD080",
+      "userName": "Trọng Nghĩa",
+      "rating": 4,
+      "comment": "Hộp sạch. Phù hợp bữa trưa của mình.",
+      "createdAt": "2026-11-09T10:57:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-FOOD080-08",
+      "productId": "FOOD080",
+      "userName": "Daniel Nguyen",
+      "rating": 5,
+      "comment": "Sốt không quá ngấy. Trải nghiệm nhìn chung tốt.",
+      "createdAt": "2026-11-14T11:04:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-FOOD081-01",
+      "productId": "FOOD081",
+      "userName": "Tấn Tài",
+      "rating": 5,
+      "comment": "Gà xé mềm.",
+      "createdAt": "2026-12-02T05:28:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-FOOD081-02",
+      "productId": "FOOD081",
+      "userName": "Minh Châu",
+      "rating": 4,
+      "comment": "Mì trộn thơm; mình thấy khá ổn.",
+      "createdAt": "2026-10-18T06:35:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-FOOD081-03",
+      "productId": "FOOD081",
+      "userName": "Thảo Vy",
+      "rating": 5,
+      "comment": "Sốt vừa miệng. Lần sau sẽ cân nhắc đặt lại.",
+      "createdAt": "2026-10-23T07:42:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-FOOD081-04",
+      "productId": "FOOD081",
+      "userName": "Đức Minh",
+      "rating": 4,
+      "comment": "Thịt gà không khô. Giao đến vẫn dùng được ngay.",
+      "createdAt": "2026-10-28T08:49:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-FOOD081-05",
+      "productId": "FOOD081",
+      "userName": "Kim Ngân",
+      "rating": 3,
+      "comment": "Hơi ít gà. Mong quán cải thiện thêm.",
+      "createdAt": "2026-11-02T09:56:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-FOOD082-01",
+      "productId": "FOOD082",
+      "userName": "Đăng Khoa",
+      "rating": 5,
+      "comment": "Hải sản tươi; mình thấy khá ổn.",
+      "createdAt": "2026-10-16T06:41:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-FOOD082-02",
+      "productId": "FOOD082",
+      "userName": "Phương Linh",
+      "rating": 4,
+      "comment": "Nước mì cay thơm. Lần sau sẽ cân nhắc đặt lại.",
+      "createdAt": "2026-10-21T07:48:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-FOOD082-03",
+      "productId": "FOOD082",
+      "userName": "Nhật Quang",
+      "rating": 5,
+      "comment": "Sợi mì dai. Giao đến vẫn dùng được ngay.",
+      "createdAt": "2026-10-26T08:55:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-FOOD082-04",
+      "productId": "FOOD082",
+      "userName": "Linh Đan",
+      "rating": 4,
+      "comment": "Mức cay khá rõ. Mong quán cải thiện thêm.",
+      "createdAt": "2026-10-31T09:02:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-FOOD082-05",
+      "productId": "FOOD082",
+      "userName": "Sophie Martin",
+      "rating": 3,
+      "comment": "Cay hơn mình tưởng. Phù hợp bữa trưa của mình.",
+      "createdAt": "2026-11-05T10:09:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-FOOD082-06",
+      "productId": "FOOD082",
+      "userName": "Hồng Nhung",
+      "rating": 5,
+      "comment": "Topping khá nhiều. Trải nghiệm nhìn chung tốt.",
+      "createdAt": "2026-11-10T11:16:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-FOOD083-01",
+      "productId": "FOOD083",
+      "userName": "Bảo Ngọc",
+      "rating": 5,
+      "comment": "Mì Quảng thơm. Lần sau sẽ cân nhắc đặt lại.",
+      "createdAt": "2026-10-19T07:54:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-FOOD083-02",
+      "productId": "FOOD083",
+      "userName": "Hữu Phúc",
+      "rating": 4,
+      "comment": "Thịt gà chắc. Giao đến vẫn dùng được ngay.",
+      "createdAt": "2026-10-24T08:01:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-FOOD083-03",
+      "productId": "FOOD083",
+      "userName": "Samuel Lee",
+      "rating": 5,
+      "comment": "Nước chan đậm đà. Mong quán cải thiện thêm.",
+      "createdAt": "2026-10-29T09:08:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-FOOD083-04",
+      "productId": "FOOD083",
+      "userName": "Thiên Ân",
+      "rating": 4,
+      "comment": "Sợi mì mềm. Phù hợp bữa trưa của mình.",
+      "createdAt": "2026-11-03T10:15:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-FOOD083-05",
+      "productId": "FOOD083",
+      "userName": "Ngọc Mai",
+      "rating": 3,
+      "comment": "Muốn thêm nước chan. Trải nghiệm nhìn chung tốt.",
+      "createdAt": "2026-11-08T11:22:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-FOOD083-06",
+      "productId": "FOOD083",
+      "userName": "Hoài An",
+      "rating": 5,
+      "comment": "Phần ăn khá no.",
+      "createdAt": "2026-11-13T12:29:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-FOOD083-07",
+      "productId": "FOOD083",
+      "userName": "Tuấn Kiệt",
+      "rating": 4,
+      "comment": "Đóng gói gọn.",
+      "createdAt": "2026-11-18T13:36:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-FOOD084-01",
+      "productId": "FOOD084",
+      "userName": "Hải Đăng",
+      "rating": 5,
+      "comment": "Nấm xào thơm. Giao đến vẫn dùng được ngay.",
+      "createdAt": "2026-10-22T08:07:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-FOOD084-02",
+      "productId": "FOOD084",
+      "userName": "Lucas Chen",
+      "rating": 4,
+      "comment": "Rau củ giòn. Mong quán cải thiện thêm.",
+      "createdAt": "2026-10-27T09:14:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-FOOD084-03",
+      "productId": "FOOD084",
+      "userName": "Tấn Tài",
+      "rating": 5,
+      "comment": "Mì mềm vừa. Phù hợp bữa trưa của mình.",
+      "createdAt": "2026-11-01T10:21:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-FOOD084-04",
+      "productId": "FOOD084",
+      "userName": "Minh Châu",
+      "rating": 4,
+      "comment": "Vị thanh nhẹ. Trải nghiệm nhìn chung tốt.",
+      "createdAt": "2026-11-06T11:28:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-FOOD084-05",
+      "productId": "FOOD084",
+      "userName": "Thảo Vy",
+      "rating": 3,
+      "comment": "Hơi ít nấm.",
+      "createdAt": "2026-11-11T12:35:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-FOOD084-06",
+      "productId": "FOOD084",
+      "userName": "Đức Minh",
+      "rating": 5,
+      "comment": "Phần ăn nhẹ bụng.",
+      "createdAt": "2026-11-16T13:42:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-FOOD084-07",
+      "productId": "FOOD084",
+      "userName": "Kim Ngân",
+      "rating": 4,
+      "comment": "Hộp sạch; mình thấy khá ổn.",
+      "createdAt": "2026-11-21T14:49:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-FOOD084-08",
+      "productId": "FOOD084",
+      "userName": "Quỳnh Trang",
+      "rating": 5,
+      "comment": "Không quá mặn. Lần sau sẽ cân nhắc đặt lại.",
+      "createdAt": "2026-11-26T15:56:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-FOOD021-01",
+      "productId": "FOOD021",
+      "userName": "Mỹ Duyên",
+      "rating": 5,
+      "comment": "Cháo sánh vừa. Mong quán cải thiện thêm.",
+      "createdAt": "2026-10-25T09:20:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-FOOD021-02",
+      "productId": "FOOD021",
+      "userName": "Hải Yến",
+      "rating": 4,
+      "comment": "Thịt gà mềm. Phù hợp bữa trưa của mình.",
+      "createdAt": "2026-10-30T10:27:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-FOOD021-03",
+      "productId": "FOOD021",
+      "userName": "Đăng Khoa",
+      "rating": 5,
+      "comment": "Hành tiêu thơm. Trải nghiệm nhìn chung tốt.",
+      "createdAt": "2026-11-04T11:34:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-FOOD021-04",
+      "productId": "FOOD021",
+      "userName": "Phương Linh",
+      "rating": 4,
+      "comment": "Vị cháo thanh.",
+      "createdAt": "2026-11-09T12:41:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-FOOD021-05",
+      "productId": "FOOD021",
+      "userName": "Nhật Quang",
+      "rating": 3,
+      "comment": "Muốn thêm chút gà.",
+      "createdAt": "2026-11-14T13:48:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-FOOD022-01",
+      "productId": "FOOD022",
+      "userName": "Phúc An",
+      "rating": 5,
+      "comment": "Sườn mềm. Phù hợp bữa trưa của mình.",
+      "createdAt": "2026-10-28T10:33:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-FOOD022-02",
+      "productId": "FOOD022",
+      "userName": "Quốc Bảo",
+      "rating": 4,
+      "comment": "Cháo mịn. Trải nghiệm nhìn chung tốt.",
+      "createdAt": "2026-11-02T11:40:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-FOOD022-03",
+      "productId": "FOOD022",
+      "userName": "Bảo Ngọc",
+      "rating": 5,
+      "comment": "Vị ngọt xương.",
+      "createdAt": "2026-11-07T12:47:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-FOOD022-04",
+      "productId": "FOOD022",
+      "userName": "Hữu Phúc",
+      "rating": 4,
+      "comment": "Tiêu thơm.",
+      "createdAt": "2026-11-12T13:54:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-FOOD022-05",
+      "productId": "FOOD022",
+      "userName": "Samuel Lee",
+      "rating": 2,
+      "comment": "Hơi ít sườn; mình thấy khá ổn.",
+      "createdAt": "2026-11-17T14:01:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-FOOD022-06",
+      "productId": "FOOD022",
+      "userName": "Thiên Ân",
+      "rating": 5,
+      "comment": "Giá khá hợp lý. Lần sau sẽ cân nhắc đặt lại.",
+      "createdAt": "2026-11-22T15:08:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-FOOD023-01",
+      "productId": "FOOD023",
+      "userName": "Gia Huy",
+      "rating": 5,
+      "comment": "Thịt bằm thơm. Trải nghiệm nhìn chung tốt.",
+      "createdAt": "2026-10-31T11:46:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-FOOD023-02",
+      "productId": "FOOD023",
+      "userName": "Mai Chi",
+      "rating": 4,
+      "comment": "Cháo mềm mịn.",
+      "createdAt": "2026-11-05T12:53:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-FOOD023-03",
+      "productId": "FOOD023",
+      "userName": "Hải Đăng",
+      "rating": 5,
+      "comment": "Gia vị vừa.",
+      "createdAt": "2026-11-10T13:00:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-FOOD023-04",
+      "productId": "FOOD023",
+      "userName": "Lucas Chen",
+      "rating": 4,
+      "comment": "Không quá nhiều dầu; mình thấy khá ổn.",
+      "createdAt": "2026-11-15T14:07:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-FOOD023-05",
+      "productId": "FOOD023",
+      "userName": "Tấn Tài",
+      "rating": 3,
+      "comment": "Muốn thêm hành. Lần sau sẽ cân nhắc đặt lại.",
+      "createdAt": "2026-11-20T15:14:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-FOOD023-06",
+      "productId": "FOOD023",
+      "userName": "Minh Châu",
+      "rating": 5,
+      "comment": "Khẩu phần ổn. Giao đến vẫn dùng được ngay.",
+      "createdAt": "2026-11-25T16:21:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-FOOD023-07",
+      "productId": "FOOD023",
+      "userName": "Thảo Vy",
+      "rating": 4,
+      "comment": "Đóng gói sạch. Mong quán cải thiện thêm.",
+      "createdAt": "2026-11-30T03:28:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-FOOD024-01",
+      "productId": "FOOD024",
+      "userName": "Yến Nhi",
+      "rating": 5,
+      "comment": "Lòng làm sạch.",
+      "createdAt": "2026-11-03T12:59:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-FOOD024-02",
+      "productId": "FOOD024",
+      "userName": "Emily Tran",
+      "rating": 4,
+      "comment": "Cháo thơm.",
+      "createdAt": "2026-11-08T13:06:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-FOOD024-03",
+      "productId": "FOOD024",
+      "userName": "Mỹ Duyên",
+      "rating": 5,
+      "comment": "Topping lòng đa dạng; mình thấy khá ổn.",
+      "createdAt": "2026-11-13T14:13:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-FOOD024-04",
+      "productId": "FOOD024",
+      "userName": "Hải Yến",
+      "rating": 4,
+      "comment": "Vị tiêu vừa. Lần sau sẽ cân nhắc đặt lại.",
+      "createdAt": "2026-11-18T15:20:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-FOOD024-05",
+      "productId": "FOOD024",
+      "userName": "Đăng Khoa",
+      "rating": 3,
+      "comment": "Hơi đậm vị với mình. Giao đến vẫn dùng được ngay.",
+      "createdAt": "2026-11-23T16:27:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-FOOD024-06",
+      "productId": "FOOD024",
+      "userName": "Phương Linh",
+      "rating": 5,
+      "comment": "Phần lòng khá nhiều. Mong quán cải thiện thêm.",
+      "createdAt": "2026-11-28T03:34:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-FOOD024-07",
+      "productId": "FOOD024",
+      "userName": "Nhật Quang",
+      "rating": 4,
+      "comment": "Hộp chắc chắn. Phù hợp bữa trưa của mình.",
+      "createdAt": "2026-12-03T04:41:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-FOOD024-08",
+      "productId": "FOOD024",
+      "userName": "Linh Đan",
+      "rating": 5,
+      "comment": "Cháo còn ấm. Trải nghiệm nhìn chung tốt.",
+      "createdAt": "2026-10-19T05:48:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-FOOD085-01",
+      "productId": "FOOD085",
+      "userName": "Anna Pham",
+      "rating": 5,
+      "comment": "Cá lóc ngọt thịt.",
+      "createdAt": "2026-11-06T13:12:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-FOOD085-02",
+      "productId": "FOOD085",
+      "userName": "Bích Thảo",
+      "rating": 4,
+      "comment": "Cháo thơm; mình thấy khá ổn.",
+      "createdAt": "2026-11-11T14:19:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-FOOD085-03",
+      "productId": "FOOD085",
+      "userName": "Phúc An",
+      "rating": 5,
+      "comment": "Cá không tanh. Lần sau sẽ cân nhắc đặt lại.",
+      "createdAt": "2026-11-16T15:26:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-FOOD085-04",
+      "productId": "FOOD085",
+      "userName": "Quốc Bảo",
+      "rating": 4,
+      "comment": "Cháo sánh vừa. Giao đến vẫn dùng được ngay.",
+      "createdAt": "2026-11-21T16:33:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-FOOD085-05",
+      "productId": "FOOD085",
+      "userName": "Bảo Ngọc",
+      "rating": 3,
+      "comment": "Muốn thêm chút cá. Mong quán cải thiện thêm.",
+      "createdAt": "2026-11-26T03:40:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-FOOD086-01",
+      "productId": "FOOD086",
+      "userName": "James Park",
+      "rating": 5,
+      "comment": "Thịt vịt mềm; mình thấy khá ổn.",
+      "createdAt": "2026-11-09T14:25:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-FOOD086-02",
+      "productId": "FOOD086",
+      "userName": "Minh Anh",
+      "rating": 4,
+      "comment": "Cháo ngọt thanh. Lần sau sẽ cân nhắc đặt lại.",
+      "createdAt": "2026-11-14T15:32:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-FOOD086-03",
+      "productId": "FOOD086",
+      "userName": "Gia Huy",
+      "rating": 5,
+      "comment": "Vịt không hôi. Giao đến vẫn dùng được ngay.",
+      "createdAt": "2026-11-19T16:39:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-FOOD086-04",
+      "productId": "FOOD086",
+      "userName": "Mai Chi",
+      "rating": 4,
+      "comment": "Cháo nấu nhừ. Mong quán cải thiện thêm.",
+      "createdAt": "2026-11-24T03:46:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-FOOD086-05",
+      "productId": "FOOD086",
+      "userName": "Hải Đăng",
+      "rating": 3,
+      "comment": "Hơi ít thịt. Phù hợp bữa trưa của mình.",
+      "createdAt": "2026-11-29T04:53:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-FOOD086-06",
+      "productId": "FOOD086",
+      "userName": "Lucas Chen",
+      "rating": 5,
+      "comment": "Khẩu phần vừa đủ. Trải nghiệm nhìn chung tốt.",
+      "createdAt": "2026-10-15T05:00:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-FOOD087-01",
+      "productId": "FOOD087",
+      "userName": "Ngọc Hân",
+      "rating": 5,
+      "comment": "Bò bằm mềm. Lần sau sẽ cân nhắc đặt lại.",
+      "createdAt": "2026-11-12T15:38:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-FOOD087-02",
+      "productId": "FOOD087",
+      "userName": "Khánh Duy",
+      "rating": 4,
+      "comment": "Cháo thơm thịt. Giao đến vẫn dùng được ngay.",
+      "createdAt": "2026-11-17T16:45:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-FOOD087-03",
+      "productId": "FOOD087",
+      "userName": "Yến Nhi",
+      "rating": 5,
+      "comment": "Độ sánh vừa. Mong quán cải thiện thêm.",
+      "createdAt": "2026-11-22T03:52:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-FOOD087-04",
+      "productId": "FOOD087",
+      "userName": "Emily Tran",
+      "rating": 4,
+      "comment": "Gia vị dễ ăn. Phù hợp bữa trưa của mình.",
+      "createdAt": "2026-11-27T04:59:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-FOOD087-05",
+      "productId": "FOOD087",
+      "userName": "Mỹ Duyên",
+      "rating": 3,
+      "comment": "Muốn thêm thịt bò. Trải nghiệm nhìn chung tốt.",
+      "createdAt": "2026-12-02T05:06:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-FOOD087-06",
+      "productId": "FOOD087",
+      "userName": "Hải Yến",
+      "rating": 5,
+      "comment": "Phần ăn ổn.",
+      "createdAt": "2026-10-18T06:13:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-FOOD087-07",
+      "productId": "FOOD087",
+      "userName": "Đăng Khoa",
+      "rating": 4,
+      "comment": "Hộp sạch.",
+      "createdAt": "2026-10-23T07:20:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-FOOD088-01",
+      "productId": "FOOD088",
+      "userName": "Anh Khoa",
+      "rating": 5,
+      "comment": "Nghêu ngọt. Giao đến vẫn dùng được ngay.",
+      "createdAt": "2026-11-15T16:51:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-FOOD088-02",
+      "productId": "FOOD088",
+      "userName": "Tú Anh",
+      "rating": 4,
+      "comment": "Cháo thanh. Mong quán cải thiện thêm.",
+      "createdAt": "2026-11-20T03:58:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-FOOD088-03",
+      "productId": "FOOD088",
+      "userName": "Anna Pham",
+      "rating": 5,
+      "comment": "Thịt nghêu không dai. Phù hợp bữa trưa của mình.",
+      "createdAt": "2026-11-25T04:05:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-FOOD088-04",
+      "productId": "FOOD088",
+      "userName": "Bích Thảo",
+      "rating": 4,
+      "comment": "Hành thơm. Trải nghiệm nhìn chung tốt.",
+      "createdAt": "2026-11-30T05:12:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-FOOD088-05",
+      "productId": "FOOD088",
+      "userName": "Phúc An",
+      "rating": 3,
+      "comment": "Hơi ít nghêu.",
+      "createdAt": "2026-10-16T06:19:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-FOOD088-06",
+      "productId": "FOOD088",
+      "userName": "Quốc Bảo",
+      "rating": 5,
+      "comment": "Khẩu phần vừa.",
+      "createdAt": "2026-10-21T07:26:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-FOOD088-07",
+      "productId": "FOOD088",
+      "userName": "Bảo Ngọc",
+      "rating": 4,
+      "comment": "Hộp không rò nước; mình thấy khá ổn.",
+      "createdAt": "2026-10-26T08:33:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-FOOD088-08",
+      "productId": "FOOD088",
+      "userName": "Hữu Phúc",
+      "rating": 5,
+      "comment": "Vị biển nhẹ dễ ăn. Lần sau sẽ cân nhắc đặt lại.",
+      "createdAt": "2026-10-31T09:40:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-FOOD089-01",
+      "productId": "FOOD089",
+      "userName": "Daniel Nguyen",
+      "rating": 5,
+      "comment": "Nấm thơm tự nhiên. Mong quán cải thiện thêm.",
+      "createdAt": "2026-11-18T03:04:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-FOOD089-02",
+      "productId": "FOOD089",
+      "userName": "Đình Phong",
+      "rating": 4,
+      "comment": "Cháo mềm. Phù hợp bữa trưa của mình.",
+      "createdAt": "2026-11-23T04:11:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-FOOD089-03",
+      "productId": "FOOD089",
+      "userName": "James Park",
+      "rating": 5,
+      "comment": "Vị chay thanh. Trải nghiệm nhìn chung tốt.",
+      "createdAt": "2026-11-28T05:18:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-FOOD089-04",
+      "productId": "FOOD089",
+      "userName": "Minh Anh",
+      "rating": 4,
+      "comment": "Không quá nhiều dầu.",
+      "createdAt": "2026-12-03T06:25:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-FOOD089-05",
+      "productId": "FOOD089",
+      "userName": "Gia Huy",
+      "rating": 2,
+      "comment": "Muốn thêm nấm.",
+      "createdAt": "2026-10-19T07:32:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-FOOD090-01",
+      "productId": "FOOD090",
+      "userName": "Trung Hiếu",
+      "rating": 5,
+      "comment": "Hải sản ngọt. Phù hợp bữa trưa của mình.",
+      "createdAt": "2026-11-21T04:17:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-FOOD090-02",
+      "productId": "FOOD090",
+      "userName": "Thu Hà",
+      "rating": 4,
+      "comment": "Cháo sánh. Trải nghiệm nhìn chung tốt.",
+      "createdAt": "2026-11-26T05:24:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-FOOD090-03",
+      "productId": "FOOD090",
+      "userName": "Ngọc Hân",
+      "rating": 5,
+      "comment": "Topping khá đa dạng.",
+      "createdAt": "2026-12-01T06:31:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-FOOD090-04",
+      "productId": "FOOD090",
+      "userName": "Khánh Duy",
+      "rating": 4,
+      "comment": "Không có mùi tanh.",
+      "createdAt": "2026-10-17T07:38:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-FOOD090-05",
+      "productId": "FOOD090",
+      "userName": "Yến Nhi",
+      "rating": 3,
+      "comment": "Muốn thêm hải sản; mình thấy khá ổn.",
+      "createdAt": "2026-10-22T08:45:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-FOOD090-06",
+      "productId": "FOOD090",
+      "userName": "Emily Tran",
+      "rating": 5,
+      "comment": "Phần ăn khá no. Lần sau sẽ cân nhắc đặt lại.",
+      "createdAt": "2026-10-27T09:52:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-DRINK001-01",
+      "productId": "DRINK001",
+      "userName": "Hoàng Nam",
+      "rating": 5,
+      "comment": "Trà thơm mùi tắc. Trải nghiệm nhìn chung tốt.",
+      "createdAt": "2026-11-24T05:30:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-DRINK001-02",
+      "productId": "DRINK001",
+      "userName": "Thanh Trúc",
+      "rating": 4,
+      "comment": "Vị chua ngọt cân bằng.",
+      "createdAt": "2026-11-29T06:37:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-DRINK001-03",
+      "productId": "DRINK001",
+      "userName": "Anh Khoa",
+      "rating": 5,
+      "comment": "Uống mát dễ chịu.",
+      "createdAt": "2026-10-15T07:44:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-DRINK001-04",
+      "productId": "DRINK001",
+      "userName": "Tú Anh",
+      "rating": 4,
+      "comment": "Ly khá đầy; mình thấy khá ổn.",
+      "createdAt": "2026-10-20T08:51:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-DRINK001-05",
+      "productId": "DRINK001",
+      "userName": "Anna Pham",
+      "rating": 3,
+      "comment": "Hơi ngọt với mình. Lần sau sẽ cân nhắc đặt lại.",
+      "createdAt": "2026-10-25T09:58:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-DRINK001-06",
+      "productId": "DRINK001",
+      "userName": "Bích Thảo",
+      "rating": 5,
+      "comment": "Giá hợp lý. Giao đến vẫn dùng được ngay.",
+      "createdAt": "2026-10-30T10:05:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-DRINK001-07",
+      "productId": "DRINK001",
+      "userName": "Phúc An",
+      "rating": 4,
+      "comment": "Nắp ly kín. Mong quán cải thiện thêm.",
+      "createdAt": "2026-11-04T11:12:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-DRINK002-01",
+      "productId": "DRINK002",
+      "userName": "Hà My",
+      "rating": 5,
+      "comment": "Cà phê đậm.",
+      "createdAt": "2026-11-27T06:43:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-DRINK002-02",
+      "productId": "DRINK002",
+      "userName": "Trọng Nghĩa",
+      "rating": 4,
+      "comment": "Sữa hòa vị ngon.",
+      "createdAt": "2026-12-02T07:50:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-DRINK002-03",
+      "productId": "DRINK002",
+      "userName": "Daniel Nguyen",
+      "rating": 5,
+      "comment": "Mùi cà phê thơm; mình thấy khá ổn.",
+      "createdAt": "2026-10-18T08:57:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-DRINK002-04",
+      "productId": "DRINK002",
+      "userName": "Đình Phong",
+      "rating": 4,
+      "comment": "Đá vừa phải. Lần sau sẽ cân nhắc đặt lại.",
+      "createdAt": "2026-10-23T09:04:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-DRINK002-05",
+      "productId": "DRINK002",
+      "userName": "James Park",
+      "rating": 3,
+      "comment": "Hơi ngọt. Giao đến vẫn dùng được ngay.",
+      "createdAt": "2026-10-28T10:11:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-DRINK002-06",
+      "productId": "DRINK002",
+      "userName": "Minh Anh",
+      "rating": 5,
+      "comment": "Uống tỉnh táo buổi sáng. Mong quán cải thiện thêm.",
+      "createdAt": "2026-11-02T11:18:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-DRINK002-07",
+      "productId": "DRINK002",
+      "userName": "Gia Huy",
+      "rating": 4,
+      "comment": "Ly đóng kín. Phù hợp bữa trưa của mình.",
+      "createdAt": "2026-11-07T12:25:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-DRINK002-08",
+      "productId": "DRINK002",
+      "userName": "Mai Chi",
+      "rating": 5,
+      "comment": "Hậu vị dễ chịu. Trải nghiệm nhìn chung tốt.",
+      "createdAt": "2026-11-12T13:32:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-DRINK003-01",
+      "productId": "DRINK003",
+      "userName": "Quỳnh Trang",
+      "rating": 5,
+      "comment": "Cam thơm tự nhiên.",
+      "createdAt": "2026-11-30T07:56:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-DRINK003-02",
+      "productId": "DRINK003",
+      "userName": "Vân Anh",
+      "rating": 4,
+      "comment": "Vị chua ngọt dễ uống; mình thấy khá ổn.",
+      "createdAt": "2026-10-16T08:03:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-DRINK003-03",
+      "productId": "DRINK003",
+      "userName": "Trung Hiếu",
+      "rating": 5,
+      "comment": "Nước ép khá đậm. Lần sau sẽ cân nhắc đặt lại.",
+      "createdAt": "2026-10-21T09:10:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-DRINK003-04",
+      "productId": "DRINK003",
+      "userName": "Thu Hà",
+      "rating": 4,
+      "comment": "Ly đủ dung tích. Giao đến vẫn dùng được ngay.",
+      "createdAt": "2026-10-26T10:17:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-DRINK003-05",
+      "productId": "DRINK003",
+      "userName": "Ngọc Hân",
+      "rating": 3,
+      "comment": "Hơi chua với mình. Mong quán cải thiện thêm.",
+      "createdAt": "2026-10-31T11:24:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-DRINK004-01",
+      "productId": "DRINK004",
+      "userName": "Hồng Nhung",
+      "rating": 5,
+      "comment": "Lon còn lạnh; mình thấy khá ổn.",
+      "createdAt": "2026-12-03T08:09:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-DRINK004-02",
+      "productId": "DRINK004",
+      "userName": "Chloe Le",
+      "rating": 4,
+      "comment": "Gas mạnh. Lần sau sẽ cân nhắc đặt lại.",
+      "createdAt": "2026-10-19T09:16:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-DRINK004-03",
+      "productId": "DRINK004",
+      "userName": "Hoàng Nam",
+      "rating": 5,
+      "comment": "Vị cola quen thuộc. Giao đến vẫn dùng được ngay.",
+      "createdAt": "2026-10-24T10:23:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-DRINK004-04",
+      "productId": "DRINK004",
+      "userName": "Thanh Trúc",
+      "rating": 4,
+      "comment": "Lon nguyên vẹn. Mong quán cải thiện thêm.",
+      "createdAt": "2026-10-29T11:30:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-DRINK004-05",
+      "productId": "DRINK004",
+      "userName": "Anh Khoa",
+      "rating": 3,
+      "comment": "Chưa đủ lạnh theo ý mình. Phù hợp bữa trưa của mình.",
+      "createdAt": "2026-11-03T12:37:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-DRINK004-06",
+      "productId": "DRINK004",
+      "userName": "Tú Anh",
+      "rating": 5,
+      "comment": "Hợp ăn cùng mì. Trải nghiệm nhìn chung tốt.",
+      "createdAt": "2026-11-08T13:44:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-DRINK005-01",
+      "productId": "DRINK005",
+      "userName": "Hoài An",
+      "rating": 5,
+      "comment": "Trà đào thơm. Lần sau sẽ cân nhắc đặt lại.",
+      "createdAt": "2026-10-17T09:22:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-DRINK005-02",
+      "productId": "DRINK005",
+      "userName": "Tuấn Kiệt",
+      "rating": 4,
+      "comment": "Miếng đào ngon. Giao đến vẫn dùng được ngay.",
+      "createdAt": "2026-10-22T10:29:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-DRINK005-03",
+      "productId": "DRINK005",
+      "userName": "Hà My",
+      "rating": 5,
+      "comment": "Vị trà dễ uống. Mong quán cải thiện thêm.",
+      "createdAt": "2026-10-27T11:36:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-DRINK005-04",
+      "productId": "DRINK005",
+      "userName": "Trọng Nghĩa",
+      "rating": 4,
+      "comment": "Ly khá đầy. Phù hợp bữa trưa của mình.",
+      "createdAt": "2026-11-01T12:43:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-DRINK005-05",
+      "productId": "DRINK005",
+      "userName": "Daniel Nguyen",
+      "rating": 3,
+      "comment": "Hơi ngọt. Trải nghiệm nhìn chung tốt.",
+      "createdAt": "2026-11-06T13:50:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-DRINK005-06",
+      "productId": "DRINK005",
+      "userName": "Đình Phong",
+      "rating": 5,
+      "comment": "Đào giòn vừa.",
+      "createdAt": "2026-11-11T14:57:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-DRINK005-07",
+      "productId": "DRINK005",
+      "userName": "James Park",
+      "rating": 4,
+      "comment": "Nắp ly chắc.",
+      "createdAt": "2026-11-16T15:04:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-DRINK006-01",
+      "productId": "DRINK006",
+      "userName": "Đức Minh",
+      "rating": 5,
+      "comment": "Sữa thơm béo. Giao đến vẫn dùng được ngay.",
+      "createdAt": "2026-10-20T10:35:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-DRINK006-02",
+      "productId": "DRINK006",
+      "userName": "Kim Ngân",
+      "rating": 4,
+      "comment": "Cà phê nhẹ dễ uống. Mong quán cải thiện thêm.",
+      "createdAt": "2026-10-25T11:42:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-DRINK006-03",
+      "productId": "DRINK006",
+      "userName": "Quỳnh Trang",
+      "rating": 5,
+      "comment": "Vị bạc xỉu hài hòa. Phù hợp bữa trưa của mình.",
+      "createdAt": "2026-10-30T12:49:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-DRINK006-04",
+      "productId": "DRINK006",
+      "userName": "Vân Anh",
+      "rating": 4,
+      "comment": "Ly vừa đủ. Trải nghiệm nhìn chung tốt.",
+      "createdAt": "2026-11-04T13:56:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-DRINK006-05",
+      "productId": "DRINK006",
+      "userName": "Trung Hiếu",
+      "rating": 2,
+      "comment": "Hơi ngọt với mình.",
+      "createdAt": "2026-11-09T14:03:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-DRINK006-06",
+      "productId": "DRINK006",
+      "userName": "Thu Hà",
+      "rating": 5,
+      "comment": "Hợp uống buổi sáng.",
+      "createdAt": "2026-11-14T15:10:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-DRINK006-07",
+      "productId": "DRINK006",
+      "userName": "Ngọc Hân",
+      "rating": 4,
+      "comment": "Đóng gói kín; mình thấy khá ổn.",
+      "createdAt": "2026-11-19T16:17:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-DRINK006-08",
+      "productId": "DRINK006",
+      "userName": "Khánh Duy",
+      "rating": 5,
+      "comment": "Mùi cà phê dễ chịu. Lần sau sẽ cân nhắc đặt lại.",
+      "createdAt": "2026-11-24T03:24:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-DRINK007-01",
+      "productId": "DRINK007",
+      "userName": "Linh Đan",
+      "rating": 5,
+      "comment": "Ổi thơm. Mong quán cải thiện thêm.",
+      "createdAt": "2026-10-23T11:48:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-DRINK007-02",
+      "productId": "DRINK007",
+      "userName": "Sophie Martin",
+      "rating": 4,
+      "comment": "Nước ép dễ uống. Phù hợp bữa trưa của mình.",
+      "createdAt": "2026-10-28T12:55:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-DRINK007-03",
+      "productId": "DRINK007",
+      "userName": "Hồng Nhung",
+      "rating": 5,
+      "comment": "Vị ngọt nhẹ. Trải nghiệm nhìn chung tốt.",
+      "createdAt": "2026-11-02T13:02:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-DRINK007-04",
+      "productId": "DRINK007",
+      "userName": "Chloe Le",
+      "rating": 4,
+      "comment": "Ly khá đầy.",
+      "createdAt": "2026-11-07T14:09:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-DRINK007-05",
+      "productId": "DRINK007",
+      "userName": "Hoàng Nam",
+      "rating": 3,
+      "comment": "Muốn ít đá hơn.",
+      "createdAt": "2026-11-12T15:16:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-DRINK008-01",
+      "productId": "DRINK008",
+      "userName": "Thiên Ân",
+      "rating": 5,
+      "comment": "Vị chanh nhẹ. Phù hợp bữa trưa của mình.",
+      "createdAt": "2026-10-26T12:01:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-DRINK008-02",
+      "productId": "DRINK008",
+      "userName": "Ngọc Mai",
+      "rating": 4,
+      "comment": "Gas còn mạnh. Trải nghiệm nhìn chung tốt.",
+      "createdAt": "2026-10-31T13:08:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-DRINK008-03",
+      "productId": "DRINK008",
+      "userName": "Hoài An",
+      "rating": 5,
+      "comment": "Lon mát.",
+      "createdAt": "2026-11-05T14:15:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-DRINK008-04",
+      "productId": "DRINK008",
+      "userName": "Tuấn Kiệt",
+      "rating": 4,
+      "comment": "Uống giải khát tốt.",
+      "createdAt": "2026-11-10T15:22:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-DRINK008-05",
+      "productId": "DRINK008",
+      "userName": "Hà My",
+      "rating": 3,
+      "comment": "Lon chưa lạnh lắm; mình thấy khá ổn.",
+      "createdAt": "2026-11-15T16:29:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-DRINK008-06",
+      "productId": "DRINK008",
+      "userName": "Trọng Nghĩa",
+      "rating": 5,
+      "comment": "Hợp ăn món đậm vị. Lần sau sẽ cân nhắc đặt lại.",
+      "createdAt": "2026-11-20T03:36:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-DRINK009-01",
+      "productId": "DRINK009",
+      "userName": "Minh Châu",
+      "rating": 5,
+      "comment": "Dưa hấu thơm. Trải nghiệm nhìn chung tốt.",
+      "createdAt": "2026-10-29T13:14:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-DRINK009-02",
+      "productId": "DRINK009",
+      "userName": "Thảo Vy",
+      "rating": 4,
+      "comment": "Vị ngọt tự nhiên.",
+      "createdAt": "2026-11-03T14:21:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-DRINK009-03",
+      "productId": "DRINK009",
+      "userName": "Đức Minh",
+      "rating": 5,
+      "comment": "Nước ép mát.",
+      "createdAt": "2026-11-08T15:28:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-DRINK009-04",
+      "productId": "DRINK009",
+      "userName": "Kim Ngân",
+      "rating": 4,
+      "comment": "Ly đầy vừa; mình thấy khá ổn.",
+      "createdAt": "2026-11-13T16:35:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-DRINK009-05",
+      "productId": "DRINK009",
+      "userName": "Quỳnh Trang",
+      "rating": 3,
+      "comment": "Hơi nhạt khi đá tan. Lần sau sẽ cân nhắc đặt lại.",
+      "createdAt": "2026-11-18T03:42:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-DRINK009-06",
+      "productId": "DRINK009",
+      "userName": "Vân Anh",
+      "rating": 5,
+      "comment": "Uống dễ chịu. Giao đến vẫn dùng được ngay.",
+      "createdAt": "2026-11-23T04:49:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-DRINK009-07",
+      "productId": "DRINK009",
+      "userName": "Trung Hiếu",
+      "rating": 4,
+      "comment": "Nắp ly kín. Mong quán cải thiện thêm.",
+      "createdAt": "2026-11-28T05:56:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-DRINK010-01",
+      "productId": "DRINK010",
+      "userName": "Phương Linh",
+      "rating": 5,
+      "comment": "Nước dừa thanh.",
+      "createdAt": "2026-11-01T14:27:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-DRINK010-02",
+      "productId": "DRINK010",
+      "userName": "Nhật Quang",
+      "rating": 4,
+      "comment": "Vị ngọt nhẹ.",
+      "createdAt": "2026-11-06T15:34:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-DRINK010-03",
+      "productId": "DRINK010",
+      "userName": "Linh Đan",
+      "rating": 5,
+      "comment": "Uống mát; mình thấy khá ổn.",
+      "createdAt": "2026-11-11T16:41:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-DRINK010-04",
+      "productId": "DRINK010",
+      "userName": "Sophie Martin",
+      "rating": 4,
+      "comment": "Dung tích ổn. Lần sau sẽ cân nhắc đặt lại.",
+      "createdAt": "2026-11-16T03:48:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-DRINK010-05",
+      "productId": "DRINK010",
+      "userName": "Hồng Nhung",
+      "rating": 3,
+      "comment": "Muốn lạnh hơn. Giao đến vẫn dùng được ngay.",
+      "createdAt": "2026-11-21T04:55:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-DRINK010-06",
+      "productId": "DRINK010",
+      "userName": "Chloe Le",
+      "rating": 5,
+      "comment": "Hợp uống sau bữa trưa. Mong quán cải thiện thêm.",
+      "createdAt": "2026-11-26T05:02:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-DRINK010-07",
+      "productId": "DRINK010",
+      "userName": "Hoàng Nam",
+      "rating": 4,
+      "comment": "Đóng gói chắc. Phù hợp bữa trưa của mình.",
+      "createdAt": "2026-12-01T06:09:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-DRINK010-08",
+      "productId": "DRINK010",
+      "userName": "Thanh Trúc",
+      "rating": 5,
+      "comment": "Vị dừa dễ chịu. Trải nghiệm nhìn chung tốt.",
+      "createdAt": "2026-10-17T07:16:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-DRINK011-01",
+      "productId": "DRINK011",
+      "userName": "Hữu Phúc",
+      "rating": 5,
+      "comment": "Gas mạnh.",
+      "createdAt": "2026-11-04T15:40:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-DRINK011-02",
+      "productId": "DRINK011",
+      "userName": "Samuel Lee",
+      "rating": 4,
+      "comment": "Vị cola dễ uống; mình thấy khá ổn.",
+      "createdAt": "2026-11-09T16:47:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-DRINK011-03",
+      "productId": "DRINK011",
+      "userName": "Thiên Ân",
+      "rating": 5,
+      "comment": "Lon còn mát. Lần sau sẽ cân nhắc đặt lại.",
+      "createdAt": "2026-11-14T03:54:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-DRINK011-04",
+      "productId": "DRINK011",
+      "userName": "Ngọc Mai",
+      "rating": 4,
+      "comment": "Lon không móp. Giao đến vẫn dùng được ngay.",
+      "createdAt": "2026-11-19T04:01:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-DRINK011-05",
+      "productId": "DRINK011",
+      "userName": "Hoài An",
+      "rating": 3,
+      "comment": "Muốn lạnh hơn. Mong quán cải thiện thêm.",
+      "createdAt": "2026-11-24T05:08:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-DRINK012-01",
+      "productId": "DRINK012",
+      "userName": "Lucas Chen",
+      "rating": 5,
+      "comment": "Nước uống dễ chịu; mình thấy khá ổn.",
+      "createdAt": "2026-11-07T16:53:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-DRINK012-02",
+      "productId": "DRINK012",
+      "userName": "Tấn Tài",
+      "rating": 4,
+      "comment": "Chai nguyên niêm phong. Lần sau sẽ cân nhắc đặt lại.",
+      "createdAt": "2026-11-12T03:00:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-DRINK012-03",
+      "productId": "DRINK012",
+      "userName": "Minh Châu",
+      "rating": 5,
+      "comment": "Dung tích vừa đủ. Giao đến vẫn dùng được ngay.",
+      "createdAt": "2026-11-17T04:07:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-DRINK012-04",
+      "productId": "DRINK012",
+      "userName": "Thảo Vy",
+      "rating": 4,
+      "comment": "Chai sạch. Mong quán cải thiện thêm.",
+      "createdAt": "2026-11-22T05:14:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-DRINK012-05",
+      "productId": "DRINK012",
+      "userName": "Đức Minh",
+      "rating": 3,
+      "comment": "Chưa lạnh như mong muốn. Phù hợp bữa trưa của mình.",
+      "createdAt": "2026-11-27T06:21:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    },
+    {
+      "id": "DEMO-P2-REVIEW-DRINK012-06",
+      "productId": "DRINK012",
+      "userName": "Kim Ngân",
+      "rating": 5,
+      "comment": "Giá hợp lý. Trải nghiệm nhìn chung tốt.",
+      "createdAt": "2026-12-02T07:28:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      }
+    }
+  ],
   "orders": []
 }
