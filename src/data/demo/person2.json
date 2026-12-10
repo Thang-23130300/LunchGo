@@ -1,7 +1,7 @@
 {
   "owner": "person2",
   "version": 1,
-  "enabled": false,
+  "enabled": true,
   "productIds": [
     "FOOD013",
     "FOOD014",
@@ -3741,5 +3741,311 @@
       }
     }
   ],
-  "orders": []
+  "orders": [
+    {
+      "templateId": "01",
+      "deliveryAddress": "Địa chỉ giao hàng mẫu, TP. Hồ Chí Minh",
+      "note": "Giao tại sảnh.",
+      "items": [
+        {
+          "itemId": "P2-LINE-01-0-FOOD013",
+          "productId": "FOOD013",
+          "productName": "Phở bò tái",
+          "quantity": 1,
+          "unitPrice": 75000,
+          "selectedOptions": [
+            {
+              "id": "OPT-FOOD013-01",
+              "name": "Thêm thịt bò",
+              "additionalPrice": 20000
+            }
+          ],
+          "lineTotal": 75000
+        },
+        {
+          "itemId": "P2-LINE-01-1-DRINK001",
+          "productId": "DRINK001",
+          "productName": "Trà tắc",
+          "quantity": 2,
+          "unitPrice": 18000,
+          "selectedOptions": [],
+          "lineTotal": 36000
+        }
+      ],
+      "subtotal": 111000,
+      "discount": 0,
+      "voucherCode": null,
+      "total": 111000,
+      "paymentMethod": "cod",
+      "status": "completed",
+      "createdAt": "2026-12-02T04:10:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      },
+      "completedAt": "2026-12-02T05:00:00.000Z",
+      "useAccountAddress": true
+    },
+    {
+      "templateId": "02",
+      "deliveryAddress": "Địa chỉ giao hàng mẫu, TP. Hồ Chí Minh",
+      "note": "Đóng gói riêng nước uống.",
+      "items": [
+        {
+          "itemId": "P2-LINE-02-0-FOOD082",
+          "productId": "FOOD082",
+          "productName": "Mì cay hải sản",
+          "quantity": 2,
+          "unitPrice": 109000,
+          "selectedOptions": [
+            {
+              "id": "OPT-FOOD082-01",
+              "name": "Thêm tôm",
+              "additionalPrice": 20000
+            },
+            {
+              "id": "OPT-FOOD082-02",
+              "name": "Thêm mực",
+              "additionalPrice": 20000
+            },
+            {
+              "id": "OPT-FOOD082-05",
+              "name": "Cay vừa",
+              "additionalPrice": 0
+            }
+          ],
+          "lineTotal": 218000
+        },
+        {
+          "itemId": "P2-LINE-02-1-DRINK005",
+          "productId": "DRINK005",
+          "productName": "Trà đào",
+          "quantity": 1,
+          "unitPrice": 49000,
+          "selectedOptions": [],
+          "lineTotal": 49000
+        },
+        {
+          "itemId": "P2-LINE-02-2-DRINK008",
+          "productId": "DRINK008",
+          "productName": "7Up",
+          "quantity": 1,
+          "unitPrice": 18000,
+          "selectedOptions": [],
+          "lineTotal": 18000
+        }
+      ],
+      "subtotal": 285000,
+      "discount": 0,
+      "voucherCode": null,
+      "total": 285000,
+      "paymentMethod": "cod",
+      "status": "completed",
+      "createdAt": "2026-12-04T04:10:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      },
+      "completedAt": "2026-12-04T05:00:00.000Z",
+      "useAccountAddress": true
+    },
+    {
+      "templateId": "03",
+      "deliveryAddress": "Địa chỉ giao hàng mẫu, TP. Hồ Chí Minh",
+      "note": "Cháo để riêng hành.",
+      "items": [
+        {
+          "itemId": "P2-LINE-03-0-FOOD021",
+          "productId": "FOOD021",
+          "productName": "Cháo gà",
+          "quantity": 2,
+          "unitPrice": 55000,
+          "selectedOptions": [
+            {
+              "id": "OPT-FOOD021-01",
+              "name": "Thêm thịt gà",
+              "additionalPrice": 15000
+            }
+          ],
+          "lineTotal": 110000
+        },
+        {
+          "itemId": "P2-LINE-03-1-FOOD022",
+          "productId": "FOOD022",
+          "productName": "Cháo sườn",
+          "quantity": 1,
+          "unitPrice": 35000,
+          "selectedOptions": [],
+          "lineTotal": 35000
+        },
+        {
+          "itemId": "P2-LINE-03-2-DRINK003",
+          "productId": "DRINK003",
+          "productName": "Nước cam ép",
+          "quantity": 1,
+          "unitPrice": 30000,
+          "selectedOptions": [],
+          "lineTotal": 30000
+        },
+        {
+          "itemId": "P2-LINE-03-3-DRINK006",
+          "productId": "DRINK006",
+          "productName": "Bạc xỉu",
+          "quantity": 1,
+          "unitPrice": 35000,
+          "selectedOptions": [],
+          "lineTotal": 35000
+        }
+      ],
+      "subtotal": 210000,
+      "discount": 0,
+      "voucherCode": null,
+      "total": 210000,
+      "paymentMethod": "cod",
+      "status": "completed",
+      "createdAt": "2026-12-06T04:10:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      },
+      "completedAt": "2026-12-06T05:00:00.000Z",
+      "useAccountAddress": true
+    },
+    {
+      "templateId": "04",
+      "deliveryAddress": "Địa chỉ giao hàng mẫu, TP. Hồ Chí Minh",
+      "note": "Gọi trước khi giao.",
+      "items": [
+        {
+          "itemId": "P2-LINE-04-0-FOOD075",
+          "productId": "FOOD075",
+          "productName": "Hủ tiếu bò kho",
+          "quantity": 1,
+          "unitPrice": 90000,
+          "selectedOptions": [
+            {
+              "id": "OPT-FOOD075-01",
+              "name": "Thêm thịt bò kho",
+              "additionalPrice": 25000
+            }
+          ],
+          "lineTotal": 90000
+        },
+        {
+          "itemId": "P2-LINE-04-1-DRINK002",
+          "productId": "DRINK002",
+          "productName": "Cà phê sữa đá",
+          "quantity": 1,
+          "unitPrice": 25000,
+          "selectedOptions": [],
+          "lineTotal": 25000
+        }
+      ],
+      "subtotal": 115000,
+      "discount": 0,
+      "voucherCode": null,
+      "total": 115000,
+      "paymentMethod": "cod",
+      "status": "placed",
+      "createdAt": "2026-12-08T04:10:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      },
+      "useAccountAddress": true
+    },
+    {
+      "templateId": "05",
+      "deliveryAddress": "Địa chỉ giao hàng mẫu, TP. Hồ Chí Minh",
+      "note": "Không lấy dụng cụ dùng một lần.",
+      "items": [
+        {
+          "itemId": "P2-LINE-05-0-FOOD083",
+          "productId": "FOOD083",
+          "productName": "Mì Quảng gà",
+          "quantity": 1,
+          "unitPrice": 77000,
+          "selectedOptions": [
+            {
+              "id": "OPT-FOOD083-01",
+              "name": "Thêm thịt gà",
+              "additionalPrice": 18000
+            }
+          ],
+          "lineTotal": 77000
+        },
+        {
+          "itemId": "P2-LINE-05-1-FOOD073",
+          "productId": "FOOD073",
+          "productName": "Phở bò nạm",
+          "quantity": 2,
+          "unitPrice": 60000,
+          "selectedOptions": [],
+          "lineTotal": 120000
+        },
+        {
+          "itemId": "P2-LINE-05-2-DRINK010",
+          "productId": "DRINK010",
+          "productName": "Nước dừa",
+          "quantity": 2,
+          "unitPrice": 25000,
+          "selectedOptions": [],
+          "lineTotal": 50000
+        }
+      ],
+      "subtotal": 247000,
+      "discount": 0,
+      "voucherCode": null,
+      "total": 247000,
+      "paymentMethod": "cod",
+      "status": "placed",
+      "createdAt": "2026-12-09T04:10:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      },
+      "useAccountAddress": true
+    },
+    {
+      "templateId": "06",
+      "deliveryAddress": "Địa chỉ giao hàng mẫu, TP. Hồ Chí Minh",
+      "note": "Thay đổi lịch ăn trưa.",
+      "items": [
+        {
+          "itemId": "P2-LINE-06-0-FOOD090",
+          "productId": "FOOD090",
+          "productName": "Cháo hải sản",
+          "quantity": 1,
+          "unitPrice": 85000,
+          "selectedOptions": [
+            {
+              "id": "OPT-FOOD090-01",
+              "name": "Thêm tôm",
+              "additionalPrice": 20000
+            }
+          ],
+          "lineTotal": 85000
+        }
+      ],
+      "subtotal": 85000,
+      "discount": 0,
+      "voucherCode": null,
+      "total": 85000,
+      "paymentMethod": "cod",
+      "status": "cancelled",
+      "createdAt": "2026-12-07T04:10:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person2",
+        "version": 1
+      },
+      "cancelledAt": "2026-12-07T04:25:00.000Z",
+      "useAccountAddress": true
+    }
+  ]
 }
