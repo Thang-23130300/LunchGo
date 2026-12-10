@@ -484,6 +484,21 @@
   line-height: 1.75;
 }
 
+.home-hero__fact {
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+.home-benefits strong {
+  display: block;
+  line-height: 1.5;
+}
+
+.home-order__steps p {
+  max-width: 34ch;
+  line-height: 1.75;
+}
+
 .home-hero__art img {
   height: auto;
 }

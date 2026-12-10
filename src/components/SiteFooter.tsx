@@ -13,7 +13,7 @@ function SiteFooter({ menuHref, compact, navigation }: { menuHref: string; compa
               <Link className="site-brand" to="/" aria-label="LunchGo" state={navigationState}>
                 <span>Lunch <span className="site-brand__accent">Go.</span></span>
               </Link>
-              <p className="site-footer__description">Đồ án Front End · Website đặt món ăn trưa demo.</p>
+              <p className="site-footer__description">Cửa hàng đồ ăn trưa tại tòa nhà văn phòng · Nhận tại quầy hoặc giao tận nơi.</p>
             </div>
             <nav aria-label="Điều hướng cuối trang">
               {Object.values(navigation).map(({ id, to, label }) => <NavLink key={id} to={to} state={navigationState} end>{label}</NavLink>)}
@@ -35,7 +35,7 @@ function SiteFooter({ menuHref, compact, navigation }: { menuHref: string; compa
               <span>Lunch <span className="site-brand__accent">Go.</span></span>
             </Link>
             <p className="site-footer__description">
-              Một cách đơn giản để chọn món và đặt bữa trưa. Tập trung vào thực đơn dễ tìm, giỏ hàng rõ ràng và quy trình xác nhận nhanh gọn.
+              Cửa hàng đồ ăn trưa tại tòa nhà văn phòng, phục vụ nhân viên và khách hàng bên ngoài. Đặt trước để nhận tại quầy hoặc chọn giao tận nơi.
             </p>
           </div>
           <nav className="site-footer__group" aria-labelledby="footer-discover">
@@ -48,7 +48,7 @@ function SiteFooter({ menuHref, compact, navigation }: { menuHref: string; compa
           <nav className="site-footer__group" aria-labelledby="footer-order">
             <h2 id="footer-order">Đặt món</h2>
             <NavLink to={navigation.cart.to} state={navigationState}>Giỏ hàng</NavLink>
-            <NavLink to="/checkout" state={navigationState}>Thanh toán COD</NavLink>
+            <NavLink to="/checkout" state={navigationState}>Đặt món</NavLink>
             <Link to="/#cach-dat-mon" state={navigationState}>Hướng dẫn đặt món</Link>
           </nav>
           <div className="site-footer__group">

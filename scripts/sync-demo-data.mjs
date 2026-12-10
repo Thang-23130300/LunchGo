@@ -164,6 +164,19 @@ let legacyOrders
 try {
   const reviewModule = await server.ssrLoadModule('/src/data/sampleReviews.ts')
   const orderModule = await server.ssrLoadModule('/src/data/sampleOrders.ts')
+  const pickupModule = await server.ssrLoadModule('/src/features/pickup/index.ts')
+  const deliveryModule = await server.ssrLoadModule('/src/features/delivery/index.ts')
+  const orderValidation = await server.ssrLoadModule('/src/features/orders/orderValidation.ts')
+  assert.ok(Array.isArray(db.pickupSlots) && db.pickupSlots.every(pickupModule.isPickupSlot), 'Khung giờ nhận món không hợp lệ')
+  assert.ok(unique(db.pickupSlots.map((slot) => slot.id)), 'ID khung giờ nhận món bị trùng')
+  assert.ok(Array.isArray(db.pickupRules) && db.pickupRules.length === 1 && pickupModule.isPickupRules(db.pickupRules[0]), 'Quy tắc phải là 20 phần FOOD/ngày/khung giờ')
+  assert.ok(Array.isArray(db.deliverySettings) && db.deliverySettings.length === 1 && deliveryModule.isDeliverySettings(db.deliverySettings[0]), 'Cấu hình khoảng ETA Delivery không hợp lệ')
+  for (const order of db.orders) {
+    assert.ok(orderValidation.isValidOrder(order), `${order.orderId ?? 'orders'}: cấu trúc đơn API không hợp lệ`)
+    if (orderValidation.getOrderFulfillmentType(order) !== 'pickup') continue
+    assert.ok(db.pickupSlots.some((slot) => slot.id === order.pickupSlotId), `${order.orderId}: sai khung giờ nhận`)
+    assert.equal(order.mealCount, pickupModule.calculateMealCount(order.items, db.products), `${order.orderId}: sai số phần FOOD`)
+  }
   sharedReviews = reviewModule.sampleReviews
   legacyOrders = orderModule.buildSampleOrders(1)
 } finally {

@@ -12,15 +12,15 @@ import '@/styles/home.scss'
 import { useFavorites } from '@/features/favorites/useFavorites'
 
 const benefits = [
-  { icon: '☷', title: 'Thực đơn dễ tìm', description: 'Tìm kiếm, lọc và sắp xếp' },
-  { icon: '▣', title: 'Giỏ hàng tiện lợi', description: 'Tăng, giảm hoặc xóa món' },
-  { icon: '✓', title: 'Thanh toán COD', description: 'Xác nhận đơn hàng mô phỏng' },
+  { icon: '☷', title: 'Cửa hàng tại tòa nhà', description: 'Dành cho nhân viên và khách bên ngoài' },
+  { icon: '◷', title: 'Nhận tại quầy', description: 'Đặt trước, chọn ngày và khung giờ nhận' },
+  { icon: '✓', title: 'Giao tận nơi', description: 'Giao theo địa chỉ, thanh toán COD' },
 ]
 
 const orderSteps = [
-  { title: 'Chọn món yêu thích', description: 'Vào thực đơn, lọc danh mục, xem chi tiết rồi chọn món phù hợp cho bữa trưa.' },
-  { title: 'Kiểm tra giỏ hàng', description: 'Xem những món đã chọn, thay đổi số lượng và kiểm tra tổng tiền trước khi đặt hàng.' },
-  { title: 'Xác nhận đơn COD', description: 'Điền thông tin người nhận, chọn COD mô phỏng và xác nhận để nhận mã đơn.' },
+  { title: 'Chọn món cho bữa trưa', description: 'Khám phá thực đơn và chọn món cho bạn, đồng nghiệp hoặc người thân.' },
+  { title: 'Chọn cách nhận món', description: 'Đặt trước theo ngày và khung giờ để nhận tại quầy, hoặc cung cấp địa chỉ để giao tận nơi.' },
+  { title: 'Nhận món và thanh toán', description: 'Đến quầy theo lịch hẹn và thanh toán tại quầy, hoặc nhận món tại địa chỉ đã cung cấp và thanh toán COD.' },
 ]
 
 function HomePage() {
@@ -76,26 +76,26 @@ function HomePage() {
       <div className="site-container">
         <section className="home-hero" aria-labelledby="home-title">
           <div className="home-hero__copy">
-            <p className="home-eyebrow home-hero__eyebrow">Bữa trưa dành cho bạn</p>
-            <h1 id="home-title">Bữa trưa ngon,<br /><span>chọn món thật dễ.</span></h1>
+            <p className="home-eyebrow home-hero__eyebrow">Cửa hàng đồ ăn trưa tại tòa nhà văn phòng</p>
+            <h1 id="home-title">Bữa trưa ngon,<br /><span>chọn cách nhận.</span></h1>
             <p className="home-hero__description">
-              Từ món cơm quen thuộc đến tô phở nóng hổi, LunchGo giúp bạn tìm và đặt món ăn trưa chỉ trong vài bước đơn giản.
+              LunchGo là cửa hàng đồ ăn trưa tại tòa nhà văn phòng, phục vụ nhân viên và khách hàng bên ngoài. Đặt trước để nhận tại quầy theo khung giờ hoặc chọn giao tận nơi theo địa chỉ của bạn.
             </p>
             <div className="home-hero__actions">
               <Link className="home-button home-button--primary" to="/menu">
-                Khám phá thực đơn <span aria-hidden="true">↗</span>
+                Chọn món cho bữa trưa <span aria-hidden="true">↗</span>
               </Link>
               <Link className="home-button" to="#cach-dat-mon" state={{ fromMenu: menuHref }}>
                 Cách đặt món <span aria-hidden="true">→</span>
               </Link>
             </div>
             <p className="home-hero__fact">
-              {status === 'ready' && `${products.length} món trong thực đơn · `}Chọn món theo danh mục và mức giá
+              {status === 'ready' && `${products.length} món trong thực đơn · `}Nhận tại quầy · Giao tận nơi
             </p>
           </div>
           <div className="home-hero__art">
             <img src={bunBoImage} alt="" width="600" height="563" />
-            <p className="home-hero__note"><small>Món quen mỗi ngày</small><strong>Ăn ngon, dễ chọn</strong></p>
+            <p className="home-hero__note"><small>Chọn cách nhận món</small><strong>Tại quầy hoặc tận nơi</strong></p>
           </div>
         </section>
 
@@ -111,7 +111,7 @@ function HomePage() {
         <section className="home-discover" aria-labelledby="home-discover-title">
           <p className="home-eyebrow">Khám phá danh mục</p>
           <h2 id="home-discover-title">Hôm nay bạn muốn ăn gì?</h2>
-          <p className="home-section-description">Bắt đầu từ những món quen thuộc trong thực đơn LunchGo.</p>
+          <p className="home-section-description">Chọn món quen, đổi vị mỗi ngày dù bạn ở văn phòng hay bên ngoài.</p>
           <div className="home-discover__actions">
             <form className="home-search" role="search" onSubmit={handleSearch}>
               <label htmlFor="home-search">Tìm món ăn yêu thích</label>
@@ -237,7 +237,7 @@ function HomePage() {
 
         <section className="home-order" id="cach-dat-mon" aria-labelledby="home-order-title">
           <p className="home-eyebrow">Quy trình đặt món</p>
-          <h2 id="home-order-title">Chỉ với ba bước đơn giản</h2>
+          <h2 id="home-order-title">Một thực đơn, hai cách nhận món</h2>
           <ol className="home-order__steps">
             {orderSteps.map(({ title, description }, index) => (
               <li key={title}>
@@ -251,8 +251,8 @@ function HomePage() {
 
         <section className="home-menu-cta" aria-labelledby="home-menu-cta-title">
           <div>
-            <h2 id="home-menu-cta-title">Một bữa trưa ngon bắt đầu từ lựa chọn đơn giản.</h2>
-            <p>Mở thực đơn và khám phá những món ăn quen thuộc của bạn.</p>
+            <h2 id="home-menu-cta-title">Bữa trưa chủ động, giờ nghỉ trọn vẹn.</h2>
+            <p>Chọn món yêu thích, nhận tại quầy theo lịch hẹn hoặc giao đến địa chỉ của bạn.</p>
           </div>
           <Link className="home-button" to="/menu">Đến thực đơn <span aria-hidden="true">↗</span></Link>
         </section>
