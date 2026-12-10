@@ -6,7 +6,7 @@ LunchGo V1.0 là dự án web đồ ăn trưa, dùng React, JSON Server cho Data
 
 - Frontend: ReactJS, TypeScript/TSX, Node.js, Redux, Hooks và Props/State.
 - Giao diện: Bootstrap, SCSS, HTML5/CSS3.
-- Catalog hiện tại: 84 sản phẩm (72 món ăn, 12 nước uống) và 10 danh mục trong `db.json`, gồm Dataset V1 và các đợt bổ sung V2, dùng chung cho Home, Menu, chi tiết và giỏ hàng. Giá dùng VND; các client/seed tuần 1 được giữ để tương thích phần cũ.
+- Catalog hiện tại: 102 sản phẩm (90 món ăn, 12 nước uống) và 10 danh mục trong `db.json`, gồm Dataset V1 và các đợt bổ sung V2, dùng chung cho Home, Menu, chi tiết và giỏ hàng. Giá dùng VND; các client/seed tuần 1 được giữ để tương thích phần cũ.
 - Redux quản lý catalog, giỏ hàng và phiên đăng nhập. LocalStorage lưu token, giỏ, hồ sơ bổ sung, yêu thích, đơn hàng và đánh giá theo quy ước L07 bên dưới. URL giữ trạng thái tìm kiếm, bộ lọc và phân trang.
 
 L02 sử dụng Vite để khởi tạo React/TypeScript; L05 sử dụng React Router `8.5.1` để điều hướng. L06 dùng Redux Toolkit `2.13.0`, React Redux `9.3.1`, Bootstrap `5.3.8` và Sass `1.107.1`. Không tự thêm backend hoặc dùng Supabase/MockAPI khi chưa được giảng viên cho phép.
@@ -58,7 +58,7 @@ npm run build
 npm run preview
 ```
 
-`npm ci` cài theo `package-lock.json`. `build` kiểm tra TypeScript trước khi xuất vào `dist/`. `preview` chạy bản build tại URL được in trong terminal. Các kịch bản kiểm thử chỉ chạy ở local, không commit vào repository theo quy ước nhóm; lệnh `npm test` hiện chỉ gọi Node test runner, không thay thế kiểm thử luồng trình duyệt nếu không có file test.
+`npm ci` cài theo `package-lock.json`. `build` kiểm tra dữ liệu tích hợp và TypeScript trước khi xuất vào `dist/`. `preview` chạy bản build tại URL được in trong terminal. Các kịch bản kiểm thử chỉ chạy ở local, không commit vào repository theo quy ước nhóm; lệnh `npm test` hiện chỉ gọi Node test runner, không thay thế kiểm thử luồng trình duyệt nếu không có file test.
 
 ### API dữ liệu mẫu
 
@@ -72,12 +72,14 @@ API phục vụ `db.json` tại `http://127.0.0.1:3001`. Chạy giao diện bằ
 
 | Collection | URL | Dữ liệu mẫu |
 | --- | --- | --- |
-| products | `/products` | 84 sản phẩm — 72 món ăn và 12 nước uống |
+| products | `/products` | 102 sản phẩm — 90 món ăn và 12 nước uống |
 | categories | `/categories` | 10 danh mục |
-| optionGroups | `/optionGroups` | 21 nhóm tùy chọn |
-| options | `/options` | 61 lựa chọn |
+| optionGroups | `/optionGroups` | 56 nhóm tùy chọn |
+| options | `/options` | 161 lựa chọn |
 
-Toàn bộ 48 sản phẩm được nhập từ sheet **Nhập dữ liệu**, dòng 6–53 của `LunchGo_Dataset_V1.xlsx`. ID sản phẩm giữ nguyên `FOOD001`–`FOOD036` và `DRINK001`–`DRINK012`. Mười danh mục lấy từ sheet **Phân công & hướng dẫn**, dòng 20–29, giữ ID `CAT01`–`CAT10` và đổi tên theo quy ước ASCII đã thống nhất. Giá cơ bản dùng VND. Ba nhóm và bảy lựa chọn đã nhập cho `FOOD015`, `FOOD016` được giữ trong API, với giá thêm đã nhân 1.000 theo xác nhận của người cung cấp dữ liệu.
+48 sản phẩm ban đầu được nhập từ sheet **Nhập dữ liệu**, dòng 6–53 của `LunchGo_Dataset_V1.xlsx`. ID sản phẩm giữ nguyên `FOOD001`–`FOOD036` và `DRINK001`–`DRINK012`. Mười danh mục lấy từ sheet **Phân công & hướng dẫn**, dòng 20–29, giữ ID `CAT01`–`CAT10` và đổi tên theo quy ước ASCII đã thống nhất. Giá cơ bản dùng VND. Ba nhóm và bảy lựa chọn đã nhập cho `FOOD015`, `FOOD016` được giữ trong API, với giá thêm đã nhân 1.000 theo xác nhận của người cung cấp dữ liệu.
+
+Dữ liệu của ba thành viên hiện có 681 nhận xét chi tiết trên đủ 102 sản phẩm và 18 đơn khởi tạo cho mỗi tài khoản (9 hoàn tất, 6 đã đặt, 3 đã hủy). Người 1 và Người 2 dùng `src/data/demo/person1.json` / `person2.json`; Người 3 giữ nguồn `sampleReviews.ts` / `sampleOrders.ts`. `person3.json` chưa bật để tránh nạp trùng. Thống kê đánh giá lịch sử `baseRating` / `baseReviewCount` của Người 3 được giữ riêng với các nhận xét chi tiết; lượt mua nền chưa bao gồm số lượng trong các đơn khởi tạo.
 
 Quan hệ dữ liệu là `products.categoryId → categories.id`, `optionGroups.productId → products.id` và `options.groupId → optionGroups.id`. Có thể kiểm tra `/products/FOOD015`, `/optionGroups?productId=FOOD016` và `/options?groupId=GRP-FOOD016-02`.
 
@@ -95,9 +97,9 @@ Nhập từ sheet **Sản phẩm và Topping** của `LunchGo_Nguoi1_V2_18_mon_T
 
 Mã nhóm và topping đổi cùng ID sản phẩm: ví dụ `GRP-FOOD037-01` → `GRP-FOOD055-01`, `OPT-FOOD037-01` → `OPT-FOOD055-01`. Mỗi món có một nhóm MULTIPLE, không bắt buộc, chọn 0–3 topping. Giá món và phụ thu giữ nguyên đơn vị VNĐ trong Excel, không nhân 1.000; nguyên liệu tách theo dấu `;`. Cả 18 món đều đang bán và không đánh dấu nổi bật.
 
-18 nhóm và 54 topping mới được thêm vào cả `db.json` và `src/data/optionGroups.json` / `src/data/options.json` để giao diện chi tiết, giỏ và Checkout dùng được ngay. Dữ liệu có trước ở mỗi nơi được giữ nguyên, vì vậy tổng số nhóm/lựa chọn của API và file giao diện có thể khác nhau.
+18 nhóm và 54 topping mới được thêm vào cả `db.json` và `src/data/optionGroups.json` / `src/data/options.json` để giao diện chi tiết, giỏ và Checkout dùng được ngay. Sau đợt đồng bộ, API và file giao diện có cùng 56 nhóm và 161 lựa chọn; giữ nguyên ID và phụ thu hiện có.
 
-Chưa có ảnh cho 18 món mới. `imageFileName` giữ nguyên tên `.jpg` trong Excel, `image` là `/products/<danh mục>/<tên file>`. Thêm ảnh vào `src/assets/products/Com/`, `src/assets/products/Bun/` hoặc `src/assets/products/BanhMi/` đúng tên đã khai báo, rồi build lại. Không đổi tên/định dạng hoặc tạo ảnh thay thế; giao diện tiếp tục dùng ảnh dự phòng sẵn có trong lúc chờ ảnh thật.
+Đã có đủ ảnh cho 18 món mới trong `src/assets/products/Com/`, `src/assets/products/Bun/` và `src/assets/products/BanhMi/`. `imageFileName` giữ nguyên tên `.jpg` trong Excel, `image` là `/products/<danh mục>/<tên file>`. Các ảnh đã được kiểm tra hiển thị trên web. Ba file `com-chay-thap-cam.jpg`, `banh-mi-thit-nuong.jpg`, `banh-mi-cha-bong.jpg` có nội dung WebP dù đuôi JPG; giữ nguyên file người dùng cung cấp. Build lại khi thêm hoặc thay ảnh.
 
 ### Thư mục ảnh sản phẩm
 
@@ -105,15 +107,15 @@ Chưa có ảnh cho 18 món mới. `imageFileName` giữ nguyên tên `.jpg` tro
 
 | Danh mục | categoryId | Số ảnh |
 | --- | --- | --- |
-| Com | CAT01 | 5 |
-| Bun | CAT02 | 4 |
-| PhoHuTieu | CAT03 | 4 |
-| Mi | CAT04 | 4 |
-| BanhMi | CAT05 | 3 |
-| Cuon | CAT06 | 4 |
-| Banh | CAT07 | 4 |
-| Chao | CAT08 | 4 |
-| Salad | CAT09 | 4 |
+| Com | CAT01 | 10 |
+| Bun | CAT02 | 10 |
+| PhoHuTieu | CAT03 | 10 |
+| Mi | CAT04 | 10 |
+| BanhMi | CAT05 | 10 |
+| Cuon | CAT06 | 10 |
+| Banh | CAT07 | 10 |
+| Chao | CAT08 | 10 |
+| Salad | CAT09 | 10 |
 | DoUong | CAT10 | 12 |
 
 Ví dụ `FOOD015` có ảnh `src/assets/products/PhoHuTieu/Pho_ga.jpg`, trường `image` là `/products/PhoHuTieu/Pho_ga.jpg`. Thêm hoặc thay ảnh trong đúng thư mục danh mục, sau đó đặt `image` theo đường dẫn đó. JSON Server phục vụ `src/assets` qua tùy chọn `--static src/assets`. Component `DishImage` dùng `import.meta.glob` để Vite đưa các ảnh vào bản build và phân giải URL tương ứng trên giao diện. Build lại giao diện sau khi thêm ảnh để đưa file mới vào bản triển khai.

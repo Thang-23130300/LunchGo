@@ -36,7 +36,7 @@ export function createAppStore(storage: KeyValueStorage | undefined = getBrowser
     if (auth.status !== 'authenticated' || !auth.user) seededUserId = null
     else if (seededUserId !== auth.user.id) {
       const ownDataReady = seedDemoDataForUser(auth.user, storage)
-      const teammateDataReady = seedSampleOrders(auth.user.id, storage)
+      const teammateDataReady = seedSampleOrders(auth.user.id, storage, auth.user)
       if (ownDataReady && teammateDataReady) seededUserId = auth.user.id
     }
   })

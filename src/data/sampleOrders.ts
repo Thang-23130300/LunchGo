@@ -9,6 +9,8 @@
  */
 
 import type { Order } from '@/models/order'
+import type { UserProfile } from '@/models/auth'
+import { getAccountContact } from '@/features/account/accountProfile'
 import { addOrder, getOrderById } from '@/features/orders/orderStorage'
 import { getBrowserStorage, type KeyValueStorage } from '@/utils/safeStorage'
 
@@ -19,7 +21,7 @@ const PREFIX = 'T-ORD'
 const SEED_VERSION = 'T-ORDERS-v1'
 const SEED_VERSION_KEY = 'lunchgo:seed:orders:tien'
 
-function buildOrders(userId: number): Order[] {
+export function buildSampleOrders(userId: number): Order[] {
   return [
     // ── Đơn 1: completed ──────────────────────────────────────────────
     {
@@ -316,10 +318,22 @@ function buildOrders(userId: number): Order[] {
 export function seedSampleOrders(
   userId: number,
   storage: KeyValueStorage | undefined = getBrowserStorage(),
+  user?: UserProfile,
 ): boolean {
   if (!storage || !Number.isSafeInteger(userId) || userId <= 0) return false
   const key = `${SEED_VERSION_KEY}:${userId}`
-  const orders = buildOrders(userId)
+  const orders = buildSampleOrders(userId)
+  if (user?.id === userId) {
+    const contact = getAccountContact(user, storage)
+    for (const order of orders) {
+      order.customer = {
+        ...order.customer,
+        customerName: `${user.firstName} ${user.lastName}`.trim() || user.username,
+        phone: contact.phone || order.customer.phone,
+        address: contact.address || order.customer.address,
+      }
+    }
+  }
   try {
     const complete = orders.every((order) => getOrderById(order.orderId, userId, storage) !== null)
     if (storage.getItem(key) === SEED_VERSION && complete) return true
