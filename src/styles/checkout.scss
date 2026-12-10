@@ -761,3 +761,6 @@
     cursor: pointer;
   }
 }
+.checkout-delivery-estimate { padding: 16px; margin: 16px 0; background: var(--site-tint); }
+.checkout-delivery-estimate p { margin: 8px 0 0; }
+.checkout-online-disabled { display: flex; align-items: center; gap: 10px; padding: 14px; margin-top: 10px; border: 1px solid var(--site-border); opacity: .65; cursor: not-allowed; }

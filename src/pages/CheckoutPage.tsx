@@ -9,7 +9,9 @@ import { selectCatalog } from '@/features/catalog/catalogSlice'
 import { fetchUserProfile, restoreSession, selectAuth, selectCurrentUser, selectCurrentUserId } from '@/features/auth/authSlice'
 import { getAccountContact } from '@/features/account/accountProfile'
 import { buildLoginHref } from '@/features/auth/loginForm'
-import { createOrder } from '@/api'
+import { createPickupOrder, createDeliveryOrder } from '@/api'
+import type { PickupOrder, DeliveryOrderInput } from '@/models'
+import { useDeliveryEstimate } from '@/features/checkout/useDeliveryEstimate'
 import { addOrder } from '@/features/orders/orderStorage'
 import type { AppliedVoucher } from '@/models/voucher'
 import type { ConfirmedOrder, CustomerInfo, OrderDraftItem } from '@/features/checkout/orderTypes'
@@ -89,11 +91,12 @@ function OrderSummary({
 
   function handleApply() {
     setVoucherTouched(true)
-    if (!voucherInput.trim()) return
+    if (submitting || !voucherInput.trim()) return
     onApplyVoucher(voucherInput)
   }
 
   function handleRemove() {
+    if (submitting) return
     onRemoveVoucher()
     setVoucherInput('')
     setVoucherTouched(false)
@@ -134,6 +137,7 @@ function OrderSummary({
                 <button
                   type="button"
                   className="checkout-summary__item-remove"
+                  disabled={submitting}
                   onClick={() => onRemove(item.itemId)}
                   aria-label={`Xóa ${item.productName}`}
                 >
@@ -144,7 +148,7 @@ function OrderSummary({
                 <div className="checkout-summary__item-quantity">
                   <button
                     type="button"
-                    disabled={item.quantity <= 1}
+                    disabled={submitting || item.quantity <= 1}
                     onClick={() => onDecrease(item.itemId)}
                     aria-label={`Giảm số lượng ${item.productName}`}
                   >
@@ -155,6 +159,7 @@ function OrderSummary({
                   </span>
                   <button
                     type="button"
+                    disabled={submitting}
                     onClick={() => onIncrease(item.itemId)}
                     aria-label={`Tăng số lượng ${item.productName}`}
                   >
@@ -180,6 +185,7 @@ function OrderSummary({
                   <button
                     type="button"
                     className="checkout-summary__voucher-remove"
+                    disabled={submitting}
                     onClick={handleRemove}
                     aria-label={`Bỏ voucher ${appliedVoucher.code}`}
                   >
@@ -205,7 +211,7 @@ function OrderSummary({
                       type="button"
                       className="site-button"
                       onClick={handleApply}
-                      disabled={!voucherInput.trim()}
+                      disabled={submitting || !voucherInput.trim()}
                     >
                       Áp dụng
                     </button>
@@ -257,10 +263,11 @@ function OrderSummary({
 
 type OrderResultProps = {
   order: ConfirmedOrder
+  pickupSlotLabel?: string
   menuHref: string
 }
 
-function OrderResult({ order, menuHref }: OrderResultProps) {
+function OrderResult({ order, menuHref, pickupSlotLabel }: OrderResultProps) {
   const headingRef = useRef<HTMLHeadingElement>(null)
 
   useEffect(() => {
@@ -302,9 +309,14 @@ function OrderResult({ order, menuHref }: OrderResultProps) {
                 <dd>{order.customer.phone}</dd>
               </div>
               <div className="order-result__info-row">
-                <dt>Địa chỉ</dt>
-                <dd>{order.customer.address}</dd>
+                <dt>{order.fulfillmentType === 'pickup' ? 'Địa điểm nhận món' : 'Địa chỉ'}</dt>
+                <dd>{order.fulfillmentType === 'pickup' ? 'Quầy LunchGo' : order.customer.address}</dd>
               </div>
+              {order.fulfillmentType === 'pickup' && <>
+                <div className="order-result__info-row"><dt>Ngày nhận món</dt><dd>{order.pickupDate}</dd></div>
+                <div className="order-result__info-row"><dt>Khung giờ</dt><dd>{pickupSlotLabel ?? order.pickupSlotId}</dd></div>
+              </>}
+              {order.fulfillmentType === 'delivery' && <div className="order-result__info-row"><dt>Giao hàng dự kiến</dt><dd>{order.estimatedDelivery ? [order.estimatedDelivery.earliestAt, order.estimatedDelivery.latestAt].map(value => new Date(value).toLocaleString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh' })).join(' – ') : 'Chưa có ETA'}</dd></div>}
               {order.customer.note && (
                 <div className="order-result__info-row">
                   <dt>Ghi chú</dt>
@@ -313,7 +325,7 @@ function OrderResult({ order, menuHref }: OrderResultProps) {
               )}
               <div className="order-result__info-row">
                 <dt>Thanh toán</dt>
-                <dd>COD (demo)</dd>
+                <dd>{order.fulfillmentType === 'pickup' ? 'Thanh toán tại quầy' : 'COD'} (demo)</dd>
               </div>
             </dl>
 
@@ -351,7 +363,7 @@ function OrderResult({ order, menuHref }: OrderResultProps) {
               </div>
             )}
             <div className="order-result__total-row order-result__final">
-              <span>Tổng cộng</span>
+              <span>{order.fulfillmentType === 'pickup' ? 'Số tiền tại quầy' : 'Số tiền COD'}</span>
               <strong>{formatPrice(order.total)}</strong>
             </div>
           </div>
@@ -446,6 +458,9 @@ function AccountCheckout() {
 
   const pickupProducts = useMemo(() => lines.flatMap(line => line.product ? [line.product] : []), [lines])
   const schedule = usePickupSchedule(mode === 'pickup', orderItems, pickupProducts)
+  const delivery = useDeliveryEstimate(mode === 'delivery')
+  const submittingRef = useRef(false)
+  const [pickupSlotLabel, setPickupSlotLabel] = useState<string>()
   const formErrors = validateForm(info)
   if (mode === 'pickup') delete formErrors.address
 
@@ -464,20 +479,21 @@ function AccountCheckout() {
 
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault()
-    if (mode === 'pickup' || !canCheckout || hasConfirmed.current || submitting || auth.status === 'idle' || auth.status === 'loading' || (auth.tokens && !auth.user)) return
+    if (!currentUser || currentUserId === null || !canCheckout || hasConfirmed.current || submittingRef.current || submitting || auth.status === 'idle' || auth.status === 'loading' || (auth.tokens && !auth.user)) return
+    if (mode === 'pickup' ? !schedule.valid || schedule.mealCount === null : !delivery.ready) return
 
     if (Object.keys(formErrors).length > 0) {
       setInvalidAttempts((attempts) => attempts + 1)
       return
     }
 
-    const order: ConfirmedOrder = {
+    const base = {
       orderId: generateOrderId(),
       userId: currentUserId,
       customer: {
         customerName: info.customerName.trim(),
         phone: info.phone.trim(),
-        address: info.address.trim(),
+        address: mode === 'pickup' ? '' : info.address.trim(),
         note: info.note.trim(),
       },
       items: orderItems,
@@ -485,32 +501,37 @@ function AccountCheckout() {
       discount,
       voucherCode: voucherCode,
       total: grandTotal,
-      paymentMethod: 'cod',
-      status: 'placed',
+      paymentStatus: 'unpaid' as const,
+      status: 'placed' as const,
       createdAt: new Date().toISOString(),
     }
 
+    submittingRef.current = true
     setSubmitting(true)
     setSubmitError(null)
 
     try {
-      // Lưu vào LocalStorage (nguồn thật)
-      if (!addOrder(order)) throw new Error('ORDER_STORAGE_FAILED')
-      // Gửi lên fake API, lỗi không block
-      void createOrder(order).catch(() => { /* silent */ })
+      const order = mode === 'pickup'
+        ? await createPickupOrder({ ...base, fulfillmentType: 'pickup', paymentMethod: 'pay_at_counter', pickupDate: schedule.date, pickupSlotId: schedule.slotId, mealCount: schedule.mealCount! } satisfies PickupOrder)
+        : await createDeliveryOrder({ ...base, fulfillmentType: 'delivery', paymentMethod: 'cod' } satisfies DeliveryOrderInput)
+      const slot = schedule.slots.find(s => s.id === schedule.slotId)
+      if (mode === 'pickup' && slot) setPickupSlotLabel(slot.startTime + ' – ' + slot.endTime)
       hasConfirmed.current = true
+      try { addOrder(order) } catch (error) { console.warn('Order cache failed', error) }
       setConfirmedOrder(order)
       dispatch(clearCart())
-    } catch {
-      setSubmitError('Không thể lưu đơn hàng. Vui lòng kiểm tra quyền lưu dữ liệu và dung lượng trình duyệt rồi thử lại. Giỏ hàng của bạn vẫn được giữ.')
+    } catch (error) {
+      setSubmitError(error instanceof Error ? error.message : 'Không thể gửi đơn. Giỏ hàng vẫn được giữ.')
+      if (mode === 'pickup') schedule.retry()
     } finally {
+      submittingRef.current = false
       setSubmitting(false)
     }
   }
 
   // ── Kết quả đơn hàng ───────────────────────────────────────────────────────
   if (confirmedOrder) {
-    return <OrderResult order={confirmedOrder} menuHref={menuHref} />
+    return <OrderResult order={confirmedOrder} menuHref={menuHref} pickupSlotLabel={pickupSlotLabel} />
   }
 
   if (auth.status === 'idle' || auth.status === 'loading') {
@@ -595,7 +616,7 @@ function AccountCheckout() {
         <p className="checkout-page__subtitle">Chọn hình thức nhận món và điền thông tin đặt hàng.</p>
         {!currentUser && <p>
           <Link to={buildLoginHref('/checkout')} state={{ fromMenu: menuHref }}>Đăng nhập</Link>{' '}
-          để lưu đơn vào lịch sử tài khoản và đánh giá món sau khi nhận hàng. Bạn vẫn có thể đặt đơn khách.
+          để lưu đơn vào lịch sử tài khoản và đánh giá món sau khi nhận hàng. Bạn cần đăng nhập trước khi xác nhận đơn hàng.
         </p>}
 
         <div className="checkout-page__layout">
@@ -614,7 +635,10 @@ function AccountCheckout() {
                   </div>
                 </fieldset>
                 {mode === 'pickup' ? <PickupForm {...{ info, visibleError, handleChange, handleBlur }} schedule={schedule} /> : <DeliveryForm {...{ info, visibleError, handleChange, handleBlur }} />}
-                {mode === 'pickup' && <p role="status">Chức năng gửi đơn tại quầy sẽ được mở sau khi tích hợp thanh toán và xác nhận đơn.</p>}
+                {mode === 'delivery' && <section className="checkout-delivery-estimate" aria-label="Thời gian giao hàng">
+                  <strong>Thời gian giao hàng dự kiến</strong>
+                  {delivery.loading ? <p role="status">Đang tải thời gian giao hàng…</p> : delivery.error ? <><p role="alert">{delivery.error}</p><button type="button" onClick={delivery.retry}>Thử lại</button></> : <p>{delivery.settings?.minMinutes == null ? 'Chưa có thời gian dự kiến' : delivery.settings.minMinutes + '–' + delivery.settings.maxMinutes + ' phút (mô phỏng)'}</p>}
+                </section>}
 
                 <h2 className="checkout-form-card__section-title" style={{ marginTop: 8 }}>
                   Phương thức thanh toán
@@ -625,13 +649,14 @@ function AccountCheckout() {
                   <div className="checkout-form-card__cod-card-icon" aria-hidden="true">▣</div>
                   <div>
                     <span className="checkout-form-card__cod-card-label">
-                      Thanh toán khi nhận hàng (COD)
+                      {mode === 'pickup' ? 'Thanh toán tại quầy' : 'Thanh toán khi nhận hàng (COD)'}
                     </span>
                     <span className="checkout-form-card__cod-card-sublabel">
                       Mô phỏng · Không thu tiền thật
                     </span>
                   </div>
                 </div>
+                <label className="checkout-online-disabled"><input type="radio" disabled /> Thanh toán online – Đang phát triển</label>
               </div>
             </form>
 
@@ -663,7 +688,7 @@ function AccountCheckout() {
             grandTotal={grandTotal}
             appliedVoucher={appliedVoucher}
             voucherError={voucherError}
-            canCheckout={canCheckout && mode === 'delivery'}
+            canCheckout={canCheckout && !!currentUser && currentUserId !== null && (mode === 'pickup' ? schedule.valid : delivery.ready)}
             submitting={submitting}
             onIncrease={(id) => dispatch(increaseQuantity(id))}
             onDecrease={(id) => dispatch(decreaseQuantity(id))}
