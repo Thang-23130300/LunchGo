@@ -1,13 +1,9 @@
 import { store } from './store'
-import { restoreSession, selectCurrentUserId } from '@/features/auth/authSlice'
-import { seedSampleOrders } from '@/data/sampleOrders'
+import { restoreSession } from '@/features/auth/authSlice'
 
 let initialization: Promise<void> | undefined
 
 export function initializeAuthSession(): Promise<void> {
-  initialization ??= store.dispatch(restoreSession()).then(() => {
-    const userId = selectCurrentUserId(store.getState())
-    if (userId !== null) seedSampleOrders(userId)
-  })
+  initialization ??= store.dispatch(restoreSession()).then(() => undefined)
   return initialization
 }

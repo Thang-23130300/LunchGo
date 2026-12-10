@@ -1,4 +1,4 @@
-import type { Order, OrderItem, OrderStatus, SelectedOption } from '@/models'
+import type { DemoSeedMetadata, DemoOrderStateHistory, Order, OrderItem, OrderStatus, SelectedOption } from '@/models'
 import { getBrowserStorage, readJson, type KeyValueStorage } from '@/utils/safeStorage'
 
 /** Khóa cũ chỉ dùng để đọc tương thích dữ liệu trước L07. */
@@ -16,6 +16,14 @@ function isUserId(value: unknown): value is number {
 
 function isMoney(value: unknown): value is number {
   return typeof value === 'number' && Number.isFinite(value) && value >= 0
+}
+
+function isDemoSeed(value: unknown): value is DemoSeedMetadata {
+  if (typeof value !== 'object' || value === null) return false
+  const seed = value as Record<string, unknown>
+  return seed.source === 'lunchgo-demo' && ['person1', 'person2', 'person3'].includes(seed.owner as string) &&
+    typeof seed.version === 'number' && Number.isSafeInteger(seed.version) && seed.version >= 0 &&
+    (seed.userModified === undefined || typeof seed.userModified === 'boolean')
 }
 
 function isOption(value: unknown): value is SelectedOption {
@@ -39,6 +47,7 @@ function isValidOrder(value: unknown): value is Order {
   if (typeof order.customer !== 'object' || order.customer === null) return false
   const customer = order.customer as Record<string, unknown>
   return typeof order.orderId === 'string' && order.orderId.length > 0 &&
+    (order.demoSeed === undefined || isDemoSeed(order.demoSeed)) &&
     (isUserId(order.userId) || order.userId === null) &&
     typeof customer.customerName === 'string' && typeof customer.phone === 'string' &&
     typeof customer.address === 'string' && (customer.note === undefined || typeof customer.note === 'string') &&
@@ -70,14 +79,27 @@ function scopedKeys(storage: KeyValueStorage | undefined): string[] {
 }
 
 function mergeOrders(orders: Order[]): Order[] {
-  return [...new Map(orders.map((order) => [JSON.stringify([order.userId, order.orderId]), order])).values()]
+  const unique = [...new Map(orders.map((order) => [JSON.stringify([order.userId, order.orderId]), order])).values()]
+  const versions = new Map<string, number>()
+  for (const order of unique) {
+    if (!order.demoSeed) continue
+    const key = JSON.stringify([order.userId, order.demoSeed.owner])
+    versions.set(key, Math.max(versions.get(key) ?? 0, order.demoSeed.version))
+  }
+  return unique.filter((order) => !order.demoSeed || order.demoSeed.userModified ||
+    order.demoSeed.version === versions.get(JSON.stringify([order.userId, order.demoSeed.owner])))
+}
+
+function loadStoredUserOrders(userId: number | null, storage: KeyValueStorage | undefined): Order[] {
+  const orders = [
+    ...readOrders(ORDERS_STORAGE_KEY, storage).filter((order) => order.userId === userId),
+    ...readOrders(getOrdersKey(userId), storage).filter((order) => order.userId === userId),
+  ]
+  return [...new Map(orders.map((order) => [order.orderId, order])).values()]
 }
 
 function loadUserOrders(userId: number | null, storage: KeyValueStorage | undefined): Order[] {
-  return mergeOrders([
-    ...readOrders(ORDERS_STORAGE_KEY, storage).filter((order) => order.userId === userId),
-    ...readOrders(getOrdersKey(userId), storage).filter((order) => order.userId === userId),
-  ])
+  return mergeOrders(loadStoredUserOrders(userId, storage))
 }
 
 /** Chỉ dùng tổng hợp lượt bán; giao diện tài khoản dùng getOrdersByUserId. */
@@ -115,6 +137,52 @@ export function addOrder(order: Order, storage: KeyValueStorage | undefined = ge
   return persistOrders(getOrdersKey(order.userId), [...orders, order], storage)
 }
 
+/** Thay phiên bản seed của đúng người phụ trách, giữ đơn tự đặt và trạng thái đã sửa. */
+export function installDemoOrders(
+  userId: number,
+  seed: DemoSeedMetadata,
+  orders: Order[],
+  storage: KeyValueStorage | undefined = getBrowserStorage(),
+  history: DemoOrderStateHistory = {},
+): boolean {
+  if (!isUserId(userId) || !isDemoSeed(seed) || !orders.length ||
+      !orders.every((order) => isValidOrder(order) && order.userId === userId &&
+        order.demoSeed?.owner === seed.owner && order.demoSeed.version === seed.version) ||
+      new Set(orders.map((order) => order.orderId)).size !== orders.length) return false
+  const current = loadStoredUserOrders(userId, storage)
+  if (current.some((order) => order.demoSeed?.owner === seed.owner && order.demoSeed.version > seed.version)) return false
+  const savedReviews = readJson('lunchgo:v1:reviews', storage)
+  const reviewedOrders = new Set<string>()
+  if (typeof savedReviews === 'object' && savedReviews !== null && 'version' in savedReviews &&
+      savedReviews.version === 1 && 'reviews' in savedReviews && Array.isArray(savedReviews.reviews)) {
+    for (const review of savedReviews.reviews) {
+      if (typeof review === 'object' && review !== null && 'userId' in review && review.userId === userId &&
+          'orderId' in review && typeof review.orderId === 'string') reviewedOrders.add(review.orderId)
+    }
+  }
+  const retained: Order[] = []
+  for (const order of current) {
+    if (order.demoSeed?.owner !== seed.owner || order.demoSeed.version === seed.version) {
+      retained.push(order)
+      continue
+    }
+    const prefix = `DEMO-${seed.owner.toUpperCase()}-V${order.demoSeed.version}-U${userId}-`
+    const templateId = order.orderId.startsWith(prefix) ? order.orderId.slice(prefix.length) : ''
+    const originalStatus = history[String(order.demoSeed.version)]?.[templateId]
+    if (order.demoSeed.userModified || reviewedOrders.has(order.orderId) || (originalStatus && order.status !== originalStatus)) {
+      retained.push({ ...order, demoSeed: { ...order.demoSeed, userModified: true } })
+    }
+  }
+  const next = new Map(retained.map((order) => [order.orderId, order]))
+  for (const order of orders) {
+    const existing = next.get(order.orderId)
+    if (existing && (existing.demoSeed?.owner !== seed.owner || existing.demoSeed.version !== seed.version)) return false
+    if (!existing) next.set(order.orderId, order)
+  }
+  const merged = [...next.values()]
+  return JSON.stringify(merged) === JSON.stringify(current) || persistOrders(getOrdersKey(userId), merged, storage)
+}
+
 /** Không trả đơn khách hoặc đơn thuộc tài khoản khác. */
 export function getOrderById(orderId: string, userId: number | null, storage: KeyValueStorage | undefined = getBrowserStorage()): Order | null {
   if (!isUserId(userId)) return null
@@ -136,6 +204,7 @@ export function updateOrderStatus(
   if (!order || order.status !== 'placed' || (newStatus !== 'completed' && newStatus !== 'cancelled')) return null
   const updated: Order = {
     ...order, status: newStatus,
+    ...(order.demoSeed ? { demoSeed: { ...order.demoSeed, userModified: true } } : {}),
     ...(newStatus === 'completed' ? { completedAt: new Date().toISOString() } : { cancelledAt: new Date().toISOString() }),
   }
   const orders = loadUserOrders(userId, storage).map((saved) => saved.orderId === orderId ? updated : saved)

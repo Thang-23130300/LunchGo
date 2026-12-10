@@ -1,0 +1,3108 @@
+{
+  "owner": "person1",
+  "version": 2,
+  "enabled": true,
+  "productIds": [
+    "FOOD001",
+    "FOOD002",
+    "FOOD003",
+    "FOOD004",
+    "FOOD005",
+    "FOOD006",
+    "FOOD007",
+    "FOOD008",
+    "FOOD009",
+    "FOOD010",
+    "FOOD011",
+    "FOOD012",
+    "FOOD055",
+    "FOOD056",
+    "FOOD057",
+    "FOOD058",
+    "FOOD059",
+    "FOOD060",
+    "FOOD061",
+    "FOOD062",
+    "FOOD063",
+    "FOOD064",
+    "FOOD065",
+    "FOOD066",
+    "FOOD067",
+    "FOOD068",
+    "FOOD069",
+    "FOOD070",
+    "FOOD071",
+    "FOOD072"
+  ],
+  "productStats": [
+    {
+      "productId": "FOOD001",
+      "baseSoldCount": 1284
+    },
+    {
+      "productId": "FOOD002",
+      "baseSoldCount": 946
+    },
+    {
+      "productId": "FOOD003",
+      "baseSoldCount": 718
+    },
+    {
+      "productId": "FOOD004",
+      "baseSoldCount": 562
+    },
+    {
+      "productId": "FOOD005",
+      "baseSoldCount": 407
+    },
+    {
+      "productId": "FOOD006",
+      "baseSoldCount": 1562
+    },
+    {
+      "productId": "FOOD007",
+      "baseSoldCount": 834
+    },
+    {
+      "productId": "FOOD008",
+      "baseSoldCount": 1097
+    },
+    {
+      "productId": "FOOD009",
+      "baseSoldCount": 384
+    },
+    {
+      "productId": "FOOD010",
+      "baseSoldCount": 1426
+    },
+    {
+      "productId": "FOOD011",
+      "baseSoldCount": 978
+    },
+    {
+      "productId": "FOOD012",
+      "baseSoldCount": 647
+    },
+    {
+      "productId": "FOOD055",
+      "baseSoldCount": 593
+    },
+    {
+      "productId": "FOOD056",
+      "baseSoldCount": 326
+    },
+    {
+      "productId": "FOOD057",
+      "baseSoldCount": 471
+    },
+    {
+      "productId": "FOOD058",
+      "baseSoldCount": 538
+    },
+    {
+      "productId": "FOOD059",
+      "baseSoldCount": 287
+    },
+    {
+      "productId": "FOOD060",
+      "baseSoldCount": 862
+    },
+    {
+      "productId": "FOOD061",
+      "baseSoldCount": 354
+    },
+    {
+      "productId": "FOOD062",
+      "baseSoldCount": 428
+    },
+    {
+      "productId": "FOOD063",
+      "baseSoldCount": 689
+    },
+    {
+      "productId": "FOOD064",
+      "baseSoldCount": 312
+    },
+    {
+      "productId": "FOOD065",
+      "baseSoldCount": 264
+    },
+    {
+      "productId": "FOOD066",
+      "baseSoldCount": 734
+    },
+    {
+      "productId": "FOOD067",
+      "baseSoldCount": 491
+    },
+    {
+      "productId": "FOOD068",
+      "baseSoldCount": 218
+    },
+    {
+      "productId": "FOOD069",
+      "baseSoldCount": 376
+    },
+    {
+      "productId": "FOOD070",
+      "baseSoldCount": 583
+    },
+    {
+      "productId": "FOOD071",
+      "baseSoldCount": 812
+    },
+    {
+      "productId": "FOOD072",
+      "baseSoldCount": 367
+    }
+  ],
+  "reviews": [
+    {
+      "id": "DEMO-P1-REVIEW-FOOD001-01",
+      "productId": "FOOD001",
+      "userName": "Olivia Brooks",
+      "rating": 5,
+      "comment": "Sườn thơm, cơm mềm và đủ no.",
+      "createdAt": "2026-10-25T06:06:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person1",
+        "version": 2
+      }
+    },
+    {
+      "id": "DEMO-P1-REVIEW-FOOD001-02",
+      "productId": "FOOD001",
+      "userName": "Isabella Rossi",
+      "rating": 4,
+      "comment": "Cơm tấm mềm, đồ chua giòn. Mình thích nước mắm bớt ngọt thêm một chút.",
+      "createdAt": "2026-11-08T04:03:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person1",
+        "version": 2
+      }
+    },
+    {
+      "id": "DEMO-P1-REVIEW-FOOD001-03",
+      "productId": "FOOD001",
+      "userName": "Nguyễn Hà My",
+      "rating": 5,
+      "comment": "Miếng sườn có cả nạc lẫn mỡ nên không bị khô, ăn hết phần cơm vẫn thấy vừa.",
+      "createdAt": "2026-11-01T04:39:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person1",
+        "version": 2
+      }
+    },
+    {
+      "id": "DEMO-P1-REVIEW-FOOD001-04",
+      "productId": "FOOD001",
+      "userName": "Ngô Gia Bảo",
+      "rating": 5,
+      "comment": "Đặt thêm cho đồng nghiệp, ai cũng khen chả trứng. Rau và nước mắm để riêng rất tiện.",
+      "createdAt": "2026-12-08T05:19:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person1",
+        "version": 2
+      }
+    },
+    {
+      "id": "DEMO-P1-REVIEW-FOOD001-05",
+      "productId": "FOOD001",
+      "userName": "Phạm Tuấn Kiệt",
+      "rating": 4,
+      "comment": "Khẩu phần khá đầy đặn, sườn nêm đậm đà. Lần sau mình sẽ ghi chú ít mỡ hơn.",
+      "createdAt": "2026-11-12T04:14:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person1",
+        "version": 2
+      }
+    },
+    {
+      "id": "DEMO-P1-REVIEW-FOOD001-06",
+      "productId": "FOOD001",
+      "userName": "Phạm Thảo Vy",
+      "rating": 3,
+      "comment": "Chả ổn nhưng miếng sườn hôm nay hơi dai ở rìa. Nước mắm hợp khẩu vị.",
+      "createdAt": "2026-11-20T10:12:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person1",
+        "version": 2
+      }
+    },
+    {
+      "id": "DEMO-P1-REVIEW-FOOD001-07",
+      "productId": "FOOD001",
+      "userName": "Phạm Hải Yến",
+      "rating": 5,
+      "comment": "Miếng chả trứng dày, cơm tơi và sườn có mùi nướng than. Mình ăn hết mà không cần thêm nước mắm.",
+      "createdAt": "2026-11-04T04:08:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person1",
+        "version": 2
+      }
+    },
+    {
+      "id": "DEMO-P1-REVIEW-FOOD001-08",
+      "productId": "FOOD001",
+      "userName": "Minh Hoàng",
+      "rating": 4,
+      "comment": "Phần này đủ no cho buổi chiều. Có hôm sườn hơi cháy cạnh, nhưng đồ chua và bì vẫn ngon.",
+      "createdAt": "2026-11-04T03:09:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person1",
+        "version": 2
+      }
+    },
+    {
+      "id": "DEMO-P1-REVIEW-FOOD002-01",
+      "productId": "FOOD002",
+      "userName": "Olivia Brooks",
+      "rating": 5,
+      "comment": "The chicken skin was crisp and the rice arrived warm. A generous portion for a quick lunch.",
+      "createdAt": "2026-10-30T07:35:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person1",
+        "version": 2
+      }
+    },
+    {
+      "id": "DEMO-P1-REVIEW-FOOD002-02",
+      "productId": "FOOD002",
+      "userName": "Minh Hoàng",
+      "rating": 5,
+      "comment": "Phần đùi gà lớn hơn mình nghĩ, sốt chấm vừa vị. Sẽ đặt lại cho bữa trưa.",
+      "createdAt": "2026-10-29T05:18:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person1",
+        "version": 2
+      }
+    },
+    {
+      "id": "DEMO-P1-REVIEW-FOOD002-03",
+      "productId": "FOOD002",
+      "userName": "Ngô Gia Bảo",
+      "rating": 4,
+      "comment": "Gà ráo dầu, có dưa leo ăn kèm. Cơm hơi nhiều so với sức ăn của mình.",
+      "createdAt": "2026-10-29T05:19:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person1",
+        "version": 2
+      }
+    },
+    {
+      "id": "DEMO-P1-REVIEW-FOOD002-04",
+      "productId": "FOOD002",
+      "userName": "Lê Quang Huy",
+      "rating": 5,
+      "comment": "Mang về văn phòng mà da vẫn còn giòn ở phần rìa, thích nhất chỗ này.",
+      "createdAt": "2026-11-24T08:29:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person1",
+        "version": 2
+      }
+    },
+    {
+      "id": "DEMO-P1-REVIEW-FOOD002-05",
+      "productId": "FOOD002",
+      "userName": "Yuki Tanaka",
+      "rating": 4,
+      "comment": "Gà chín đều, không bị đỏ sát xương. Nếu có thêm ít rau thì phần ăn cân bằng hơn.",
+      "createdAt": "2026-11-06T06:57:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person1",
+        "version": 2
+      }
+    },
+    {
+      "id": "DEMO-P1-REVIEW-FOOD002-06",
+      "productId": "FOOD002",
+      "userName": "Phạm Tuấn Kiệt",
+      "rating": 4,
+      "comment": "Cơm và gà đóng riêng nên không bị ướt. Vị sốt hơi đậm, mình chỉ dùng một nửa.",
+      "createdAt": "2026-11-25T06:43:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person1",
+        "version": 2
+      }
+    },
+    {
+      "id": "DEMO-P1-REVIEW-FOOD003-01",
+      "productId": "FOOD003",
+      "userName": "Lê Minh Châu",
+      "rating": 4,
+      "comment": "Cơm chiên tơi, có đủ trứng và rau củ. Không bị ngấy khi ăn hết hộp.",
+      "createdAt": "2026-12-08T06:05:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person1",
+        "version": 2
+      }
+    },
+    {
+      "id": "DEMO-P1-REVIEW-FOOD003-02",
+      "productId": "FOOD003",
+      "userName": "Trần Bảo Ngọc",
+      "rating": 5,
+      "comment": "Hạt cơm ráo, lạp xưởng cắt nhỏ dễ ăn. Phần này hợp bữa trưa gọn nhẹ.",
+      "createdAt": "2026-11-17T12:04:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person1",
+        "version": 2
+      }
+    },
+    {
+      "id": "DEMO-P1-REVIEW-FOOD003-03",
+      "productId": "FOOD003",
+      "userName": "Hoàng Anh Tuấn",
+      "rating": 4,
+      "comment": "Màu cơm đẹp và thơm trứng, lượng dầu vừa phải. Mình muốn có thêm chút hành.",
+      "createdAt": "2026-11-17T04:52:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person1",
+        "version": 2
+      }
+    },
+    {
+      "id": "DEMO-P1-REVIEW-FOOD003-04",
+      "productId": "FOOD003",
+      "userName": "David Chen",
+      "rating": 5,
+      "comment": "Rau củ còn độ giòn, cơm không bị khô. Đặt cho bé ăn cùng cũng tiện.",
+      "createdAt": "2026-12-06T13:06:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person1",
+        "version": 2
+      }
+    },
+    {
+      "id": "DEMO-P1-REVIEW-FOOD003-05",
+      "productId": "FOOD003",
+      "userName": "Sofia Nguyen",
+      "rating": 4,
+      "comment": "Cơm nhiều và nêm vừa, nước tương được để riêng. Món đơn giản nhưng làm ổn.",
+      "createdAt": "2026-11-26T03:20:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person1",
+        "version": 2
+      }
+    },
+    {
+      "id": "DEMO-P1-REVIEW-FOOD003-06",
+      "productId": "FOOD003",
+      "userName": "Yuki Tanaka",
+      "rating": 3,
+      "comment": "Lần này cơm hơi mềm hơn lần trước, topping vẫn đủ. Mong giữ độ tơi ổn định hơn.",
+      "createdAt": "2026-11-01T06:42:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person1",
+        "version": 2
+      }
+    },
+    {
+      "id": "DEMO-P1-REVIEW-FOOD003-07",
+      "productId": "FOOD003",
+      "userName": "Nguyễn Hà My",
+      "rating": 5,
+      "comment": "Cơm chiên thơm trứng, không vón cục. Một hộp đủ cho mình và bé chia nhau ăn nhẹ.",
+      "createdAt": "2026-12-02T05:05:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person1",
+        "version": 2
+      }
+    },
+    {
+      "id": "DEMO-P1-REVIEW-FOOD004-01",
+      "productId": "FOOD004",
+      "userName": "Sakura Ito",
+      "rating": 5,
+      "comment": "Thịt bò xào mềm, rau còn giòn và không có quá nhiều nước sốt.",
+      "createdAt": "2026-11-07T10:12:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person1",
+        "version": 2
+      }
+    },
+    {
+      "id": "DEMO-P1-REVIEW-FOOD004-03",
+      "productId": "FOOD004",
+      "userName": "Ngô Gia Bảo",
+      "rating": 4,
+      "comment": "Có nhiều rau củ nên ăn cơm không ngán. Phần bò vừa đủ cho một người.",
+      "createdAt": "2026-11-23T07:52:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person1",
+        "version": 2
+      }
+    },
+    {
+      "id": "DEMO-P1-REVIEW-FOOD004-04",
+      "productId": "FOOD004",
+      "userName": "Hồ Bảo Trâm",
+      "rating": 5,
+      "comment": "Bò không bị dai, sốt thấm cơm vừa vặn. Hộp gọn gàng, không đổ nước ra ngoài.",
+      "createdAt": "2026-10-28T06:45:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person1",
+        "version": 2
+      }
+    },
+    {
+      "id": "DEMO-P1-REVIEW-FOOD004-05",
+      "productId": "FOOD004",
+      "userName": "Phan Ngọc Lan",
+      "rating": 4,
+      "comment": "Món này dễ ăn, vị vừa phải và rau không bị nhũn khi nhận.",
+      "createdAt": "2026-11-22T04:50:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person1",
+        "version": 2
+      }
+    },
+    {
+      "id": "DEMO-P1-REVIEW-FOOD004-06",
+      "productId": "FOOD004",
+      "userName": "Trần Hải Đăng",
+      "rating": 4,
+      "comment": "Ước gì có thêm vài lát bò nữa, nhưng cơm và phần rau đi kèm khá hài hòa.",
+      "createdAt": "2026-12-04T09:59:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person1",
+        "version": 2
+      }
+    },
+    {
+      "id": "DEMO-P1-REVIEW-FOOD005-01",
+      "productId": "FOOD005",
+      "userName": "Daniel Kim",
+      "rating": 4,
+      "comment": "Cá kho thấm vị, có rau luộc ăn kèm. Nước kho hơi đậm nên mình ăn cùng nhiều cơm.",
+      "createdAt": "2026-11-23T09:00:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person1",
+        "version": 2
+      }
+    },
+    {
+      "id": "DEMO-P1-REVIEW-FOOD005-02",
+      "productId": "FOOD005",
+      "userName": "Thái Minh Khang",
+      "rating": 5,
+      "comment": "Miếng cá mềm, không có mùi tanh. Rưới chút nước kho lên cơm rất hợp.",
+      "createdAt": "2026-11-07T13:43:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person1",
+        "version": 2
+      }
+    },
+    {
+      "id": "DEMO-P1-REVIEW-FOOD005-03",
+      "productId": "FOOD005",
+      "userName": "Hoàng Anh Tuấn",
+      "rating": 4,
+      "comment": "Rau luộc còn xanh, cá được để trong ngăn riêng nên cơm không bị ướt.",
+      "createdAt": "2026-12-07T13:06:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person1",
+        "version": 2
+      }
+    },
+    {
+      "id": "DEMO-P1-REVIEW-FOOD005-04",
+      "productId": "FOOD005",
+      "userName": "Yuki Tanaka",
+      "rating": 4,
+      "comment": "Khẩu phần vừa một bữa trưa, phần cá có chút mỡ nên ăn khá béo.",
+      "createdAt": "2026-11-07T12:58:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person1",
+        "version": 2
+      }
+    },
+    {
+      "id": "DEMO-P1-REVIEW-FOOD005-05",
+      "productId": "FOOD005",
+      "userName": "Trương Ngọc Ánh",
+      "rating": 5,
+      "comment": "Cá basa kho đúng kiểu cơm nhà, vừa mặn vừa ngọt nhẹ. Mình đã đặt lại vài lần.",
+      "createdAt": "2026-12-01T05:02:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person1",
+        "version": 2
+      }
+    },
+    {
+      "id": "DEMO-P1-REVIEW-FOOD005-06",
+      "productId": "FOOD005",
+      "userName": "Phạm Thảo Vy",
+      "rating": 3,
+      "comment": "Cá ngon nhưng phần rau hôm nay hơi ít. Muốn quán cân đối lại phần ăn kèm.",
+      "createdAt": "2026-12-04T10:50:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person1",
+        "version": 2
+      }
+    },
+    {
+      "id": "DEMO-P1-REVIEW-FOOD006-01",
+      "productId": "FOOD006",
+      "userName": "Daniel Kim",
+      "rating": 5,
+      "comment": "Rich broth with a lovely lemongrass aroma. I liked being able to add the chili oil myself.",
+      "createdAt": "2026-11-22T08:20:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person1",
+        "version": 2
+      }
+    },
+    {
+      "id": "DEMO-P1-REVIEW-FOOD006-02",
+      "productId": "FOOD006",
+      "userName": "Phan Ngọc Lan",
+      "rating": 5,
+      "comment": "Bún sợi lớn không bị nát, rau sống được để riêng sạch sẽ.",
+      "createdAt": "2026-10-30T13:10:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person1",
+        "version": 2
+      }
+    },
+    {
+      "id": "DEMO-P1-REVIEW-FOOD006-03",
+      "productId": "FOOD006",
+      "userName": "Thái Minh Khang",
+      "rating": 4,
+      "comment": "Nước dùng đậm đà, phần thịt đủ ăn. Ai ăn cay ít nên thêm sa tế từ từ.",
+      "createdAt": "2026-12-05T04:58:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person1",
+        "version": 2
+      }
+    },
+    {
+      "id": "DEMO-P1-REVIEW-FOOD006-04",
+      "productId": "FOOD006",
+      "userName": "Yuki Tanaka",
+      "rating": 5,
+      "comment": "Chan nước nóng vào là thơm cả bàn làm việc. Mình thích phần chả Huế nhất.",
+      "createdAt": "2026-11-05T06:10:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person1",
+        "version": 2
+      }
+    },
+    {
+      "id": "DEMO-P1-REVIEW-FOOD006-05",
+      "productId": "FOOD006",
+      "userName": "Nguyễn Quỳnh Anh",
+      "rating": 4,
+      "comment": "Bún và nước đóng kín, không bị tràn. Vị hơi mặn với mình nhưng thêm chanh là vừa.",
+      "createdAt": "2026-11-23T08:14:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person1",
+        "version": 2
+      }
+    },
+    {
+      "id": "DEMO-P1-REVIEW-FOOD006-06",
+      "productId": "FOOD006",
+      "userName": "Lê Minh Châu",
+      "rating": 5,
+      "comment": "Món quen mỗi tuần của mình, nước dùng giữ vị khá ổn định.",
+      "createdAt": "2026-11-15T03:17:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person1",
+        "version": 2
+      }
+    },
+    {
+      "id": "DEMO-P1-REVIEW-FOOD006-07",
+      "productId": "FOOD006",
+      "userName": "Trần Hải Đăng",
+      "rating": 4,
+      "comment": "Nước dùng thơm, bún không bị chua. Với mình lượng sa tế riêng như vậy rất tiện vì có thể tự chỉnh độ cay.",
+      "createdAt": "2026-11-20T03:00:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person1",
+        "version": 2
+      }
+    },
+    {
+      "id": "DEMO-P1-REVIEW-FOOD006-08",
+      "productId": "FOOD006",
+      "userName": "Olivia Brooks",
+      "rating": 5,
+      "comment": "Phần thịt bò cắt vừa, chả có độ dai nhẹ. Đặt ăn trưa nhiều lần mà nước dùng vẫn giữ được vị quen.",
+      "createdAt": "2026-11-13T10:15:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person1",
+        "version": 2
+      }
+    },
+    {
+      "id": "DEMO-P1-REVIEW-FOOD007-01",
+      "productId": "FOOD007",
+      "userName": "Sakura Ito",
+      "rating": 5,
+      "comment": "Riêu cua thơm, cà chua tạo vị chua nhẹ rất dễ ăn. Đậu hũ thấm nước dùng.",
+      "createdAt": "2026-11-17T12:00:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person1",
+        "version": 2
+      }
+    },
+    {
+      "id": "DEMO-P1-REVIEW-FOOD007-02",
+      "productId": "FOOD007",
+      "userName": "Nguyễn Quỳnh Anh",
+      "rating": 4,
+      "comment": "Bún được chia gọn, rau có cả giá và rau thơm. Mình thích nước dùng chua hơn nữa.",
+      "createdAt": "2026-12-06T07:56:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person1",
+        "version": 2
+      }
+    },
+    {
+      "id": "DEMO-P1-REVIEW-FOOD007-03",
+      "productId": "FOOD007",
+      "userName": "Thái Minh Khang",
+      "rating": 5,
+      "comment": "Phần riêu nhiều, không bị toàn đậu hũ. Nước dùng không quá ngọt.",
+      "createdAt": "2026-11-10T09:48:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person1",
+        "version": 2
+      }
+    },
+    {
+      "id": "DEMO-P1-REVIEW-FOOD007-04",
+      "productId": "FOOD007",
+      "userName": "Lucas Tran",
+      "rating": 4,
+      "comment": "Nước và bún tách riêng nên đến nơi sợi bún vẫn ngon. Khẩu phần vừa sức ăn.",
+      "createdAt": "2026-12-04T06:56:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person1",
+        "version": 2
+      }
+    },
+    {
+      "id": "DEMO-P1-REVIEW-FOOD007-05",
+      "productId": "FOOD007",
+      "userName": "Isabella Rossi",
+      "rating": 4,
+      "comment": "Có mắm tôm để riêng nên ai không ăn cũng tiện. Rau được gói cẩn thận.",
+      "createdAt": "2026-10-30T06:18:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person1",
+        "version": 2
+      }
+    },
+    {
+      "id": "DEMO-P1-REVIEW-FOOD007-06",
+      "productId": "FOOD007",
+      "userName": "Phạm Hải Yến",
+      "rating": 3,
+      "comment": "Vị nước ổn nhưng miếng riêu hơi vụn khi mở hộp. Mong đóng gói nhẹ tay hơn.",
+      "createdAt": "2026-10-25T06:16:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person1",
+        "version": 2
+      }
+    },
+    {
+      "id": "DEMO-P1-REVIEW-FOOD007-07",
+      "productId": "FOOD007",
+      "userName": "Hoàng Anh Tuấn",
+      "rating": 4,
+      "comment": "Nước riêu không quá gắt, ăn thêm chút chanh là hợp. Mình muốn có thêm một miếng đậu nữa.",
+      "createdAt": "2026-11-17T13:46:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person1",
+        "version": 2
+      }
+    },
+    {
+      "id": "DEMO-P1-REVIEW-FOOD008-01",
+      "productId": "FOOD008",
+      "userName": "Yuki Tanaka",
+      "rating": 5,
+      "comment": "Thịt nướng thơm, lạc rang bùi và nước mắm pha vừa miệng.",
+      "createdAt": "2026-11-30T08:43:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person1",
+        "version": 2
+      }
+    },
+    {
+      "id": "DEMO-P1-REVIEW-FOOD008-03",
+      "productId": "FOOD008",
+      "userName": "Emma Pham",
+      "rating": 4,
+      "comment": "Phần ăn nhiều thịt hơn mình mong đợi. Nước mắm hơi ngọt nhưng có chanh riêng.",
+      "createdAt": "2026-11-15T03:04:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person1",
+        "version": 2
+      }
+    },
+    {
+      "id": "DEMO-P1-REVIEW-FOOD008-04",
+      "productId": "FOOD008",
+      "userName": "Nguyễn Hà My",
+      "rating": 4,
+      "comment": "Đồ chua giòn, thịt mềm. Mình muốn nhiều rau hơn một chút.",
+      "createdAt": "2026-11-14T05:39:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person1",
+        "version": 2
+      }
+    },
+    {
+      "id": "DEMO-P1-REVIEW-FOOD008-05",
+      "productId": "FOOD008",
+      "userName": "Đặng Thu Hà",
+      "rating": 5,
+      "comment": "Món này đặt giao vẫn giữ được chất lượng, không bị bết bún hay ra nước.",
+      "createdAt": "2026-10-28T03:28:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person1",
+        "version": 2
+      }
+    },
+    {
+      "id": "DEMO-P1-REVIEW-FOOD008-06",
+      "productId": "FOOD008",
+      "userName": "Huỳnh Thanh Tâm",
+      "rating": 4,
+      "comment": "Khẩu phần no, nước sốt đủ dùng cả hộp. Giá ổn cho một bữa trưa.",
+      "createdAt": "2026-11-18T08:46:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person1",
+        "version": 2
+      }
+    },
+    {
+      "id": "DEMO-P1-REVIEW-FOOD009-01",
+      "productId": "FOOD009",
+      "userName": "Anna Wilson",
+      "rating": 4,
+      "comment": "Cá chiên không bị tanh, nước dùng có vị chua nhẹ nên ăn khá thanh.",
+      "createdAt": "2026-11-14T06:58:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person1",
+        "version": 2
+      }
+    },
+    {
+      "id": "DEMO-P1-REVIEW-FOOD009-02",
+      "productId": "FOOD009",
+      "userName": "Chloe Martin",
+      "rating": 5,
+      "comment": "Miếng cá dày, thịt chắc và ít xương. Rau đi kèm tươi.",
+      "createdAt": "2026-12-03T11:29:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person1",
+        "version": 2
+      }
+    },
+    {
+      "id": "DEMO-P1-REVIEW-FOOD009-03",
+      "productId": "FOOD009",
+      "userName": "Vũ Khánh Linh",
+      "rating": 4,
+      "comment": "Nước nóng được đóng riêng, cá vẫn còn một chút giòn khi nhận.",
+      "createdAt": "2026-10-27T12:55:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person1",
+        "version": 2
+      }
+    },
+    {
+      "id": "DEMO-P1-REVIEW-FOOD009-04",
+      "productId": "FOOD009",
+      "userName": "Hồ Bảo Trâm",
+      "rating": 5,
+      "comment": "Bún cá dễ ăn, không quá nhiều dầu. Thích phần nước dùng thơm thì là.",
+      "createdAt": "2026-11-11T10:59:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person1",
+        "version": 2
+      }
+    },
+    {
+      "id": "DEMO-P1-REVIEW-FOOD009-05",
+      "productId": "FOOD009",
+      "userName": "Emma Pham",
+      "rating": 3,
+      "comment": "Cá ngon nhưng có một miếng nhỏ hơi khô. Phần nước dùng thì vừa miệng.",
+      "createdAt": "2026-11-23T04:03:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person1",
+        "version": 2
+      }
+    },
+    {
+      "id": "DEMO-P1-REVIEW-FOOD009-06",
+      "productId": "FOOD009",
+      "userName": "Lê Minh Châu",
+      "rating": 4,
+      "comment": "Khẩu phần hợp cho bữa trưa, có chanh và ớt riêng để tự chỉnh vị.",
+      "createdAt": "2026-11-16T09:39:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person1",
+        "version": 2
+      }
+    },
+    {
+      "id": "DEMO-P1-REVIEW-FOOD010-01",
+      "productId": "FOOD010",
+      "userName": "Anna Wilson",
+      "rating": 5,
+      "comment": "Crisp bread and a good balance of meat and pickled vegetables. Easy to eat on a busy day.",
+      "createdAt": "2026-11-23T04:05:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person1",
+        "version": 2
+      }
+    },
+    {
+      "id": "DEMO-P1-REVIEW-FOOD010-02",
+      "productId": "FOOD010",
+      "userName": "Phạm Tuấn Kiệt",
+      "rating": 4,
+      "comment": "Nhân vừa đủ, không bị quá nhiều sốt. Mình thích rau ngò nhiều hơn.",
+      "createdAt": "2026-11-05T13:26:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person1",
+        "version": 2
+      }
+    },
+    {
+      "id": "DEMO-P1-REVIEW-FOOD010-03",
+      "productId": "FOOD010",
+      "userName": "Yuki Tanaka",
+      "rating": 5,
+      "comment": "Ổ bánh còn ấm, dưa leo giòn và pate thơm. Bữa trưa nhanh rất tiện.",
+      "createdAt": "2026-10-25T11:05:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person1",
+        "version": 2
+      }
+    },
+    {
+      "id": "DEMO-P1-REVIEW-FOOD010-04",
+      "productId": "FOOD010",
+      "userName": "Nguyễn Thanh Sơn",
+      "rating": 5,
+      "comment": "Gói giấy gọn, bánh không bị hấp hơi mềm. Phần thịt nguội cắt vừa ăn.",
+      "createdAt": "2026-12-07T08:49:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person1",
+        "version": 2
+      }
+    },
+    {
+      "id": "DEMO-P1-REVIEW-FOOD010-05",
+      "productId": "FOOD010",
+      "userName": "Trương Ngọc Ánh",
+      "rating": 4,
+      "comment": "Vị cân bằng, không quá mặn. Ai ăn khỏe có thể cần thêm một món nhỏ.",
+      "createdAt": "2026-11-26T11:21:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person1",
+        "version": 2
+      }
+    },
+    {
+      "id": "DEMO-P1-REVIEW-FOOD010-06",
+      "productId": "FOOD010",
+      "userName": "Alex Morgan",
+      "rating": 4,
+      "comment": "Bánh mì chắc tay, đồ chua vừa vị. Phần vỏ hơi cứng ở đầu ổ nhưng tổng thể ổn.",
+      "createdAt": "2026-11-23T09:48:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person1",
+        "version": 2
+      }
+    },
+    {
+      "id": "DEMO-P1-REVIEW-FOOD010-07",
+      "productId": "FOOD010",
+      "userName": "Emma Pham",
+      "rating": 5,
+      "comment": "Bánh giòn, nhân gọn và không bị chảy sốt. Rất tiện cho những buổi trưa phải ra ngoài sớm.",
+      "createdAt": "2026-10-27T10:14:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person1",
+        "version": 2
+      }
+    },
+    {
+      "id": "DEMO-P1-REVIEW-FOOD011-01",
+      "productId": "FOOD011",
+      "userName": "Phạm Tuấn Kiệt",
+      "rating": 5,
+      "comment": "Pate thơm, trứng không bị nhiều dầu.",
+      "createdAt": "2026-11-03T03:22:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person1",
+        "version": 2
+      }
+    },
+    {
+      "id": "DEMO-P1-REVIEW-FOOD011-02",
+      "productId": "FOOD011",
+      "userName": "Emma Pham",
+      "rating": 4,
+      "comment": "Bánh giòn và nhân nóng. Nếu bớt chút tương thì hợp khẩu vị mình hơn.",
+      "createdAt": "2026-11-14T12:38:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person1",
+        "version": 2
+      }
+    },
+    {
+      "id": "DEMO-P1-REVIEW-FOOD011-03",
+      "productId": "FOOD011",
+      "userName": "Phạm Hải Yến",
+      "rating": 5,
+      "comment": "Trứng và pate quyện đều, cắn miếng nào cũng có nhân. Rất hợp ăn sáng muộn.",
+      "createdAt": "2026-11-02T08:50:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person1",
+        "version": 2
+      }
+    },
+    {
+      "id": "DEMO-P1-REVIEW-FOOD011-04",
+      "productId": "FOOD011",
+      "userName": "Lê Quang Huy",
+      "rating": 4,
+      "comment": "Ổ bánh vừa một bữa nhẹ, rau và đồ chua làm nhân đỡ ngấy.",
+      "createdAt": "2026-11-10T13:36:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person1",
+        "version": 2
+      }
+    },
+    {
+      "id": "DEMO-P1-REVIEW-FOOD011-05",
+      "productId": "FOOD011",
+      "userName": "Sofia Nguyen",
+      "rating": 3,
+      "comment": "Pate ngon nhưng hôm nay trứng hơi khô. Mình sẽ ghi chú ở lần đặt sau.",
+      "createdAt": "2026-11-19T08:56:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person1",
+        "version": 2
+      }
+    },
+    {
+      "id": "DEMO-P1-REVIEW-FOOD011-06",
+      "productId": "FOOD011",
+      "userName": "Martin Lee",
+      "rating": 5,
+      "comment": "Đặt lại lần thứ ba, bánh vẫn giòn và pate không bị quá béo.",
+      "createdAt": "2026-11-03T06:40:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person1",
+        "version": 2
+      }
+    },
+    {
+      "id": "DEMO-P1-REVIEW-FOOD011-07",
+      "productId": "FOOD011",
+      "userName": "Olivia Brooks",
+      "rating": 4,
+      "comment": "Ổ bánh còn ấm. Pate dễ ăn, trứng không bị dính quá nhiều dầu vào giấy gói.",
+      "createdAt": "2026-10-25T12:00:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person1",
+        "version": 2
+      }
+    },
+    {
+      "id": "DEMO-P1-REVIEW-FOOD011-08",
+      "productId": "FOOD011",
+      "userName": "David Chen",
+      "rating": 5,
+      "comment": "Nhân trứng và pate vừa đủ từ đầu đến cuối, thêm đồ chua nên không thấy béo quá. Đây là món mình hay chọn khi muốn ăn nhanh.",
+      "createdAt": "2026-10-30T06:50:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person1",
+        "version": 2
+      }
+    },
+    {
+      "id": "DEMO-P1-REVIEW-FOOD012-01",
+      "productId": "FOOD012",
+      "userName": "Lê Quang Huy",
+      "rating": 4,
+      "comment": "Gà xé mềm, sốt nhẹ và rau khá nhiều. Bánh không bị ướt phần đáy.",
+      "createdAt": "2026-10-27T04:37:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person1",
+        "version": 2
+      }
+    },
+    {
+      "id": "DEMO-P1-REVIEW-FOOD012-02",
+      "productId": "FOOD012",
+      "userName": "Alex Morgan",
+      "rating": 5,
+      "comment": "Nhân gà nêm vừa, có chút tiêu thơm. Món nhẹ bụng mà vẫn đủ no.",
+      "createdAt": "2026-10-31T13:43:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person1",
+        "version": 2
+      }
+    },
+    {
+      "id": "DEMO-P1-REVIEW-FOOD012-03",
+      "productId": "FOOD012",
+      "userName": "Yuki Tanaka",
+      "rating": 5,
+      "comment": "Bánh mì giòn, gà rải đều và không bị lẫn xương. Đóng gói sạch.",
+      "createdAt": "2026-11-22T13:32:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person1",
+        "version": 2
+      }
+    },
+    {
+      "id": "DEMO-P1-REVIEW-FOOD012-04",
+      "productId": "FOOD012",
+      "userName": "Hoàng Anh Tuấn",
+      "rating": 4,
+      "comment": "Mình thích sốt đậm hơn một chút, còn lượng gà và rau là vừa đủ.",
+      "createdAt": "2026-11-04T11:17:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person1",
+        "version": 2
+      }
+    },
+    {
+      "id": "DEMO-P1-REVIEW-FOOD012-05",
+      "productId": "FOOD012",
+      "userName": "David Chen",
+      "rating": 4,
+      "comment": "Ăn gọn trong giờ nghỉ trưa, bánh không rơi vụn quá nhiều.",
+      "createdAt": "2026-12-05T09:56:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person1",
+        "version": 2
+      }
+    },
+    {
+      "id": "DEMO-P1-REVIEW-FOOD012-06",
+      "productId": "FOOD012",
+      "userName": "Bùi Đức Long",
+      "rating": 5,
+      "comment": "Gà không bị khô, có đồ chua cân bằng vị. Sẽ tiếp tục đặt món này.",
+      "createdAt": "2026-10-28T08:18:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person1",
+        "version": 2
+      }
+    },
+    {
+      "id": "DEMO-P1-REVIEW-FOOD055-01",
+      "productId": "FOOD055",
+      "userName": "Minh Hoàng",
+      "rating": 5,
+      "comment": "Thịt kho mềm, trứng thấm nước kho và cơm nóng. Ăn giống một bữa cơm nhà.",
+      "createdAt": "2026-11-23T08:40:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person1",
+        "version": 2
+      }
+    },
+    {
+      "id": "DEMO-P1-REVIEW-FOOD055-02",
+      "productId": "FOOD055",
+      "userName": "Phan Ngọc Lan",
+      "rating": 5,
+      "comment": "Phần thịt có nạc mỡ vừa phải, không bị ngấy. Thêm trứng khá đáng tiền.",
+      "createdAt": "2026-11-28T13:53:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person1",
+        "version": 2
+      }
+    },
+    {
+      "id": "DEMO-P1-REVIEW-FOOD055-03",
+      "productId": "FOOD055",
+      "userName": "Martin Lee",
+      "rating": 4,
+      "comment": "Nước kho vừa mặn ngọt, có dưa leo ăn kèm nên dễ ăn.",
+      "createdAt": "2026-11-15T09:51:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person1",
+        "version": 2
+      }
+    },
+    {
+      "id": "DEMO-P1-REVIEW-FOOD055-04",
+      "productId": "FOOD055",
+      "userName": "Daniel Kim",
+      "rating": 4,
+      "comment": "Cơm đủ no, hộp chia ngăn sạch sẽ. Mình muốn thêm chút rau luộc.",
+      "createdAt": "2026-11-30T13:45:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person1",
+        "version": 2
+      }
+    },
+    {
+      "id": "DEMO-P1-REVIEW-FOOD055-05",
+      "productId": "FOOD055",
+      "userName": "Yuki Tanaka",
+      "rating": 5,
+      "comment": "Thịt ba chỉ kho kỹ, gắp ra không bị bở. Trứng không có mùi hâm lại.",
+      "createdAt": "2026-11-09T13:21:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person1",
+        "version": 2
+      }
+    },
+    {
+      "id": "DEMO-P1-REVIEW-FOOD055-06",
+      "productId": "FOOD055",
+      "userName": "Isabella Rossi",
+      "rating": 3,
+      "comment": "Món ngon nhưng phần mỡ hơi nhiều so với sở thích của mình. Lần sau sẽ ghi chú.",
+      "createdAt": "2026-11-24T03:26:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person1",
+        "version": 2
+      }
+    },
+    {
+      "id": "DEMO-P1-REVIEW-FOOD055-07",
+      "productId": "FOOD055",
+      "userName": "Hồ Bảo Trâm",
+      "rating": 4,
+      "comment": "Thêm trứng ăn khá no, nước kho không tràn sang ngăn rau. Mình thích phần nạc mềm hơn mỡ.",
+      "createdAt": "2026-10-27T11:43:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person1",
+        "version": 2
+      }
+    },
+    {
+      "id": "DEMO-P1-REVIEW-FOOD055-08",
+      "productId": "FOOD055",
+      "userName": "Mai Lan Hương",
+      "rating": 5,
+      "comment": "Thịt kho thấm nhưng không quá ngọt. Ăn cùng cơm trắng rất hợp, nhất là phần trứng được kho vàng đều.",
+      "createdAt": "2026-11-03T13:37:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person1",
+        "version": 2
+      }
+    },
+    {
+      "id": "DEMO-P1-REVIEW-FOOD056-01",
+      "productId": "FOOD056",
+      "userName": "Chloe Martin",
+      "rating": 5,
+      "comment": "A satisfying vegetarian lunch. The tofu was soft and the mushrooms still had a nice bite.",
+      "createdAt": "2026-11-25T10:35:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person1",
+        "version": 2
+      }
+    },
+    {
+      "id": "DEMO-P1-REVIEW-FOOD056-03",
+      "productId": "FOOD056",
+      "userName": "Nguyễn Quỳnh Anh",
+      "rating": 5,
+      "comment": "Nấm thơm, đậu hũ không bị khô. Phần chay này đủ no cho mình.",
+      "createdAt": "2026-10-28T08:52:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person1",
+        "version": 2
+      }
+    },
+    {
+      "id": "DEMO-P1-REVIEW-FOOD056-04",
+      "productId": "FOOD056",
+      "userName": "Ngô Gia Bảo",
+      "rating": 4,
+      "comment": "Rau củ đổi vị dễ ăn, chỉ mong có thêm ít nước sốt đi kèm.",
+      "createdAt": "2026-11-28T13:21:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person1",
+        "version": 2
+      }
+    },
+    {
+      "id": "DEMO-P1-REVIEW-FOOD056-05",
+      "productId": "FOOD056",
+      "userName": "Thái Minh Khang",
+      "rating": 5,
+      "comment": "Thêm đậu hũ khá đầy đặn, rau và cơm được chia ngăn gọn.",
+      "createdAt": "2026-11-11T12:22:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person1",
+        "version": 2
+      }
+    },
+    {
+      "id": "DEMO-P1-REVIEW-FOOD056-06",
+      "productId": "FOOD056",
+      "userName": "Lê Minh Châu",
+      "rating": 4,
+      "comment": "Vị nhẹ và nguyên liệu tươi, hợp những hôm muốn đổi sang món chay.",
+      "createdAt": "2026-11-01T09:53:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person1",
+        "version": 2
+      }
+    },
+    {
+      "id": "DEMO-P1-REVIEW-FOOD057-01",
+      "productId": "FOOD057",
+      "userName": "Minh Hoàng",
+      "rating": 5,
+      "comment": "Heo quay có da giòn, thịt vẫn mềm. Đồ chua ăn kèm làm phần cơm đỡ béo.",
+      "createdAt": "2026-11-18T10:43:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person1",
+        "version": 2
+      }
+    },
+    {
+      "id": "DEMO-P1-REVIEW-FOOD057-02",
+      "productId": "FOOD057",
+      "userName": "Alex Morgan",
+      "rating": 4,
+      "comment": "Cơm nóng, nước sốt thơm. Mình dùng ít sốt vì thịt đã nêm vừa rồi.",
+      "createdAt": "2026-10-25T09:05:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person1",
+        "version": 2
+      }
+    },
+    {
+      "id": "DEMO-P1-REVIEW-FOOD057-03",
+      "productId": "FOOD057",
+      "userName": "Yuki Tanaka",
+      "rating": 4,
+      "comment": "Miếng heo quay cắt đều, lượng thịt hợp với phần cơm. Rau hơi ít.",
+      "createdAt": "2026-10-23T03:52:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person1",
+        "version": 2
+      }
+    },
+    {
+      "id": "DEMO-P1-REVIEW-FOOD057-04",
+      "productId": "FOOD057",
+      "userName": "Trần Bảo Ngọc",
+      "rating": 5,
+      "comment": "Da giòn hơn mong đợi khi đặt giao. Hộp đóng kín và không bị chảy sốt.",
+      "createdAt": "2026-11-17T05:01:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person1",
+        "version": 2
+      }
+    },
+    {
+      "id": "DEMO-P1-REVIEW-FOOD057-05",
+      "productId": "FOOD057",
+      "userName": "Anna Wilson",
+      "rating": 3,
+      "comment": "Có vài miếng nhiều mỡ, phần da thì ngon. Muốn chọn thịt nạc hơn ở lần sau.",
+      "createdAt": "2026-12-06T07:01:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person1",
+        "version": 2
+      }
+    },
+    {
+      "id": "DEMO-P1-REVIEW-FOOD057-06",
+      "productId": "FOOD057",
+      "userName": "Huỳnh Thanh Tâm",
+      "rating": 5,
+      "comment": "Thêm heo quay được phần khá tốt, ăn cùng đồ chua rất vừa vị.",
+      "createdAt": "2026-11-29T03:58:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person1",
+        "version": 2
+      }
+    },
+    {
+      "id": "DEMO-P1-REVIEW-FOOD057-07",
+      "productId": "FOOD057",
+      "userName": "Nguyễn Hà My",
+      "rating": 4,
+      "comment": "Heo quay cắt miếng không quá dày, có đủ phần da và thịt. Mình chọn thêm trứng để phần cơm no hơn.",
+      "createdAt": "2026-11-09T10:49:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person1",
+        "version": 2
+      }
+    },
+    {
+      "id": "DEMO-P1-REVIEW-FOOD058-01",
+      "productId": "FOOD058",
+      "userName": "Đặng Thu Hà",
+      "rating": 5,
+      "comment": "Gà nướng thơm, phần da không bị cháy và thịt không khô.",
+      "createdAt": "2026-11-26T07:27:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person1",
+        "version": 2
+      }
+    },
+    {
+      "id": "DEMO-P1-REVIEW-FOOD058-02",
+      "productId": "FOOD058",
+      "userName": "Huỳnh Thanh Tâm",
+      "rating": 5,
+      "comment": "Nước chấm chua ngọt hợp với gà. Phần cơm đủ cho người ăn khỏe.",
+      "createdAt": "2026-11-11T05:50:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person1",
+        "version": 2
+      }
+    },
+    {
+      "id": "DEMO-P1-REVIEW-FOOD058-03",
+      "productId": "FOOD058",
+      "userName": "Phạm Tuấn Kiệt",
+      "rating": 4,
+      "comment": "Có rau ăn kèm, gà được cắt dễ gắp. Mình thích thêm chút tiêu.",
+      "createdAt": "2026-11-18T13:57:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person1",
+        "version": 2
+      }
+    },
+    {
+      "id": "DEMO-P1-REVIEW-FOOD058-04",
+      "productId": "FOOD058",
+      "userName": "David Chen",
+      "rating": 5,
+      "comment": "Miếng đùi gà nướng đều, mở hộp ra vẫn ấm. Đóng gói cẩn thận.",
+      "createdAt": "2026-11-10T07:36:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person1",
+        "version": 2
+      }
+    },
+    {
+      "id": "DEMO-P1-REVIEW-FOOD058-05",
+      "productId": "FOOD058",
+      "userName": "Minh Hoàng",
+      "rating": 4,
+      "comment": "Cơm mềm, gà nêm khá đậm nên không cần dùng hết nước chấm.",
+      "createdAt": "2026-11-21T05:39:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person1",
+        "version": 2
+      }
+    },
+    {
+      "id": "DEMO-P1-REVIEW-FOOD058-06",
+      "productId": "FOOD058",
+      "userName": "Trần Bảo Ngọc",
+      "rating": 4,
+      "comment": "Món này dễ ăn hơn mình nghĩ, thịt sát xương chín kỹ và vẫn mềm.",
+      "createdAt": "2026-11-25T09:33:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person1",
+        "version": 2
+      }
+    },
+    {
+      "id": "DEMO-P1-REVIEW-FOOD059-01",
+      "productId": "FOOD059",
+      "userName": "Isabella Rossi",
+      "rating": 4,
+      "comment": "Tôm rim đậm vị, ăn với cơm trắng và rau luộc rất hợp.",
+      "createdAt": "2026-10-25T10:59:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person1",
+        "version": 2
+      }
+    },
+    {
+      "id": "DEMO-P1-REVIEW-FOOD059-02",
+      "productId": "FOOD059",
+      "userName": "Olivia Brooks",
+      "rating": 5,
+      "comment": "Tôm chắc thịt, không bị bở. Nước rim có mùi tỏi thơm nhẹ.",
+      "createdAt": "2026-10-23T03:45:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person1",
+        "version": 2
+      }
+    },
+    {
+      "id": "DEMO-P1-REVIEW-FOOD059-03",
+      "productId": "FOOD059",
+      "userName": "Nguyễn Thanh Sơn",
+      "rating": 4,
+      "comment": "Khẩu phần gọn và đủ no, phần rau giúp cân bằng vị mặn của tôm.",
+      "createdAt": "2026-11-10T07:11:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person1",
+        "version": 2
+      }
+    },
+    {
+      "id": "DEMO-P1-REVIEW-FOOD059-04",
+      "productId": "FOOD059",
+      "userName": "Trương Ngọc Ánh",
+      "rating": 5,
+      "comment": "Thêm tôm được lượng khá hài lòng, cơm nóng và nước sốt không quá ngọt.",
+      "createdAt": "2026-11-24T10:58:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person1",
+        "version": 2
+      }
+    },
+    {
+      "id": "DEMO-P1-REVIEW-FOOD059-05",
+      "productId": "FOOD059",
+      "userName": "David Chen",
+      "rating": 4,
+      "comment": "Tôm sạch, dễ ăn, hộp không có nước đọng làm nhão cơm.",
+      "createdAt": "2026-11-06T07:28:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person1",
+        "version": 2
+      }
+    },
+    {
+      "id": "DEMO-P1-REVIEW-FOOD059-06",
+      "productId": "FOOD059",
+      "userName": "Martin Lee",
+      "rating": 2,
+      "comment": "Hộp hôm nay nước rim bị tràn sang rau, vị tôm khá mặn. Mong quán kiểm tra phần đóng gói trước khi giao.",
+      "createdAt": "2026-10-23T10:59:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person1",
+        "version": 2
+      }
+    },
+    {
+      "id": "DEMO-P1-REVIEW-FOOD059-07",
+      "productId": "FOOD059",
+      "userName": "Trần Bảo Ngọc",
+      "rating": 4,
+      "comment": "Tôm rim vừa săn, phần cơm ráo. Mình chỉ chan ít nước rim để giữ vị không quá mặn.",
+      "createdAt": "2026-11-13T10:58:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person1",
+        "version": 2
+      }
+    },
+    {
+      "id": "DEMO-P1-REVIEW-FOOD059-08",
+      "productId": "FOOD059",
+      "userName": "Hoàng Anh Tuấn",
+      "rating": 5,
+      "comment": "Rau luộc còn xanh và có thêm tỏi thơm trong phần tôm. Gắp được nguyên con, không bị bở vụn trong hộp.",
+      "createdAt": "2026-12-04T09:36:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person1",
+        "version": 2
+      }
+    },
+    {
+      "id": "DEMO-P1-REVIEW-FOOD060-01",
+      "productId": "FOOD060",
+      "userName": "Yuki Tanaka",
+      "rating": 5,
+      "comment": "The grilled pork was tender and the herbs were fresh. The dipping sauce worked well with the noodles.",
+      "createdAt": "2026-10-28T12:41:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person1",
+        "version": 2
+      }
+    },
+    {
+      "id": "DEMO-P1-REVIEW-FOOD060-02",
+      "productId": "FOOD060",
+      "userName": "Phạm Thảo Vy",
+      "rating": 5,
+      "comment": "Rau nhiều, bún tơi và đồ chua giòn. Trộn hay chấm riêng đều ngon.",
+      "createdAt": "2026-11-27T09:32:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person1",
+        "version": 2
+      }
+    },
+    {
+      "id": "DEMO-P1-REVIEW-FOOD060-03",
+      "productId": "FOOD060",
+      "userName": "Anna Wilson",
+      "rating": 4,
+      "comment": "Thịt nướng vừa tới, không bị khét. Nước chấm hơi ngọt với mình.",
+      "createdAt": "2026-12-01T08:35:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person1",
+        "version": 2
+      }
+    },
+    {
+      "id": "DEMO-P1-REVIEW-FOOD060-04",
+      "productId": "FOOD060",
+      "userName": "Vũ Khánh Linh",
+      "rating": 5,
+      "comment": "Đặt thêm chả nướng rất đáng, phần ăn đủ no cho buổi chiều.",
+      "createdAt": "2026-11-02T11:55:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person1",
+        "version": 2
+      }
+    },
+    {
+      "id": "DEMO-P1-REVIEW-FOOD060-05",
+      "productId": "FOOD060",
+      "userName": "Chloe Martin",
+      "rating": 4,
+      "comment": "Bún được để riêng nên không bị ngấm nước. Mình thích có thêm ít đu đủ chua.",
+      "createdAt": "2026-11-21T05:38:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person1",
+        "version": 2
+      }
+    },
+    {
+      "id": "DEMO-P1-REVIEW-FOOD060-06",
+      "productId": "FOOD060",
+      "userName": "Nguyễn Minh Anh",
+      "rating": 4,
+      "comment": "Mùi thịt nướng dễ chịu, chả viên không bị khô. Sẽ đặt lại.",
+      "createdAt": "2026-11-17T10:38:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person1",
+        "version": 2
+      }
+    },
+    {
+      "id": "DEMO-P1-REVIEW-FOOD060-07",
+      "productId": "FOOD060",
+      "userName": "Phạm Hải Yến",
+      "rating": 4,
+      "comment": "Chả viên thơm tiêu, rau và bún đủ để trộn. Nước chấm hơi nhiều với sức ăn của mình nên còn dư.",
+      "createdAt": "2026-11-13T08:07:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person1",
+        "version": 2
+      }
+    },
+    {
+      "id": "DEMO-P1-REVIEW-FOOD060-08",
+      "productId": "FOOD060",
+      "userName": "Ngô Gia Bảo",
+      "rating": 5,
+      "comment": "Thịt nướng không cháy và chả viên mềm. Ăn kèm rau thơm, đu đủ chua thấy cân bằng hơn hẳn.",
+      "createdAt": "2026-12-07T05:32:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person1",
+        "version": 2
+      }
+    },
+    {
+      "id": "DEMO-P1-REVIEW-FOOD061-01",
+      "productId": "FOOD061",
+      "userName": "Lucas Tran",
+      "rating": 4,
+      "comment": "Nước mắm thơm và đậm, rau sống tươi. Phần tôm mực vừa đủ ăn.",
+      "createdAt": "2026-11-17T12:11:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person1",
+        "version": 2
+      }
+    },
+    {
+      "id": "DEMO-P1-REVIEW-FOOD061-02",
+      "productId": "FOOD061",
+      "userName": "Trương Ngọc Ánh",
+      "rating": 5,
+      "comment": "Nước dùng đúng vị bún mắm mình thích, không bị quá ngọt.",
+      "createdAt": "2026-11-20T09:21:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person1",
+        "version": 2
+      }
+    },
+    {
+      "id": "DEMO-P1-REVIEW-FOOD061-03",
+      "productId": "FOOD061",
+      "userName": "Lâm Gia Hân",
+      "rating": 4,
+      "comment": "Tôm chắc, cá không tanh. Ai mới ăn nên thêm nước mắm từ từ vì vị khá đậm.",
+      "createdAt": "2026-10-27T09:09:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person1",
+        "version": 2
+      }
+    },
+    {
+      "id": "DEMO-P1-REVIEW-FOOD061-04",
+      "productId": "FOOD061",
+      "userName": "Olivia Brooks",
+      "rating": 5,
+      "comment": "Bún và nước gói riêng, mở ra vẫn nóng. Thêm mực ăn rất hợp.",
+      "createdAt": "2026-11-06T03:43:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person1",
+        "version": 2
+      }
+    },
+    {
+      "id": "DEMO-P1-REVIEW-FOOD061-05",
+      "productId": "FOOD061",
+      "userName": "Lê Quang Huy",
+      "rating": 3,
+      "comment": "Món ổn nhưng mực có vài miếng hơi dai. Phần nước dùng thì ngon.",
+      "createdAt": "2026-12-04T13:24:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person1",
+        "version": 2
+      }
+    },
+    {
+      "id": "DEMO-P1-REVIEW-FOOD061-06",
+      "productId": "FOOD061",
+      "userName": "Nguyễn Quỳnh Anh",
+      "rating": 4,
+      "comment": "Rau đi kèm đầy đủ, nước lèo thơm mắm và không quá dầu.",
+      "createdAt": "2026-11-26T09:04:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person1",
+        "version": 2
+      }
+    },
+    {
+      "id": "DEMO-P1-REVIEW-FOOD062-01",
+      "productId": "FOOD062",
+      "userName": "Anna Wilson",
+      "rating": 5,
+      "comment": "Mọc giòn nhẹ, nước dùng thanh.",
+      "createdAt": "2026-11-06T08:00:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person1",
+        "version": 2
+      }
+    },
+    {
+      "id": "DEMO-P1-REVIEW-FOOD062-02",
+      "productId": "FOOD062",
+      "userName": "Martin Lee",
+      "rating": 4,
+      "comment": "Phần chả lụa thơm, bún mềm. Mình thích nước dùng nóng thêm một chút.",
+      "createdAt": "2026-11-01T10:22:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person1",
+        "version": 2
+      }
+    },
+    {
+      "id": "DEMO-P1-REVIEW-FOOD062-03",
+      "productId": "FOOD062",
+      "userName": "Phạm Hải Yến",
+      "rating": 5,
+      "comment": "Mọc có nấm mèo giòn, ăn rất dễ chịu. Một phần vừa đủ no.",
+      "createdAt": "2026-11-01T03:38:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person1",
+        "version": 2
+      }
+    },
+    {
+      "id": "DEMO-P1-REVIEW-FOOD062-04",
+      "productId": "FOOD062",
+      "userName": "Daniel Kim",
+      "rating": 4,
+      "comment": "Nước không quá béo, có hành ngò thơm. Đóng gói kín và sạch.",
+      "createdAt": "2026-11-24T06:20:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person1",
+        "version": 2
+      }
+    },
+    {
+      "id": "DEMO-P1-REVIEW-FOOD062-05",
+      "productId": "FOOD062",
+      "userName": "Nguyễn Thanh Sơn",
+      "rating": 5,
+      "comment": "Thêm mọc làm phần bún đầy đặn hơn hẳn, nước dùng nêm vừa.",
+      "createdAt": "2026-11-03T03:46:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person1",
+        "version": 2
+      }
+    },
+    {
+      "id": "DEMO-P1-REVIEW-FOOD062-06",
+      "productId": "FOOD062",
+      "userName": "Alex Morgan",
+      "rating": 4,
+      "comment": "Món nhẹ bụng cho bữa trưa, chanh ớt để riêng nên dễ chỉnh khẩu vị.",
+      "createdAt": "2026-11-06T06:42:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person1",
+        "version": 2
+      }
+    },
+    {
+      "id": "DEMO-P1-REVIEW-FOOD062-07",
+      "productId": "FOOD062",
+      "userName": "Trần Hải Đăng",
+      "rating": 4,
+      "comment": "Mọc nhiều nấm mèo, chả lụa cắt gọn. Nếu nước dùng nóng hơn một chút khi nhận thì tốt.",
+      "createdAt": "2026-10-30T09:47:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person1",
+        "version": 2
+      }
+    },
+    {
+      "id": "DEMO-P1-REVIEW-FOOD063-01",
+      "productId": "FOOD063",
+      "userName": "Daniel Kim",
+      "rating": 5,
+      "comment": "Đậu chiên còn giòn, chả cốm thơm và thịt luộc cắt miếng vừa ăn.",
+      "createdAt": "2026-10-26T03:50:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person1",
+        "version": 2
+      }
+    },
+    {
+      "id": "DEMO-P1-REVIEW-FOOD063-03",
+      "productId": "FOOD063",
+      "userName": "Minh Hoàng",
+      "rating": 4,
+      "comment": "Mắm tôm pha vừa vị, có quất riêng. Mình thích ít đường hơn một chút.",
+      "createdAt": "2026-11-24T12:23:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person1",
+        "version": 2
+      }
+    },
+    {
+      "id": "DEMO-P1-REVIEW-FOOD063-04",
+      "productId": "FOOD063",
+      "userName": "Hồ Bảo Trâm",
+      "rating": 4,
+      "comment": "Phần ăn nhiều, các nguyên liệu chia gọn nên dễ ăn chung với đồng nghiệp.",
+      "createdAt": "2026-11-30T04:18:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person1",
+        "version": 2
+      }
+    },
+    {
+      "id": "DEMO-P1-REVIEW-FOOD063-05",
+      "productId": "FOOD063",
+      "userName": "Trần Hải Đăng",
+      "rating": 5,
+      "comment": "Thêm chả cốm rất hợp, bên ngoài giòn còn bên trong mềm.",
+      "createdAt": "2026-10-25T11:50:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person1",
+        "version": 2
+      }
+    },
+    {
+      "id": "DEMO-P1-REVIEW-FOOD063-06",
+      "productId": "FOOD063",
+      "userName": "Đặng Thu Hà",
+      "rating": 3,
+      "comment": "Đậu ngon nhưng có vài miếng đã bớt giòn khi nhận. Rau và thịt vẫn ổn.",
+      "createdAt": "2026-11-18T13:25:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person1",
+        "version": 2
+      }
+    },
+    {
+      "id": "DEMO-P1-REVIEW-FOOD064-01",
+      "productId": "FOOD064",
+      "userName": "Ngô Gia Bảo",
+      "rating": 5,
+      "comment": "Thịt vịt mềm, măng giòn và nước dùng thơm. Không có mùi hôi vịt.",
+      "createdAt": "2026-11-11T04:21:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person1",
+        "version": 2
+      }
+    },
+    {
+      "id": "DEMO-P1-REVIEW-FOOD064-02",
+      "productId": "FOOD064",
+      "userName": "Lâm Gia Hân",
+      "rating": 4,
+      "comment": "Nước dùng thanh, gừng trong nước chấm khá vừa. Phần bún nhiều.",
+      "createdAt": "2026-11-11T03:40:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person1",
+        "version": 2
+      }
+    },
+    {
+      "id": "DEMO-P1-REVIEW-FOOD064-03",
+      "productId": "FOOD064",
+      "userName": "Phan Ngọc Lan",
+      "rating": 4,
+      "comment": "Thịt chặt miếng dễ gắp, có rau thơm ăn kèm. Mình muốn thêm ít măng.",
+      "createdAt": "2026-11-22T08:06:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person1",
+        "version": 2
+      }
+    },
+    {
+      "id": "DEMO-P1-REVIEW-FOOD064-04",
+      "productId": "FOOD064",
+      "userName": "Lê Minh Châu",
+      "rating": 5,
+      "comment": "Măng nấu kỹ, không bị đắng. Thêm thịt vịt giúp phần ăn no lâu hơn.",
+      "createdAt": "2026-11-02T08:51:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person1",
+        "version": 2
+      }
+    },
+    {
+      "id": "DEMO-P1-REVIEW-FOOD064-05",
+      "productId": "FOOD064",
+      "userName": "Phạm Tuấn Kiệt",
+      "rating": 4,
+      "comment": "Đóng gói nước riêng rất kín, thịt không bị vụn và bún không bị nhão.",
+      "createdAt": "2026-10-27T03:13:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person1",
+        "version": 2
+      }
+    },
+    {
+      "id": "DEMO-P1-REVIEW-FOOD064-06",
+      "productId": "FOOD064",
+      "userName": "Isabella Rossi",
+      "rating": 3,
+      "comment": "Phần da vịt hơi dày với mình, còn nước dùng và măng thì dễ ăn.",
+      "createdAt": "2026-11-06T11:32:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person1",
+        "version": 2
+      }
+    },
+    {
+      "id": "DEMO-P1-REVIEW-FOOD064-07",
+      "productId": "FOOD064",
+      "userName": "Thái Minh Khang",
+      "rating": 5,
+      "comment": "Nước dùng thơm gừng, măng không bị chua gắt. Thịt vịt mềm và không có nhiều xương vụn.",
+      "createdAt": "2026-10-24T11:27:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person1",
+        "version": 2
+      }
+    },
+    {
+      "id": "DEMO-P1-REVIEW-FOOD064-08",
+      "productId": "FOOD064",
+      "userName": "Sakura Ito",
+      "rating": 4,
+      "comment": "Bún măng khá dễ ăn, phần rau vừa đủ. Mình thích nước chấm gừng cay thêm một chút.",
+      "createdAt": "2026-11-09T09:37:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person1",
+        "version": 2
+      }
+    },
+    {
+      "id": "DEMO-P1-REVIEW-FOOD065-01",
+      "productId": "FOOD065",
+      "userName": "Lê Quang Huy",
+      "rating": 4,
+      "comment": "Ốc giòn và sạch, nước dùng có vị chua nhẹ của cà chua.",
+      "createdAt": "2026-11-10T10:49:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person1",
+        "version": 2
+      }
+    },
+    {
+      "id": "DEMO-P1-REVIEW-FOOD065-02",
+      "productId": "FOOD065",
+      "userName": "Phạm Hải Yến",
+      "rating": 5,
+      "comment": "Rau thơm rất hợp nước bún, phần ốc không có sạn. Món này ăn khá cuốn.",
+      "createdAt": "2026-11-30T09:55:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person1",
+        "version": 2
+      }
+    },
+    {
+      "id": "DEMO-P1-REVIEW-FOOD065-03",
+      "productId": "FOOD065",
+      "userName": "Lê Minh Châu",
+      "rating": 4,
+      "comment": "Bún tươi, đậu hũ ngấm nước dùng. Mình thích cay hơn nên có thêm ớt.",
+      "createdAt": "2026-11-12T05:34:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person1",
+        "version": 2
+      }
+    },
+    {
+      "id": "DEMO-P1-REVIEW-FOOD065-04",
+      "productId": "FOOD065",
+      "userName": "Martin Lee",
+      "rating": 4,
+      "comment": "Nước dùng không quá dầu, phần ăn đủ một bữa. Ốc cắt miếng vừa ăn.",
+      "createdAt": "2026-10-27T11:16:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person1",
+        "version": 2
+      }
+    },
+    {
+      "id": "DEMO-P1-REVIEW-FOOD065-05",
+      "productId": "FOOD065",
+      "userName": "Isabella Rossi",
+      "rating": 5,
+      "comment": "Thêm ốc được nhiều, giòn và không tanh. Nước dùng giữ vị rất tốt.",
+      "createdAt": "2026-10-27T12:31:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person1",
+        "version": 2
+      }
+    },
+    {
+      "id": "DEMO-P1-REVIEW-FOOD065-06",
+      "productId": "FOOD065",
+      "userName": "Minh Hoàng",
+      "rating": 3,
+      "comment": "Nước ngon nhưng lượng ốc cơ bản hơi ít so với mong đợi. Có thể cần đặt thêm.",
+      "createdAt": "2026-10-24T03:25:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person1",
+        "version": 2
+      }
+    },
+    {
+      "id": "DEMO-P1-REVIEW-FOOD065-07",
+      "productId": "FOOD065",
+      "userName": "Olivia Brooks",
+      "rating": 4,
+      "comment": "Ốc giòn và không có sạn, nước bún chua nhẹ. Mình dùng thêm ớt nên thấy vị cân bằng hơn.",
+      "createdAt": "2026-11-10T03:31:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person1",
+        "version": 2
+      }
+    },
+    {
+      "id": "DEMO-P1-REVIEW-FOOD066-01",
+      "productId": "FOOD066",
+      "userName": "Nguyễn Thanh Sơn",
+      "rating": 5,
+      "comment": "Heo quay da giòn, đồ chua cân bằng vị béo. Bánh mì không bị mềm đáy.",
+      "createdAt": "2026-11-14T03:03:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person1",
+        "version": 2
+      }
+    },
+    {
+      "id": "DEMO-P1-REVIEW-FOOD066-03",
+      "productId": "FOOD066",
+      "userName": "Trương Ngọc Ánh",
+      "rating": 5,
+      "comment": "Ổ bánh giòn, thịt cắt miếng dễ ăn và không có miếng xương vụn.",
+      "createdAt": "2026-11-14T12:46:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person1",
+        "version": 2
+      }
+    },
+    {
+      "id": "DEMO-P1-REVIEW-FOOD066-04",
+      "productId": "FOOD066",
+      "userName": "Vũ Khánh Linh",
+      "rating": 4,
+      "comment": "Rau và dưa leo tươi, lượng heo quay vừa đủ cho một bữa nhẹ.",
+      "createdAt": "2026-11-09T06:12:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person1",
+        "version": 2
+      }
+    },
+    {
+      "id": "DEMO-P1-REVIEW-FOOD066-05",
+      "productId": "FOOD066",
+      "userName": "Đỗ Mai Phương",
+      "rating": 5,
+      "comment": "Thêm pate làm nhân béo vừa phải, bánh vẫn giữ giòn khi mang về.",
+      "createdAt": "2026-11-23T09:17:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person1",
+        "version": 2
+      }
+    },
+    {
+      "id": "DEMO-P1-REVIEW-FOOD066-06",
+      "productId": "FOOD066",
+      "userName": "Đặng Thu Hà",
+      "rating": 3,
+      "comment": "Có vài miếng da hơi cứng, phần thịt và đồ chua thì ngon.",
+      "createdAt": "2026-11-02T07:59:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person1",
+        "version": 2
+      }
+    },
+    {
+      "id": "DEMO-P1-REVIEW-FOOD067-01",
+      "productId": "FOOD067",
+      "userName": "Daniel Kim",
+      "rating": 5,
+      "comment": "Xíu mại mềm, sốt cà chua vừa miệng.",
+      "createdAt": "2026-10-30T05:16:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person1",
+        "version": 2
+      }
+    },
+    {
+      "id": "DEMO-P1-REVIEW-FOOD067-02",
+      "productId": "FOOD067",
+      "userName": "Vũ Khánh Linh",
+      "rating": 4,
+      "comment": "Bánh giòn, viên xíu mại vừa ăn. Mình thích sốt nhiều hơn một chút.",
+      "createdAt": "2026-11-05T05:55:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person1",
+        "version": 2
+      }
+    },
+    {
+      "id": "DEMO-P1-REVIEW-FOOD067-03",
+      "productId": "FOOD067",
+      "userName": "David Chen",
+      "rating": 5,
+      "comment": "Nhân nóng, sốt thấm vừa đủ nên bánh không bị nhão. Ăn rất gọn.",
+      "createdAt": "2026-11-12T11:26:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person1",
+        "version": 2
+      }
+    },
+    {
+      "id": "DEMO-P1-REVIEW-FOOD067-04",
+      "productId": "FOOD067",
+      "userName": "Đỗ Mai Phương",
+      "rating": 5,
+      "comment": "Xíu mại không bị bở, rau ngò tạo mùi thơm nhẹ. Phần thêm trứng hợp vị.",
+      "createdAt": "2026-12-08T07:24:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person1",
+        "version": 2
+      }
+    },
+    {
+      "id": "DEMO-P1-REVIEW-FOOD067-05",
+      "productId": "FOOD067",
+      "userName": "Nguyễn Quỳnh Anh",
+      "rating": 4,
+      "comment": "Ổ bánh vừa no, có chút vị chua của cà chua làm nhân đỡ ngấy.",
+      "createdAt": "2026-11-13T08:44:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person1",
+        "version": 2
+      }
+    },
+    {
+      "id": "DEMO-P1-REVIEW-FOOD067-06",
+      "productId": "FOOD067",
+      "userName": "Sofia Nguyen",
+      "rating": 4,
+      "comment": "Sốt và bánh cân đối, không bị tràn ra giấy gói. Sẽ đặt lại món này.",
+      "createdAt": "2026-12-02T13:12:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person1",
+        "version": 2
+      }
+    },
+    {
+      "id": "DEMO-P1-REVIEW-FOOD067-07",
+      "productId": "FOOD067",
+      "userName": "Trịnh Hoài An",
+      "rating": 4,
+      "comment": "Xíu mại sốt nóng vừa, viên thịt không bị khô. Mình chọn thêm pate nên phần nhân hơi béo hơn thường lệ.",
+      "createdAt": "2026-12-08T09:37:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person1",
+        "version": 2
+      }
+    },
+    {
+      "id": "DEMO-P1-REVIEW-FOOD067-08",
+      "productId": "FOOD067",
+      "userName": "Mai Lan Hương",
+      "rating": 5,
+      "comment": "Sốt cà chua có vị chua nhẹ, không quá ngọt. Ăn hết ổ bánh vẫn còn đủ nhân, không bị toàn vỏ ở cuối.",
+      "createdAt": "2026-11-25T07:57:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person1",
+        "version": 2
+      }
+    },
+    {
+      "id": "DEMO-P1-REVIEW-FOOD068-01",
+      "productId": "FOOD068",
+      "userName": "Alex Morgan",
+      "rating": 4,
+      "comment": "The tofu filling was tasty and the bread stayed crisp. I would have liked a little more sauce.",
+      "createdAt": "2026-11-17T11:46:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person1",
+        "version": 2
+      }
+    },
+    {
+      "id": "DEMO-P1-REVIEW-FOOD068-02",
+      "productId": "FOOD068",
+      "userName": "Hồ Bảo Trâm",
+      "rating": 5,
+      "comment": "Sốt chay thơm nhẹ, bánh giòn và nhân nêm rất vừa miệng.",
+      "createdAt": "2026-11-01T11:58:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person1",
+        "version": 2
+      }
+    },
+    {
+      "id": "DEMO-P1-REVIEW-FOOD068-03",
+      "productId": "FOOD068",
+      "userName": "Phạm Thảo Vy",
+      "rating": 4,
+      "comment": "Món chay dễ ăn, thêm nấm khá hợp. Mình thích rau ngò ít hơn.",
+      "createdAt": "2026-11-04T10:00:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person1",
+        "version": 2
+      }
+    },
+    {
+      "id": "DEMO-P1-REVIEW-FOOD068-04",
+      "productId": "FOOD068",
+      "userName": "Thái Minh Khang",
+      "rating": 5,
+      "comment": "Đậu hũ không bị chua, phần nhân đủ từ đầu đến cuối ổ bánh.",
+      "createdAt": "2026-11-08T07:16:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person1",
+        "version": 2
+      }
+    },
+    {
+      "id": "DEMO-P1-REVIEW-FOOD068-05",
+      "productId": "FOOD068",
+      "userName": "Sakura Ito",
+      "rating": 4,
+      "comment": "Gói giấy sạch, bánh không bị hấp hơi. Khẩu phần vừa một bữa nhẹ.",
+      "createdAt": "2026-10-28T10:02:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person1",
+        "version": 2
+      }
+    },
+    {
+      "id": "DEMO-P1-REVIEW-FOOD068-06",
+      "productId": "FOOD068",
+      "userName": "Nguyễn Quỳnh Anh",
+      "rating": 4,
+      "comment": "Vị sốt dễ chịu, rau củ giòn. Có thể tăng thêm đậu hũ ở phần cơ bản.",
+      "createdAt": "2026-11-24T06:43:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person1",
+        "version": 2
+      }
+    },
+    {
+      "id": "DEMO-P1-REVIEW-FOOD068-07",
+      "productId": "FOOD068",
+      "userName": "David Chen",
+      "rating": 4,
+      "comment": "Bánh mì chay ăn không khô, đậu hũ có sốt ngấm đều. Rau khá nhiều nên nhân dễ ăn.",
+      "createdAt": "2026-11-22T04:13:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person1",
+        "version": 2
+      }
+    },
+    {
+      "id": "DEMO-P1-REVIEW-FOOD069-01",
+      "productId": "FOOD069",
+      "userName": "Trương Ngọc Ánh",
+      "rating": 5,
+      "comment": "Bò kho mềm, cà rốt thấm sốt và bánh mì giòn để riêng.",
+      "createdAt": "2026-11-11T07:40:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person1",
+        "version": 2
+      }
+    },
+    {
+      "id": "DEMO-P1-REVIEW-FOOD069-02",
+      "productId": "FOOD069",
+      "userName": "Martin Lee",
+      "rating": 4,
+      "comment": "Sốt đậm đà, có mùi gia vị thơm. Mình thích thêm ít rau ăn kèm.",
+      "createdAt": "2026-11-19T03:25:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person1",
+        "version": 2
+      }
+    },
+    {
+      "id": "DEMO-P1-REVIEW-FOOD069-03",
+      "productId": "FOOD069",
+      "userName": "Ngô Gia Bảo",
+      "rating": 5,
+      "comment": "Thịt bò có gân mềm rất ngon, chấm bánh mì vào nước sốt vừa vặn.",
+      "createdAt": "2026-10-30T12:49:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person1",
+        "version": 2
+      }
+    },
+    {
+      "id": "DEMO-P1-REVIEW-FOOD069-04",
+      "productId": "FOOD069",
+      "userName": "Lê Minh Châu",
+      "rating": 4,
+      "comment": "Phần bò khá đầy đặn, không quá nhiều mỡ. Hộp sốt được đóng kín.",
+      "createdAt": "2026-11-29T13:05:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person1",
+        "version": 2
+      }
+    },
+    {
+      "id": "DEMO-P1-REVIEW-FOOD069-05",
+      "productId": "FOOD069",
+      "userName": "Isabella Rossi",
+      "rating": 3,
+      "comment": "Nước sốt hôm nay hơi đặc với khẩu vị của mình. Thịt bò thì vẫn mềm.",
+      "createdAt": "2026-11-24T03:26:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person1",
+        "version": 2
+      }
+    },
+    {
+      "id": "DEMO-P1-REVIEW-FOOD069-06",
+      "productId": "FOOD069",
+      "userName": "Huỳnh Thanh Tâm",
+      "rating": 5,
+      "comment": "Bánh mì không bị ỉu vì đóng riêng, thịt kho kỹ nhưng còn nguyên miếng.",
+      "createdAt": "2026-11-17T08:39:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person1",
+        "version": 2
+      }
+    },
+    {
+      "id": "DEMO-P1-REVIEW-FOOD070-01",
+      "productId": "FOOD070",
+      "userName": "Trần Hải Đăng",
+      "rating": 5,
+      "comment": "Chả cá thơm, bên ngoài vàng nhẹ và bên trong còn dai mềm.",
+      "createdAt": "2026-11-14T12:59:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person1",
+        "version": 2
+      }
+    },
+    {
+      "id": "DEMO-P1-REVIEW-FOOD070-02",
+      "productId": "FOOD070",
+      "userName": "Lucas Tran",
+      "rating": 4,
+      "comment": "Bánh giòn, rau tươi. Tương ớt hơi nhiều với mình nên lần sau sẽ ghi chú.",
+      "createdAt": "2026-12-08T11:49:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person1",
+        "version": 2
+      }
+    },
+    {
+      "id": "DEMO-P1-REVIEW-FOOD070-03",
+      "productId": "FOOD070",
+      "userName": "Daniel Kim",
+      "rating": 5,
+      "comment": "Nhân chả cá nhiều, dưa leo giòn làm vị rất cân bằng.",
+      "createdAt": "2026-11-17T06:31:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person1",
+        "version": 2
+      }
+    },
+    {
+      "id": "DEMO-P1-REVIEW-FOOD070-04",
+      "productId": "FOOD070",
+      "userName": "Hoàng Anh Tuấn",
+      "rating": 4,
+      "comment": "Ổ bánh vừa tay, không bị dầu thấm giấy. Thêm pate ăn cũng hợp.",
+      "createdAt": "2026-11-17T10:59:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person1",
+        "version": 2
+      }
+    },
+    {
+      "id": "DEMO-P1-REVIEW-FOOD070-05",
+      "productId": "FOOD070",
+      "userName": "Phạm Tuấn Kiệt",
+      "rating": 4,
+      "comment": "Chả cá không bị bở và không có mùi tanh. Một phần đủ bữa trưa nhẹ.",
+      "createdAt": "2026-12-05T07:22:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person1",
+        "version": 2
+      }
+    },
+    {
+      "id": "DEMO-P1-REVIEW-FOOD070-06",
+      "productId": "FOOD070",
+      "userName": "Olivia Brooks",
+      "rating": 5,
+      "comment": "Bánh nóng, chả cá nêm vừa và đồ chua không quá gắt.",
+      "createdAt": "2026-11-03T10:25:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person1",
+        "version": 2
+      }
+    },
+    {
+      "id": "DEMO-P1-REVIEW-FOOD070-07",
+      "productId": "FOOD070",
+      "userName": "Nguyễn Thanh Sơn",
+      "rating": 4,
+      "comment": "Chả cá ăn có độ dai nhẹ, tương ớt không bị tràn ra ngoài giấy. Mình lấy ít rau nên nhân gọn hơn.",
+      "createdAt": "2026-11-28T03:41:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person1",
+        "version": 2
+      }
+    },
+    {
+      "id": "DEMO-P1-REVIEW-FOOD070-08",
+      "productId": "FOOD070",
+      "userName": "Hồ Bảo Trâm",
+      "rating": 5,
+      "comment": "Bánh giòn và có đủ chả cá ở cả hai đầu. Thêm chút đồ chua là vừa vị, không cần nhiều sốt.",
+      "createdAt": "2026-11-10T04:38:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person1",
+        "version": 2
+      }
+    },
+    {
+      "id": "DEMO-P1-REVIEW-FOOD071-01",
+      "productId": "FOOD071",
+      "userName": "Thái Minh Khang",
+      "rating": 5,
+      "comment": "Thịt nướng thơm, mềm và có chút vị sả rất dễ ăn.",
+      "createdAt": "2026-11-08T03:20:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person1",
+        "version": 2
+      }
+    },
+    {
+      "id": "DEMO-P1-REVIEW-FOOD071-03",
+      "productId": "FOOD071",
+      "userName": "Trịnh Hoài An",
+      "rating": 4,
+      "comment": "Bánh giòn và nước sốt hợp vị, chỉ muốn bớt ngọt một chút.",
+      "createdAt": "2026-11-02T05:49:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person1",
+        "version": 2
+      }
+    },
+    {
+      "id": "DEMO-P1-REVIEW-FOOD071-04",
+      "productId": "FOOD071",
+      "userName": "Yuki Tanaka",
+      "rating": 5,
+      "comment": "Thêm thịt nướng rất đáng, bánh không bị khô dù mình ăn trễ vài phút.",
+      "createdAt": "2026-11-19T03:21:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person1",
+        "version": 2
+      }
+    },
+    {
+      "id": "DEMO-P1-REVIEW-FOOD071-05",
+      "productId": "FOOD071",
+      "userName": "Emma Pham",
+      "rating": 4,
+      "comment": "Gói gọn gàng, thịt không bị cháy xém. Món quen để đổi bữa trưa.",
+      "createdAt": "2026-10-29T05:43:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person1",
+        "version": 2
+      }
+    },
+    {
+      "id": "DEMO-P1-REVIEW-FOOD071-06",
+      "productId": "FOOD071",
+      "userName": "Phan Ngọc Lan",
+      "rating": 3,
+      "comment": "Phần thịt hôm nay có vài miếng hơi dai, nhưng rau và bánh vẫn tươi.",
+      "createdAt": "2026-11-23T10:31:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person1",
+        "version": 2
+      }
+    },
+    {
+      "id": "DEMO-P1-REVIEW-FOOD072-01",
+      "productId": "FOOD072",
+      "userName": "Phạm Tuấn Kiệt",
+      "rating": 4,
+      "comment": "Chà bông thơm, sốt nhẹ nên bánh không bị khô khi ăn.",
+      "createdAt": "2026-11-10T03:11:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person1",
+        "version": 2
+      }
+    },
+    {
+      "id": "DEMO-P1-REVIEW-FOOD072-02",
+      "productId": "FOOD072",
+      "userName": "Anna Wilson",
+      "rating": 5,
+      "comment": "Bánh giòn, chà bông trải đều và rau còn tươi. Phần phô mai thêm rất hợp.",
+      "createdAt": "2026-10-26T04:07:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person1",
+        "version": 2
+      }
+    },
+    {
+      "id": "DEMO-P1-REVIEW-FOOD072-03",
+      "productId": "FOOD072",
+      "userName": "Phạm Thảo Vy",
+      "rating": 4,
+      "comment": "Ổ bánh vừa một bữa nhẹ, vị không quá mặn. Mình thích nhiều dưa leo hơn.",
+      "createdAt": "2026-10-25T12:28:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person1",
+        "version": 2
+      }
+    },
+    {
+      "id": "DEMO-P1-REVIEW-FOOD072-04",
+      "productId": "FOOD072",
+      "userName": "Chloe Martin",
+      "rating": 5,
+      "comment": "Nhân đơn giản nhưng làm vừa miệng, gói giấy sạch và dễ cầm.",
+      "createdAt": "2026-11-11T08:08:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person1",
+        "version": 2
+      }
+    },
+    {
+      "id": "DEMO-P1-REVIEW-FOOD072-05",
+      "productId": "FOOD072",
+      "userName": "Ngô Gia Bảo",
+      "rating": 4,
+      "comment": "Chà bông mềm, không bị cứng sợi. Sốt vừa đủ và không lấn vị bánh.",
+      "createdAt": "2026-11-26T10:20:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person1",
+        "version": 2
+      }
+    },
+    {
+      "id": "DEMO-P1-REVIEW-FOOD072-06",
+      "productId": "FOOD072",
+      "userName": "Nguyễn Thanh Sơn",
+      "rating": 2,
+      "comment": "Nhận bánh đã nguội và phần nhân ít hơn lần trước. Mình phải ăn thêm mới đủ no, mong quán giữ khẩu phần ổn định.",
+      "createdAt": "2026-11-04T13:03:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person1",
+        "version": 2
+      }
+    },
+    {
+      "id": "DEMO-P1-REVIEW-FOOD072-07",
+      "productId": "FOOD072",
+      "userName": "Minh Hoàng",
+      "rating": 5,
+      "comment": "Thêm phô mai làm chà bông đỡ khô, vị mặn béo nhẹ rất hợp. Bánh vẫn còn độ giòn khi mở gói.",
+      "createdAt": "2026-11-16T05:44:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person1",
+        "version": 2
+      }
+    }
+  ],
+  "orders": [
+    {
+      "templateId": "01",
+      "deliveryAddress": "18 Nguyễn Thị Minh Khai, phường Đa Kao, TP. Hồ Chí Minh",
+      "note": "Giao tại sảnh, gọi trước khi đến.",
+      "items": [
+        {
+          "itemId": "P1-LINE-01-0-FOOD001",
+          "productId": "FOOD001",
+          "productName": "Cơm tấm sườn bì chả",
+          "quantity": 1,
+          "unitPrice": 59000,
+          "selectedOptions": [],
+          "lineTotal": 59000
+        }
+      ],
+      "subtotal": 59000,
+      "discount": 0,
+      "voucherCode": null,
+      "total": 59000,
+      "paymentMethod": "cod",
+      "status": "completed",
+      "createdAt": "2026-12-02T04:10:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person1",
+        "version": 2
+      },
+      "completedAt": "2026-12-02T05:05:00.000Z",
+      "useAccountAddress": false
+    },
+    {
+      "templateId": "02",
+      "deliveryAddress": "42 Nguyễn Đình Chiểu, phường Tân Định, TP. Hồ Chí Minh",
+      "note": "Để nước chấm và rau riêng giúp mình.",
+      "items": [
+        {
+          "itemId": "P1-LINE-02-0-FOOD055",
+          "productId": "FOOD055",
+          "productName": "Cơm thịt kho trứng",
+          "quantity": 2,
+          "unitPrice": 72000,
+          "selectedOptions": [
+            {
+              "id": "OPT-FOOD055-01",
+              "name": "Thêm thịt kho",
+              "additionalPrice": 15000
+            },
+            {
+              "id": "OPT-FOOD055-02",
+              "name": "Thêm trứng",
+              "additionalPrice": 7000
+            }
+          ],
+          "lineTotal": 144000
+        },
+        {
+          "itemId": "P1-LINE-02-1-FOOD060",
+          "productId": "FOOD060",
+          "productName": "Bún chả Hà Nội",
+          "quantity": 1,
+          "unitPrice": 73000,
+          "selectedOptions": [
+            {
+              "id": "OPT-FOOD060-01",
+              "name": "Thêm chả nướng",
+              "additionalPrice": 18000
+            }
+          ],
+          "lineTotal": 73000
+        },
+        {
+          "itemId": "P1-LINE-02-2-FOOD012",
+          "productId": "FOOD012",
+          "productName": "Bánh mì pate trứng",
+          "quantity": 1,
+          "unitPrice": 25000,
+          "selectedOptions": [],
+          "lineTotal": 25000
+        }
+      ],
+      "subtotal": 242000,
+      "discount": 24200,
+      "voucherCode": "WELCOME10",
+      "total": 217800,
+      "paymentMethod": "cod",
+      "status": "completed",
+      "createdAt": "2026-12-04T04:25:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person1",
+        "version": 2
+      },
+      "completedAt": "2026-12-04T05:12:00.000Z",
+      "useAccountAddress": false
+    },
+    {
+      "templateId": "03",
+      "deliveryAddress": "26 Trần Quốc Thảo, phường Xuân Hòa, TP. Hồ Chí Minh",
+      "note": "Bánh mì ít tương ớt, cảm ơn quán.",
+      "items": [
+        {
+          "itemId": "P1-LINE-03-0-FOOD066",
+          "productId": "FOOD066",
+          "productName": "Bánh mì heo quay",
+          "quantity": 2,
+          "unitPrice": 43000,
+          "selectedOptions": [
+            {
+              "id": "OPT-FOOD066-02",
+              "name": "Thêm pate",
+              "additionalPrice": 5000
+            },
+            {
+              "id": "OPT-FOOD066-03",
+              "name": "Thêm rau",
+              "additionalPrice": 3000
+            }
+          ],
+          "lineTotal": 86000
+        },
+        {
+          "itemId": "P1-LINE-03-1-FOOD007",
+          "productId": "FOOD007",
+          "productName": "Bún riêu cua",
+          "quantity": 1,
+          "unitPrice": 45000,
+          "selectedOptions": [],
+          "lineTotal": 45000
+        }
+      ],
+      "subtotal": 131000,
+      "discount": 20000,
+      "voucherCode": "SAVE20K",
+      "total": 111000,
+      "paymentMethod": "cod",
+      "status": "completed",
+      "createdAt": "2026-12-07T04:15:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person1",
+        "version": 2
+      },
+      "completedAt": "2026-12-07T05:00:00.000Z",
+      "useAccountAddress": false
+    },
+    {
+      "templateId": "04",
+      "deliveryAddress": "65 Võ Thị Sáu, phường Tân Định, TP. Hồ Chí Minh",
+      "note": "Không lấy dụng cụ dùng một lần.",
+      "items": [
+        {
+          "itemId": "P1-LINE-04-0-FOOD059",
+          "productId": "FOOD059",
+          "productName": "Cơm tôm rim mặn",
+          "quantity": 1,
+          "unitPrice": 75000,
+          "selectedOptions": [
+            {
+              "id": "OPT-FOOD059-01",
+              "name": "Thêm tôm",
+              "additionalPrice": 20000
+            }
+          ],
+          "lineTotal": 75000
+        },
+        {
+          "itemId": "P1-LINE-04-1-FOOD068",
+          "productId": "FOOD068",
+          "productName": "Bánh mì đậu hũ chay",
+          "quantity": 1,
+          "unitPrice": 38000,
+          "selectedOptions": [
+            {
+              "id": "OPT-FOOD068-01",
+              "name": "Thêm đậu hũ",
+              "additionalPrice": 8000
+            }
+          ],
+          "lineTotal": 38000
+        },
+        {
+          "itemId": "P1-LINE-04-2-FOOD058",
+          "productId": "FOOD058",
+          "productName": "Cơm gà nướng",
+          "quantity": 1,
+          "unitPrice": 57000,
+          "selectedOptions": [
+            {
+              "id": "OPT-FOOD058-02",
+              "name": "Thêm cơm",
+              "additionalPrice": 5000
+            }
+          ],
+          "lineTotal": 57000
+        },
+        {
+          "itemId": "P1-LINE-04-3-FOOD065",
+          "productId": "FOOD065",
+          "productName": "Bún ốc",
+          "quantity": 1,
+          "unitPrice": 63000,
+          "selectedOptions": [
+            {
+              "id": "OPT-FOOD065-01",
+              "name": "Thêm ốc",
+              "additionalPrice": 15000
+            }
+          ],
+          "lineTotal": 63000
+        }
+      ],
+      "subtotal": 233000,
+      "discount": 34950,
+      "voucherCode": "VIP200K",
+      "total": 198050,
+      "paymentMethod": "cod",
+      "status": "placed",
+      "createdAt": "2026-12-08T04:05:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person1",
+        "version": 2
+      },
+      "useAccountAddress": false
+    },
+    {
+      "templateId": "05",
+      "deliveryAddress": "91 Cách Mạng Tháng Tám, phường Bến Thành, TP. Hồ Chí Minh",
+      "note": "Mắm tôm để riêng, giao ở quầy lễ tân.",
+      "items": [
+        {
+          "itemId": "P1-LINE-05-0-FOOD063",
+          "productId": "FOOD063",
+          "productName": "Bún đậu mắm tôm",
+          "quantity": 1,
+          "unitPrice": 75000,
+          "selectedOptions": [
+            {
+              "id": "OPT-FOOD063-02",
+              "name": "Thêm chả cốm",
+              "additionalPrice": 15000
+            }
+          ],
+          "lineTotal": 75000
+        },
+        {
+          "itemId": "P1-LINE-05-1-FOOD071",
+          "productId": "FOOD071",
+          "productName": "Bánh mì thịt nướng",
+          "quantity": 3,
+          "unitPrice": 47000,
+          "selectedOptions": [
+            {
+              "id": "OPT-FOOD071-01",
+              "name": "Thêm thịt nướng",
+              "additionalPrice": 12000
+            }
+          ],
+          "lineTotal": 141000
+        }
+      ],
+      "subtotal": 216000,
+      "discount": 0,
+      "voucherCode": null,
+      "total": 216000,
+      "paymentMethod": "cod",
+      "status": "placed",
+      "createdAt": "2026-12-09T03:50:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person1",
+        "version": 2
+      },
+      "useAccountAddress": true
+    },
+    {
+      "templateId": "06",
+      "deliveryAddress": "37 Nguyễn Văn Thủ, phường Đa Kao, TP. Hồ Chí Minh",
+      "note": "Lịch ăn trưa thay đổi, đã hủy trước khi chuẩn bị.",
+      "items": [
+        {
+          "itemId": "P1-LINE-06-0-FOOD056",
+          "productId": "FOOD056",
+          "productName": "Cơm chay thập cẩm",
+          "quantity": 1,
+          "unitPrice": 48000,
+          "selectedOptions": [
+            {
+              "id": "OPT-FOOD056-02",
+              "name": "Thêm nấm",
+              "additionalPrice": 8000
+            }
+          ],
+          "lineTotal": 48000
+        },
+        {
+          "itemId": "P1-LINE-06-1-FOOD011",
+          "productId": "FOOD011",
+          "productName": "Bánh mì gà xé",
+          "quantity": 1,
+          "unitPrice": 32000,
+          "selectedOptions": [],
+          "lineTotal": 32000
+        },
+        {
+          "itemId": "P1-LINE-06-2-FOOD067",
+          "productId": "FOOD067",
+          "productName": "Bánh mì xíu mại",
+          "quantity": 1,
+          "unitPrice": 45000,
+          "selectedOptions": [
+            {
+              "id": "OPT-FOOD067-01",
+              "name": "Thêm xíu mại",
+              "additionalPrice": 10000
+            }
+          ],
+          "lineTotal": 45000
+        }
+      ],
+      "subtotal": 125000,
+      "discount": 50000,
+      "voucherCode": "LUCKY50",
+      "total": 75000,
+      "paymentMethod": "cod",
+      "status": "cancelled",
+      "createdAt": "2026-12-06T04:20:00.000Z",
+      "demoSeed": {
+        "source": "lunchgo-demo",
+        "owner": "person1",
+        "version": 2
+      },
+      "cancelledAt": "2026-12-06T04:32:00.000Z",
+      "useAccountAddress": false
+    }
+  ],
+  "legacyOrderStates": {
+    "1": {
+      "01": "completed",
+      "02": "completed",
+      "03": "completed",
+      "04": "placed",
+      "05": "placed",
+      "06": "cancelled"
+    }
+  }
+}

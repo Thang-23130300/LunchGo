@@ -9,7 +9,8 @@
  */
 
 import type { Order } from '@/models/order'
-import { addOrder } from '@/features/orders/orderStorage'
+import { addOrder, getOrderById } from '@/features/orders/orderStorage'
+import { getBrowserStorage, type KeyValueStorage } from '@/utils/safeStorage'
 
 /** Tiền tố ID đơn hàng riêng của Tiến để không trùng với thành viên khác. */
 const PREFIX = 'T-ORD'
@@ -311,22 +312,21 @@ function buildOrders(userId: number): Order[] {
   ]
 }
 
-/**
- * Seed đơn mẫu cho userId hiện tại.
- * - Chỉ chạy một lần trên mỗi trình duyệt (kiểm tra qua localStorage key).
- * - Không ghi đè nếu đơn đã tồn tại (addOrder bỏ qua trùng orderId).
- * - Không tạo lại khi F5 hay đăng nhập lại.
- *
- * @param userId - DummyJSON numeric user ID của người đang đăng nhập
- */
-export function seedSampleOrders(userId: number): void {
-  if (typeof window === 'undefined') return
-
-  const seeded = localStorage.getItem(SEED_VERSION_KEY)
-  if (seeded === `${SEED_VERSION}:${userId}`) return
-
+/** Nạp đúng chủ tài khoản cho cả login mới và khôi phục phiên, giữ các đơn đã sửa. */
+export function seedSampleOrders(
+  userId: number,
+  storage: KeyValueStorage | undefined = getBrowserStorage(),
+): boolean {
+  if (!storage || !Number.isSafeInteger(userId) || userId <= 0) return false
+  const key = `${SEED_VERSION_KEY}:${userId}`
   const orders = buildOrders(userId)
-  orders.forEach((order) => addOrder(order))
-
-  localStorage.setItem(SEED_VERSION_KEY, `${SEED_VERSION}:${userId}`)
+  try {
+    const complete = orders.every((order) => getOrderById(order.orderId, userId, storage) !== null)
+    if (storage.getItem(key) === SEED_VERSION && complete) return true
+    for (const order of orders) {
+      if (!getOrderById(order.orderId, userId, storage) && !addOrder(order, storage)) return false
+    }
+    storage.setItem(key, SEED_VERSION)
+    return storage.getItem(key) === SEED_VERSION
+  } catch { return false }
 }

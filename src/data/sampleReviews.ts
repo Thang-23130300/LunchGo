@@ -1,3 +1,4 @@
+import { demoReviews } from './demo'
 
 import type { ReviewRating } from '@/models/review'
 
@@ -11,47 +12,7 @@ export interface SampleReview {
 }
 
 export const sampleReviews: SampleReview[] = [
-  {
-    id: 'SAMPLE-001',
-    productId: 'FOOD013',
-    userName: 'Khách hàng mẫu 01',
-    rating: 5,
-    comment: 'Nước dùng đậm đà, thịt bò mềm và ngon.',
-    createdAt: '2026-11-01T08:00:00.000Z',
-  },
-  {
-    id: 'SAMPLE-002',
-    productId: 'FOOD013',
-    userName: 'Khách hàng mẫu 02',
-    rating: 4,
-    comment: 'Khẩu phần vừa đủ, món ăn ngon.',
-    createdAt: '2026-11-02T08:00:00.000Z',
-  },
-  {
-    id: 'SAMPLE-003',
-    productId: 'FOOD014',
-    userName: 'Khách hàng mẫu 03',
-    rating: 5,
-    comment: 'Bò viên ngon, nước dùng thơm.',
-    createdAt: '2026-11-03T08:00:00.000Z',
-  },
-  {
-    id: 'SAMPLE-004',
-    productId: 'FOOD015',
-    userName: 'Khách hàng mẫu 04',
-    rating: 4,
-    comment: 'Thịt gà mềm, nước dùng thanh nhẹ.',
-    createdAt: '2026-11-04T08:00:00.000Z',
-  },
-  {
-    id: 'SAMPLE-005',
-    productId: 'FOOD016',
-    userName: 'Khách hàng mẫu 05',
-    rating: 5,
-    comment: 'Hủ tiếu ngon, nhiều nguyên liệu.',
-    createdAt: '2026-11-05T08:00:00.000Z',
-  },
-
+  ...demoReviews,
   // ── FOOD025 – Nem lụi cuốn rau sống ──────────────────────────────────
   { id: 'T-RV-001', productId: 'FOOD025', userName: 'Nguyễn Hồng Nhung', rating: 5, comment: 'Nem lụi nướng thơm lừng, rau sống tươi giòn, chấm mắm nêm cực đỉnh.', createdAt: '2026-10-02T08:30:00.000Z' },
   { id: 'T-RV-002', productId: 'FOOD025', userName: 'Trần Minh Khôi', rating: 4, comment: 'Hương nem nướng lan ra cả bàn, cuốn với bánh tráng mỏng rất ngon miệng.', createdAt: '2026-10-05T09:10:00.000Z' },
@@ -324,7 +285,5 @@ export const sampleReviews: SampleReview[] = [
 ]
 
 export function getSampleReviews(productId: string) {
-  return sampleReviews.filter(
-    (review) => review.productId === productId
-  )
+  return sampleReviews.filter((review) => review.productId === productId)
 }

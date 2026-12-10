@@ -1,4 +1,5 @@
 import type { SelectedOption } from '@/models/customization'
+import type { DemoSeedMetadata } from './demo'
 
 export type OrderDraft = {
   customerName: string
@@ -22,6 +23,7 @@ export interface OrderItem {
 export type OrderStatus = 'placed' | 'completed' | 'cancelled'
 
 export interface Order {
+  demoSeed?: DemoSeedMetadata
   orderId: string
   /** ID số của tài khoản DummyJSON; null khi đặt hàng không đăng nhập */
   userId: number | null
