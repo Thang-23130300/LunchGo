@@ -1,10 +1,12 @@
 import { useCallback, useRef, useState } from 'react'
-import { Link, useOutletContext, useParams } from 'react-router'
+import { Link, useLocation, useParams } from 'react-router'
 import { useAppSelector } from '@/app/hooks'
 import { usePageTitle } from '@/app/usePageTitle'
+import { useMenuHref } from '@/app/useMenuHref'
 import { selectCurrentUserId } from '@/features/auth/authSlice'
 import { updateOrderStatus } from '@/features/orders/orderStorage'
 import { useOrders } from '@/features/orders/useOrders'
+import { applyReputationEvent } from '@/features/reputation/reputationStorage'
 import type { OrderStatus } from '@/models'
 import Breadcrumb from '@/components/Breadcrumb'
 import '@/styles/orders.scss'
@@ -94,7 +96,10 @@ function OrderDetailPage() {
 }
 
 function OrderDetails({ orderId, currentUserId }: { orderId: string | undefined; currentUserId: number | null }) {
-  const menuHref = useOutletContext<string>()
+  const menuHref = useMenuHref()
+  const { pathname } = useLocation()
+  const ordersBaseUrl = pathname.startsWith('/account') ? '/account/orders' : '/orders'
+  const ordersListUrl = ordersBaseUrl
 
   const orders = useOrders(currentUserId)
   const order = orders.find((saved) => saved.orderId === orderId) ?? null
@@ -110,22 +115,47 @@ function OrderDetails({ orderId, currentUserId }: { orderId: string | undefined;
     (newStatus: OrderStatus) => {
       if (!orderId || updating) return
       setUpdating(true)
+
+      // Lấy snapshot đơn trước khi cập nhật để có total chính xác
+      const targetOrder = orders.find((o) => o.orderId === orderId)
       const updated = updateOrderStatus(orderId, currentUserId, newStatus)
-      setUpdateError(updated ? '' : 'Không thể cập nhật đơn hàng. Vui lòng tải lại hoặc kiểm tra quyền lưu dữ liệu của trình duyệt.')
+
+      if (updated) {
+        setUpdateError('')
+        // Trigger reputation event — guard trùng lặp nằm trong applyReputationEvent
+        if (currentUserId !== null && targetOrder) {
+          if (newStatus === 'completed') {
+            applyReputationEvent(currentUserId, {
+              type: 'order_completed',
+              orderId,
+              orderTotal: targetOrder.total,
+            })
+          } else if (newStatus === 'cancelled') {
+            applyReputationEvent(currentUserId, {
+              type: 'order_cancelled',
+              orderId,
+              orderTotal: targetOrder.total,
+            })
+          }
+        }
+      } else {
+        setUpdateError('Không thể cập nhật đơn hàng. Vui lòng tải lại hoặc kiểm tra quyền lưu dữ liệu của trình duyệt.')
+      }
+
       setUpdating(false)
     },
-    [orderId, currentUserId, updating]
+    [orderId, currentUserId, updating, orders]
   )
 
   // ── Không tìm thấy đơn ──────────────────────────────────────────────────────
   if (!order) {
     return (
       <section className="orders-page">
-        <Breadcrumb items={[{ label: 'Lịch sử mua hàng', to: '/orders' }, { label: 'Chi tiết đơn hàng' }]} />
+        <Breadcrumb items={[{ label: 'Lịch sử mua hàng', to: ordersListUrl }, { label: 'Chi tiết đơn hàng' }]} />
         <div className="order-detail__not-found">
           <h1>Không tìm thấy đơn hàng</h1>
           <p>Mã đơn không tồn tại hoặc không thuộc tài khoản đang đăng nhập.</p>
-          <Link to="/orders" state={{ fromMenu: menuHref }} className="site-button site-button--primary" style={{ marginTop: 8 }}>
+          <Link to={ordersListUrl} state={{ fromMenu: menuHref }} className="site-button site-button--primary" style={{ marginTop: 8 }}>
             Về lịch sử mua hàng
           </Link>
         </div>
@@ -137,11 +167,11 @@ function OrderDetails({ orderId, currentUserId }: { orderId: string | undefined;
   if (order.userId !== currentUserId) {
     return (
       <section className="orders-page">
-        <Breadcrumb items={[{ label: 'Lịch sử mua hàng', to: '/orders' }, { label: 'Chi tiết đơn hàng' }]} />
+        <Breadcrumb items={[{ label: 'Lịch sử mua hàng', to: ordersListUrl }, { label: 'Chi tiết đơn hàng' }]} />
         <div className="order-detail__not-found">
           <h1>Không có quyền xem đơn hàng này</h1>
           <p>Đơn hàng không thuộc tài khoản đang đăng nhập.</p>
-          <Link to="/orders" state={{ fromMenu: menuHref }} className="site-button site-button--primary" style={{ marginTop: 8 }}>
+          <Link to={ordersListUrl} state={{ fromMenu: menuHref }} className="site-button site-button--primary" style={{ marginTop: 8 }}>
             Về lịch sử mua hàng
           </Link>
         </div>
@@ -157,7 +187,7 @@ function OrderDetails({ orderId, currentUserId }: { orderId: string | undefined;
     <section className="orders-page">
       <Breadcrumb
         items={[
-          { label: 'Lịch sử mua hàng', to: '/orders' },
+          { label: 'Lịch sử mua hàng', to: ordersListUrl },
           { label: order.orderId },
         ]}
       />
@@ -255,7 +285,7 @@ function OrderDetails({ orderId, currentUserId }: { orderId: string | undefined;
             </div>
           </div>
 
-          <Link to="/orders" state={{ fromMenu: menuHref }} className="order-detail__back">
+          <Link to={ordersListUrl} state={{ fromMenu: menuHref }} className="order-detail__back">
             ← Quay về lịch sử mua hàng
           </Link>
         </div>

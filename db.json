@@ -2207,5 +2207,286 @@
       "isActive": true
     }
   ],
-  "orders": []
+  "orders": [
+    {
+      "orderId": "ORD-1796881425786-4640",
+      "userId": 1,
+      "customer": {
+        "customerName": "Emily Johnson",
+        "phone": "+81 965-431-3024",
+        "address": "626 Main Street, Phoenix, Mississippi, 29112, United States",
+        "note": ""
+      },
+      "items": [
+        {
+          "itemId": "ACW8PYO8eaoxSIb6ObA1A",
+          "productId": "FOOD027",
+          "productName": "Cá nướng cuốn bánh tráng",
+          "quantity": 1,
+          "unitPrice": 179000,
+          "selectedOptions": [],
+          "lineTotal": 179000
+        },
+        {
+          "itemId": "ZZ4S8IlHEHVamv4lu8Y7O",
+          "productId": "FOOD051",
+          "productName": "Salad nui trộn",
+          "quantity": 1,
+          "unitPrice": 99000,
+          "selectedOptions": [],
+          "lineTotal": 99000
+        }
+      ],
+      "subtotal": 278000,
+      "discount": 0,
+      "voucherCode": null,
+      "total": 278000,
+      "paymentMethod": "cod",
+      "status": "placed",
+      "createdAt": "2026-12-10T05:43:45.786Z",
+      "id": "QATWlYDdvBU"
+    },
+    {
+      "orderId": "ORD-1796881530668-1234",
+      "userId": 1,
+      "customer": {
+        "customerName": "Emily Johnson",
+        "phone": "+81 965-431-3024",
+        "address": "626 Main Street, Phoenix, Mississippi, 29112, United States",
+        "note": ""
+      },
+      "items": [
+        {
+          "itemId": "maTufyFelXAGOe7PSTitV",
+          "productId": "FOOD039",
+          "productName": "Bì cuốn",
+          "quantity": 1,
+          "unitPrice": 199000,
+          "selectedOptions": [],
+          "lineTotal": 199000
+        }
+      ],
+      "subtotal": 199000,
+      "discount": 0,
+      "voucherCode": null,
+      "total": 199000,
+      "paymentMethod": "cod",
+      "status": "placed",
+      "createdAt": "2026-12-10T05:45:30.669Z",
+      "id": "fIk9id_-3VQ"
+    },
+    {
+      "orderId": "ORD-1796881541168-6200",
+      "userId": 1,
+      "customer": {
+        "customerName": "Emily Johnson",
+        "phone": "+81 965-431-3024",
+        "address": "626 Main Street, Phoenix, Mississippi, 29112, United States",
+        "note": ""
+      },
+      "items": [
+        {
+          "itemId": "CtURLkG8jGbJsp7w1fZyy",
+          "productId": "FOOD039",
+          "productName": "Bì cuốn",
+          "quantity": 1,
+          "unitPrice": 199000,
+          "selectedOptions": [],
+          "lineTotal": 199000
+        }
+      ],
+      "subtotal": 199000,
+      "discount": 0,
+      "voucherCode": null,
+      "total": 199000,
+      "paymentMethod": "cod",
+      "status": "placed",
+      "createdAt": "2026-12-10T05:45:41.168Z",
+      "id": "5wyxk-kW1E0"
+    },
+    {
+      "orderId": "ORD-1796881553550-5236",
+      "userId": 1,
+      "customer": {
+        "customerName": "Emily Johnson",
+        "phone": "+81 965-431-3024",
+        "address": "626 Main Street, Phoenix, Mississippi, 29112, United States",
+        "note": ""
+      },
+      "items": [
+        {
+          "itemId": "_gSZx0UxEzYHRoe1aZRVV",
+          "productId": "FOOD039",
+          "productName": "Bì cuốn",
+          "quantity": 8,
+          "unitPrice": 199000,
+          "selectedOptions": [],
+          "lineTotal": 1592000
+        }
+      ],
+      "subtotal": 1592000,
+      "discount": 0,
+      "voucherCode": null,
+      "total": 1592000,
+      "paymentMethod": "cod",
+      "status": "placed",
+      "createdAt": "2026-12-10T05:45:53.550Z",
+      "id": "th3-jbdjjaw"
+    },
+    {
+      "orderId": "ORD-1796881623492-2538",
+      "userId": 1,
+      "customer": {
+        "customerName": "Emily Johnson",
+        "phone": "+81 965-431-3024",
+        "address": "626 Main Street, Phoenix, Mississippi, 29112, United States",
+        "note": ""
+      },
+      "items": [
+        {
+          "itemId": "uBE0rXFjHWX1APMxNi4gi",
+          "productId": "FOOD038",
+          "productName": "Phở cuốn thịt bò",
+          "quantity": 7,
+          "unitPrice": 199000,
+          "selectedOptions": [],
+          "lineTotal": 1393000
+        }
+      ],
+      "subtotal": 1393000,
+      "discount": 0,
+      "voucherCode": null,
+      "total": 1393000,
+      "paymentMethod": "cod",
+      "status": "placed",
+      "createdAt": "2026-12-10T05:47:03.492Z",
+      "id": "aSuLDr5I1uo"
+    },
+    {
+      "orderId": "ORD-1796881831006-8348",
+      "userId": 1,
+      "customer": {
+        "customerName": "Emily Johnson",
+        "phone": "+81 965-431-3024",
+        "address": "626 Main Street, Phoenix, Mississippi, 29112, United States",
+        "note": ""
+      },
+      "items": [
+        {
+          "itemId": "2xDyUCIVTNC4LEqHUkdOO",
+          "productId": "FOOD038",
+          "productName": "Phở cuốn thịt bò",
+          "quantity": 6,
+          "unitPrice": 199000,
+          "selectedOptions": [],
+          "lineTotal": 1194000
+        }
+      ],
+      "subtotal": 1194000,
+      "discount": 50000,
+      "voucherCode": "LUCKY50",
+      "total": 1144000,
+      "paymentMethod": "cod",
+      "status": "placed",
+      "createdAt": "2026-12-10T05:50:31.006Z",
+      "id": "G711uVpXfXc"
+    },
+    {
+      "orderId": "ORD-1796881873380-5944",
+      "userId": 1,
+      "customer": {
+        "customerName": "Emily Johnson",
+        "phone": "+81 965-431-3024",
+        "address": "626 Main Street, Phoenix, Mississippi, 29112, United States",
+        "note": ""
+      },
+      "items": [
+        {
+          "itemId": "gSRTbH2i-4biuS3wVo0d4",
+          "productId": "FOOD038",
+          "productName": "Phở cuốn thịt bò",
+          "quantity": 17,
+          "unitPrice": 199000,
+          "selectedOptions": [],
+          "lineTotal": 3383000
+        }
+      ],
+      "subtotal": 3383000,
+      "discount": 0,
+      "voucherCode": null,
+      "total": 3383000,
+      "paymentMethod": "cod",
+      "status": "placed",
+      "createdAt": "2026-12-10T05:51:13.380Z",
+      "id": "IncNcCdo2Bg"
+    },
+    {
+      "orderId": "ORD-1796885127863-7085",
+      "userId": 1,
+      "customer": {
+        "customerName": "Emily Johnson",
+        "phone": "+81 965-431-3024",
+        "address": "626 Main Street, Phoenix, Mississippi, 29112, United States",
+        "note": ""
+      },
+      "items": [
+        {
+          "itemId": "HTQtw-U5UaLmtTBUOdVAc",
+          "productId": "FOOD038",
+          "productName": "Phở cuốn thịt bò",
+          "quantity": 6,
+          "unitPrice": 199000,
+          "selectedOptions": [],
+          "lineTotal": 1194000
+        }
+      ],
+      "subtotal": 1194000,
+      "discount": 0,
+      "voucherCode": null,
+      "total": 1194000,
+      "paymentMethod": "cod",
+      "status": "placed",
+      "createdAt": "2026-12-10T06:45:27.864Z",
+      "id": "x1OcnRsVm-Q"
+    },
+    {
+      "orderId": "ORD-1796885156148-9213",
+      "userId": 1,
+      "customer": {
+        "customerName": "Emily Johnson",
+        "phone": "+81 965-431-3024",
+        "address": "626 Main Street, Phoenix, Mississippi, 29112, United States",
+        "note": ""
+      },
+      "items": [
+        {
+          "itemId": "Nrnk0C4EdkDPEwbdfeVDI",
+          "productId": "FOOD039",
+          "productName": "Bì cuốn",
+          "quantity": 8,
+          "unitPrice": 199000,
+          "selectedOptions": [],
+          "lineTotal": 1592000
+        },
+        {
+          "itemId": "K1j4tjRoK2cDt-l9kxCPI",
+          "productId": "FOOD040",
+          "productName": "Chả cá cuốn bánh tráng",
+          "quantity": 1,
+          "unitPrice": 199000,
+          "selectedOptions": [],
+          "lineTotal": 199000
+        }
+      ],
+      "subtotal": 1791000,
+      "discount": 0,
+      "voucherCode": null,
+      "total": 1791000,
+      "paymentMethod": "cod",
+      "status": "placed",
+      "createdAt": "2026-12-10T06:45:56.148Z",
+      "id": "v12ut6nWaH0"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
 }

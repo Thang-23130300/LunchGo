@@ -1,4 +1,4 @@
-import { createBrowserRouter, createRoutesFromElements, Navigate, Route, useLocation, useOutletContext } from 'react-router'
+import { createBrowserRouter, createRoutesFromElements, Outlet, Route, useOutletContext } from 'react-router'
 import { RouterProvider } from 'react-router/dom'
 import { store } from '@/app/store'
 import CustomerLayout from '@/components/layouts/CustomerLayout'
@@ -25,10 +25,17 @@ async function accountCatalogLoader() {
   return selectIsAuthenticated(store.getState()) ? catalogLoader() : null
 }
 
-function AccountSectionRedirect({ to }: { to: string }) {
-  const { search, hash } = useLocation()
+/**
+ * Khi OrdersPage/FavoritesPage/OrderDetailPage render bên trong AccountLayout,
+ * outlet context là AccountContext ({ user, menuHref }).
+ * useMenuHref() trong các trang đó tự xử lý cả 2 dạng context — không cần wrapper.
+ *
+ * Tuy nhiên cần 1 layout trung gian để truyền đúng context string cho các trang
+ * con không dùng useMenuHref. Dùng AccountSectionOutlet để bridge.
+ */
+function AccountSectionOutlet() {
   const { menuHref } = useOutletContext<AccountContext>()
-  return <Navigate to={`${to}${search}${hash}`} replace state={{ fromMenu: menuHref }} />
+  return <Outlet context={menuHref} />
 }
 
 const router = createBrowserRouter(
@@ -46,8 +53,12 @@ const router = createBrowserRouter(
       <Route element={<RequireAuth />} loader={initializeAuthSession}>
         <Route path="account" element={<AccountLayout />}>
           <Route index element={<AccountProfilePage />} />
-          <Route path="orders" element={<AccountSectionRedirect to="/orders" />} />
-          <Route path="favorites" element={<AccountSectionRedirect to="/favorites" />} />
+          {/* AccountSectionOutlet bridge: chuyển AccountContext → string cho các trang con */}
+          <Route element={<AccountSectionOutlet />}>
+            <Route path="orders" element={<OrdersPage />} />
+            <Route path="orders/:orderId" element={<OrderDetailPage />} />
+            <Route path="favorites" element={<FavoritesPage />} loader={accountCatalogLoader} />
+          </Route>
         </Route>
         <Route path="orders" element={<OrdersPage />} />
         <Route path="orders/:orderId" element={<OrderDetailPage />} />

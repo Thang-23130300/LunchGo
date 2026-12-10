@@ -11,6 +11,9 @@ import { getAccountContact } from '@/features/account/accountProfile'
 import { buildLoginHref } from '@/features/auth/loginForm'
 import { createOrder } from '@/api'
 import { addOrder } from '@/features/orders/orderStorage'
+import { isUserBanned } from '@/features/reputation/reputationStorage'
+import { isCartItemTypesValid } from '@/features/reputation/reputationRules'
+import { getReputation } from '@/features/reputation/reputationStorage'
 import type { AppliedVoucher } from '@/models/voucher'
 import type { ConfirmedOrder, CustomerInfo, OrderDraftItem } from '@/features/checkout/orderTypes'
 import { generateOrderId } from '@/features/checkout/orderTypes'
@@ -516,6 +519,20 @@ function AccountCheckout() {
     if (Object.keys(formErrors).length > 0) {
       setInvalidAttempts((attempts) => attempts + 1)
       return
+    }
+
+    // Guard reputation: kiểm tra ngay trước khi submit (layer cuối)
+    if (currentUserId !== null) {
+      if (isUserBanned(currentUserId)) {
+        setSubmitError('Tài khoản của bạn đang bị tạm khóa mua hàng. Quyền mua hàng sẽ khôi phục vào đầu tháng tiếp theo.')
+        return
+      }
+      const rep = getReputation(currentUserId)
+      const cartProductIds = lines.map((l) => l.productId)
+      if (!isCartItemTypesValid(cartProductIds, rep.tier)) {
+        setSubmitError(`Hạng ${rep.tier === 'bronze' ? 'Đồng' : rep.tier === 'silver' ? 'Bạc' : 'Vàng'} chỉ được đặt tối đa ${rep.tier === 'bronze' ? 2 : rep.tier === 'silver' ? 4 : 6} loại món trong 1 đơn. Vui lòng quay lại giỏ hàng và bỏ bớt món.`)
+        return
+      }
     }
 
     const order: ConfirmedOrder = {

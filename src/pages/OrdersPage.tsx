@@ -1,6 +1,7 @@
-import { Link, useOutletContext } from 'react-router'
+import { Link, useLocation } from 'react-router'
 import { useAppSelector } from '@/app/hooks'
 import { usePageTitle } from '@/app/usePageTitle'
+import { useMenuHref } from '@/app/useMenuHref'
 import { selectCurrentUserId, selectIsAuthenticated } from '@/features/auth/authSlice'
 import { useOrders } from '@/features/orders/useOrders'
 import type { Order, OrderStatus } from '@/models'
@@ -38,7 +39,7 @@ function StatusBadge({ status }: { status: OrderStatus }) {
   )
 }
 
-function OrderCard({ order, menuHref }: { order: Order; menuHref: string }) {
+function OrderCard({ order, menuHref, baseUrl }: { order: Order; menuHref: string; baseUrl: string }) {
   return (
     <article className="order-card">
       <div className="order-card__header">
@@ -60,7 +61,7 @@ function OrderCard({ order, menuHref }: { order: Order; menuHref: string }) {
 
       <div className="order-card__footer">
         <span className="order-card__total">Tổng: {formatPrice(order.total)}</span>
-        <Link to={`/orders/${encodeURIComponent(order.orderId)}`} state={{ fromMenu: menuHref }} className="order-card__view-link">
+        <Link to={`${baseUrl}/${encodeURIComponent(order.orderId)}`} state={{ fromMenu: menuHref }} className="order-card__view-link">
           Xem chi tiết →
         </Link>
       </div>
@@ -69,7 +70,9 @@ function OrderCard({ order, menuHref }: { order: Order; menuHref: string }) {
 }
 
 function OrdersPage() {
-  const menuHref = useOutletContext<string>()
+  const menuHref = useMenuHref()
+  const { pathname } = useLocation()
+  const baseUrl = pathname.startsWith('/account') ? '/account/orders' : '/orders'
   usePageTitle('Lịch sử mua hàng')
   const isAuthenticated = useAppSelector(selectIsAuthenticated)
   const userId = useAppSelector(selectCurrentUserId)
@@ -128,7 +131,7 @@ function OrdersPage() {
       ) : (
         <div>
           {orders.map((order) => (
-            <OrderCard key={order.orderId} order={order} menuHref={menuHref} />
+            <OrderCard key={order.orderId} order={order} menuHref={menuHref} baseUrl={baseUrl} />
           ))}
         </div>
       )}

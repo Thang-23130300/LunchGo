@@ -13,7 +13,7 @@ function AccountLayout() {
   const user = useAppSelector(selectCurrentUser)
   const dispatch = useAppDispatch()
   const menuHref = useOutletContext<string>()
-  const isOrders = useMatch('/account/orders') !== null
+  const isOrders = useMatch('/account/orders/*') !== null
   const isFavorites = useMatch('/account/favorites') !== null
   const title = isOrders ? 'Đơn hàng của tôi' : isFavorites ? 'Món yêu thích' : 'Tài khoản của tôi'
   usePageTitle(title)
