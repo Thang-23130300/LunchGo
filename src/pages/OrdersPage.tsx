@@ -4,7 +4,10 @@ import { usePageTitle } from '@/app/usePageTitle'
 import { useMenuHref } from '@/app/useMenuHref'
 import { selectCurrentUserId, selectIsAuthenticated } from '@/features/auth/authSlice'
 import { useOrders } from '@/features/orders/useOrders'
-import type { Order, OrderStatus } from '@/models'
+import { getOrderFulfillmentType } from '@/features/orders/orderValidation'
+import { formatPickupCode } from '@/features/orders/pickupCode'
+import { usePickupSlots, formatSlotRange } from '@/features/pickup/usePickupSlots'
+import type { Order, OrderStatus, PickupSlot } from '@/models'
 import Breadcrumb from '@/components/Breadcrumb'
 import '@/styles/orders.scss'
 
@@ -39,7 +42,27 @@ function StatusBadge({ status }: { status: OrderStatus }) {
   )
 }
 
-function OrderCard({ order, menuHref, baseUrl }: { order: Order; menuHref: string; baseUrl: string }) {
+function OrderCard({
+  order,
+  menuHref,
+  baseUrl,
+  slots,
+}: {
+  order: Order
+  menuHref: string
+  baseUrl: string
+  slots: PickupSlot[]
+}) {
+  const fulfillmentType = getOrderFulfillmentType(order)
+  const isPickup = fulfillmentType === 'pickup'
+  const isDelivery = fulfillmentType === 'delivery'
+  const isCancelled = order.status === 'cancelled'
+
+  const pickupCode = isPickup && !isCancelled ? formatPickupCode(order.orderId) : null
+  const slotLabel = isPickup ? formatSlotRange(slots, order.pickupSlotId) : null
+  const amountDue =
+    isPickup && order.paymentStatus === 'unpaid' && !isCancelled ? order.total : null
+
   return (
     <article className="order-card">
       <div className="order-card__header">
@@ -47,8 +70,34 @@ function OrderCard({ order, menuHref, baseUrl }: { order: Order; menuHref: strin
           <div className="order-card__id">{order.orderId}</div>
           <div className="order-card__date">{formatDate(order.createdAt)}</div>
         </div>
-        <StatusBadge status={order.status} />
+        <div className="order-card__header-right">
+          {isPickup && <span className="order-card__fulfillment order-card__fulfillment--pickup">🏪 Click &amp; Collect</span>}
+          {isDelivery && <span className="order-card__fulfillment order-card__fulfillment--delivery">🚚 Giao hàng</span>}
+          <StatusBadge status={order.status} />
+        </div>
       </div>
+
+      {/* Thông tin nhận hàng theo loại đơn */}
+      {isPickup && (
+        <div className="order-card__fulfillment-info">
+          {order.pickupDate && (
+            <span>
+              📅 Ngày nhận: <strong>{order.pickupDate}</strong>
+            </span>
+          )}
+          {slotLabel && <span> • Giờ nhận: <strong>{slotLabel}</strong></span>}
+          {pickupCode && (
+            <span className="order-card__pickup-code-wrap">
+              {' '}• Mã nhận: <strong className="order-card__pickup-code">{pickupCode}</strong>
+            </span>
+          )}
+        </div>
+      )}
+      {isDelivery && order.customer.address && (
+        <div className="order-card__fulfillment-info">
+          <span>📍 {order.customer.address}</span>
+        </div>
+      )}
 
       <div className="order-card__items">
         {order.items.map((item) => (
@@ -60,7 +109,14 @@ function OrderCard({ order, menuHref, baseUrl }: { order: Order; menuHref: strin
       </div>
 
       <div className="order-card__footer">
-        <span className="order-card__total">Tổng: {formatPrice(order.total)}</span>
+        <span className="order-card__total">
+          Tổng: {formatPrice(order.total)}
+          {amountDue !== null && (
+            <em className="order-card__amount-due">
+              {' '}— cần trả tại quầy: {formatPrice(amountDue)}
+            </em>
+          )}
+        </span>
         <Link to={`${baseUrl}/${encodeURIComponent(order.orderId)}`} state={{ fromMenu: menuHref }} className="order-card__view-link">
           Xem chi tiết →
         </Link>
@@ -77,7 +133,8 @@ function OrdersPage() {
   const isAuthenticated = useAppSelector(selectIsAuthenticated)
   const userId = useAppSelector(selectCurrentUserId)
 
-  const orders = useOrders(isAuthenticated ? userId : null)
+  const { orders, apiError } = useOrders(isAuthenticated ? userId : null)
+  const { slots } = usePickupSlots()
 
   if (!isAuthenticated || !userId) {
     return (
@@ -114,6 +171,8 @@ function OrdersPage() {
         <h1>Lịch sử mua hàng</h1>
       </div>
 
+      {apiError && <p className="orders-page__api-note" role="status">{apiError}</p>}
+
       {orders.length === 0 ? (
         <div className="orders-empty">
           <div className="orders-empty__icon" aria-hidden="true">
@@ -131,7 +190,7 @@ function OrdersPage() {
       ) : (
         <div>
           {orders.map((order) => (
-            <OrderCard key={order.orderId} order={order} menuHref={menuHref} baseUrl={baseUrl} />
+            <OrderCard key={order.orderId} order={order} menuHref={menuHref} baseUrl={baseUrl} slots={slots} />
           ))}
         </div>
       )}
