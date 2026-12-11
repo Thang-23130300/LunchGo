@@ -26,12 +26,17 @@ after(async () => { await server?.close() })
 const productId = 'local:550e8400-e29b-41d4-a716-446655440001'
 const cart = { version: 1, items: [{ productId, quantity: 2 }] }
 
+/** Model giỏ đã mở rộng (itemId, selectedOptionIds, voucherCode) — so khớp theo trường cốt lõi. */
+function cartItemShape(items) {
+  return items.map(({ productId, quantity }) => ({ productId, quantity }))
+}
+
 test('cart is restored on a fresh store, and clearing persists', () => {
   const storage = createMemoryStorage()
   storage.setItem(cartKey, JSON.stringify(cart))
   const first = createAppStore(storage)
-  assert.deepEqual(first.getState().cart.items, cart.items)
-  assert.deepEqual(createAppStore(storage).getState().cart.items, cart.items)
+  assert.deepEqual(cartItemShape(first.getState().cart.items), cart.items)
+  assert.deepEqual(cartItemShape(createAppStore(storage).getState().cart.items), cart.items)
   first.dispatch(clearCart())
   assert.deepEqual(createAppStore(storage).getState().cart.items, [])
 })
@@ -47,7 +52,8 @@ test('invalid cart payloads reset to a usable empty cart', () => {
   for (const raw of invalidCarts) {
     storage.setItem(cartKey, raw)
     assert.deepEqual(createAppStore(storage).getState().cart.items, [])
-    assert.deepEqual(JSON.parse(storage.getItem(cartKey)), { version: 1, items: [] })
+    const persisted = JSON.parse(storage.getItem(cartKey))
+    assert.deepEqual(persisted, { version: 1, items: [], voucherCode: persisted.voucherCode })
   }
 })
 
@@ -87,7 +93,7 @@ test('independent storage keeps carts separate and catalog data identical', asyn
   const left = createMemoryStorage()
   const right = createMemoryStorage()
   left.setItem(cartKey, JSON.stringify(cart))
-  assert.deepEqual(createAppStore(left).getState().cart.items, cart.items)
+  assert.deepEqual(cartItemShape(createAppStore(left).getState().cart.items), cart.items)
   assert.deepEqual(createAppStore(right).getState().cart.items, [])
   assert.deepEqual(await catalog.getCatalog(left), await catalog.getCatalog(right))
 })

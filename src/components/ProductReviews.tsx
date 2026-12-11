@@ -39,7 +39,7 @@ function AccountProductReviews({
   const authLoading = useAppSelector(selectAuthLoading)
   const location = useLocation()
   const menuHref = useOutletContext<string>()
-  const orders = useOrders(isAuthenticated ? user?.id ?? null : null)
+  const { orders } = useOrders(isAuthenticated ? user?.id ?? null : null)
   const sectionRef = useRef<HTMLElement>(null)
   useEffect(() => {
     if (location.hash === '#reviews') sectionRef.current?.scrollIntoView({ block: 'start' })

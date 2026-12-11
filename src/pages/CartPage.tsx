@@ -7,6 +7,9 @@ import DishImage from '@/components/DishImage'
 import { applyVoucher, clearCart, decreaseQuantity, increaseQuantity, removeFromCart, removeVoucher } from '@/features/cart/cartSlice'
 import { selectCartSummary } from '@/features/cart/cartSummary'
 import { selectCatalog } from '@/features/catalog/catalogSlice'
+import { selectCurrentUserId, selectIsAuthenticated } from '@/features/auth/authSlice'
+import { useReputation } from '@/features/reputation/useReputation'
+import { isCartItemTypesValid } from '@/features/reputation/reputationRules'
 import '@/styles/cart.scss'
 
 const cartBreadcrumb = [{ label: 'Giỏ hàng' }]
@@ -23,6 +26,17 @@ function CartPage() {
   const { status } = useAppSelector(selectCatalog)
   const { state: revalidationState, revalidate } = useRevalidator()
   const menuHref = useOutletContext<string>()
+
+  // ── Reputation checks ───────────────────────────────────────────────────────
+  const isAuthenticated = useAppSelector(selectIsAuthenticated)
+  const userId = useAppSelector(selectCurrentUserId)
+  const { banned, tier, maxItemTypes } = useReputation(isAuthenticated ? userId : null)
+
+  // Danh sách productId trong giỏ (mỗi dòng 1 phần tử)
+  const cartProductIds = lines.map((l) => l.productId)
+  const uniqueItemTypes = new Set(cartProductIds).size
+  const itemTypesExceeded = isAuthenticated && !isCartItemTypesValid(cartProductIds, tier)
+  const canProceed = canCheckout && !banned && !itemTypesExceeded
   const clearDialog = useRef<HTMLDialogElement>(null)
   const cancelButton = useRef<HTMLButtonElement>(null)
   const emptyHeading = useRef<HTMLHeadingElement>(null)
@@ -234,7 +248,25 @@ function CartPage() {
                 )}
               </div>
 
-              {canCheckout && (
+              {/* Cảnh báo reputation */}
+              {isAuthenticated && banned && (
+                <div className="cart-page__warning cart-page__warning--banned" role="alert">
+                  <strong>⛔ Tài khoản bị tạm khóa mua hàng</strong>
+                  <p>Do không nhận hàng khi đang ở hạng Đồng. Quyền mua hàng khôi phục đầu tháng sau.</p>
+                </div>
+              )}
+              {isAuthenticated && !banned && itemTypesExceeded && (
+                <div className="cart-page__warning" role="alert">
+                  <strong>⚠ Vượt giới hạn loại món</strong>
+                  <p>
+                    Hạng {tier === 'bronze' ? 'Đồng' : tier === 'silver' ? 'Bạc' : 'Vàng'} chỉ được đặt tối đa{' '}
+                    <strong>{maxItemTypes} loại món</strong> trong 1 đơn. Hiện tại bạn đang có{' '}
+                    <strong>{uniqueItemTypes} loại</strong>. Hãy bỏ bớt món để tiếp tục.
+                  </p>
+                </div>
+              )}
+
+              {canProceed && (
                 <Link to="/checkout" state={{ fromMenu: menuHref }} className="site-button site-button--primary">
                   Tiến hành thanh toán
                 </Link>
@@ -242,16 +274,18 @@ function CartPage() {
             </aside>
           </div>
 
-          {canCheckout ? (
+          {canProceed ? (
             <div className="page-note">
               <strong>Giỏ hàng được lưu lại</strong>
               <p>Các món vẫn có trong giỏ khi bạn tải lại trang.</p>
             </div>
           ) : (
-            <div className="cart-page__warning" role="alert">
-              <strong>Không thể thanh toán khi còn món không khả dụng.</strong>
-              <p>Hãy xóa món không khả dụng để tiếp tục.</p>
-            </div>
+            !banned && !itemTypesExceeded && (
+              <div className="cart-page__warning" role="alert">
+                <strong>Không thể thanh toán khi còn món không khả dụng.</strong>
+                <p>Hãy xóa món không khả dụng để tiếp tục.</p>
+              </div>
+            )
           )}
 
           <dialog

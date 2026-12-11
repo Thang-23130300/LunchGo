@@ -58,6 +58,13 @@
 
     p { margin: 4px 0 0; }
     button { margin-top: 12px; }
+
+    &--banned {
+      border-color: #f04438;
+      background: #fff1f0;
+      border-left: 4px solid #f04438;
+      strong { font-size: 15px; display: block; margin-bottom: 4px; }
+    }
   }
 
   &__dialog {

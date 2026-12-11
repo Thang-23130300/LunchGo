@@ -3,6 +3,8 @@ import { Link, useOutletContext } from 'react-router'
 import { useAppDispatch, useAppSelector } from '@/app/hooks'
 import { fetchUserProfile, selectProfileError, selectProfileStatus } from '@/features/auth/authSlice'
 import { getAccountContact, saveProfileExtras, validateProfileExtras, type ProfileFieldErrors } from '@/features/account/accountProfile'
+import { useReputation } from '@/features/reputation/useReputation'
+import type { ReputationTier, ReputationEvent } from '@/models/reputation'
 import type { AccountContext } from '@/components/layouts/AccountLayout'
 import type { UserProfile } from '@/models/auth'
 
@@ -13,6 +15,135 @@ function AccountAvatar({ user }: { user: UserProfile }) {
     ? <img className="account-avatar" src={user.image} alt="" width="64" height="64" onError={() => setFailedSource(user.image)} />
     : <span className="account-avatar account-avatar--fallback" aria-hidden="true">{initials}</span>
 }
+
+// ── Reputation helpers ────────────────────────────────────────────────────────
+
+const TIER_LABEL: Record<ReputationTier, string> = {
+  bronze: 'Đồng',
+  silver: 'Bạc',
+  gold: 'Vàng',
+  diamond: 'Kim cương',
+}
+
+const TIER_ICON: Record<ReputationTier, string> = {
+  bronze: '🥉',
+  silver: '🥈',
+  gold: '🥇',
+  diamond: '💎',
+}
+
+const EVENT_LABEL: Record<ReputationEvent['type'], string> = {
+  order_completed: 'Đơn hoàn tất',
+  order_cancelled: 'Hủy đơn',
+  no_pickup: 'Không nhận món',
+  repeat_violation: 'Tái vi phạm',
+}
+
+function formatDate(iso: string): string {
+  return new Date(iso).toLocaleDateString('vi-VN', {
+    day: '2-digit', month: '2-digit', year: 'numeric',
+  })
+}
+
+/** Section điểm uy tín — hiển thị điểm, hạng và lịch sử cộng/trừ. */
+function ReputationSection({ userId }: { userId: number }) {
+  const rep = useReputation(userId)
+
+  const score = rep.score
+  const tier = rep.tier
+  const events = rep.record?.events ?? []
+  const banned = rep.banned
+
+  const scorePercent = Math.round((score / 100) * 100)
+
+  return (
+    <section className="account-card account-reputation" aria-labelledby="reputation-title">
+      <h2 id="reputation-title">Điểm uy tín</h2>
+
+      {/* Cảnh báo bị cấm */}
+      {banned && (
+        <div className="reputation-banned-notice" role="alert">
+          <strong>⛔ Tài khoản bị tạm khóa mua hàng</strong>
+          <p>Do không nhận hàng khi đang ở hạng Đồng. Quyền mua hàng sẽ được khôi phục vào đầu tháng tiếp theo.</p>
+        </div>
+      )}
+
+      {/* Điểm + hạng */}
+      <div className="reputation-summary">
+        <div className="reputation-score-block">
+          <span className="reputation-score">{score}</span>
+          <span className="reputation-score-max">/100</span>
+        </div>
+        <div className={`reputation-tier-badge reputation-tier-badge--${tier}`}>
+          <span aria-hidden="true">{TIER_ICON[tier]}</span>
+          {TIER_LABEL[tier]}
+        </div>
+      </div>
+
+      {/* Thanh tiến trình */}
+      <div className="reputation-bar" role="progressbar" aria-valuenow={score} aria-valuemin={0} aria-valuemax={100} aria-label={`Điểm uy tín: ${score}/100`}>
+        <div className="reputation-bar__fill" style={{ width: `${scorePercent}%` }} />
+      </div>
+
+      {/* Phân loại ngưỡng */}
+      <div className="reputation-tiers-hint">
+        <span>0 Đồng</span>
+        <span>40 Bạc</span>
+        <span>60 Vàng</span>
+        <span>80 Kim cương</span>
+      </div>
+
+      {/* Giới hạn theo hạng */}
+      <div className="reputation-limits">
+        <h3>Quyền đặt hàng theo hạng</h3>
+        <ul className="reputation-limits__list">
+          {([
+            { t: 'bronze' as const, label: '🥉 Đồng (0–39)', limit: '2 loại món/đơn' },
+            { t: 'silver' as const, label: '🥈 Bạc (40–59)', limit: '4 loại món/đơn' },
+            { t: 'gold' as const, label: '🥇 Vàng (60–79)', limit: '6 loại món/đơn' },
+            { t: 'diamond' as const, label: '💎 Kim cương (80–100)', limit: 'Không giới hạn' },
+          ] as const).map(({ t, label, limit }) => (
+            <li key={t} className={`reputation-limits__item${tier === t ? ' reputation-limits__item--active' : ''}`}>
+              <span>{label}</span>
+              <span>{limit}</span>
+            </li>
+          ))}
+        </ul>
+        <p className="reputation-limits__note">
+          Hạng Đồng: 1 lần không nhận món → tài khoản bị khóa mua đến đầu tháng sau.
+        </p>
+      </div>
+
+      {/* Lịch sử */}
+      <div className="reputation-history-section">
+        <h3>Lịch sử điểm</h3>
+        {events.length === 0 ? (
+          <p className="reputation-history-empty">Chưa có thay đổi điểm nào.</p>
+        ) : (
+          <ul className="reputation-history">
+            {events.map((e, i) => (
+              <li key={`${e.orderId}-${i}`} className={`reputation-history__item reputation-history__item--${e.delta > 0 ? 'positive' : 'negative'}`}>
+                <div className="reputation-history__meta">
+                  <span className="reputation-history__type">{EVENT_LABEL[e.type]}</span>
+                  <span className="reputation-history__date">{formatDate(e.appliedAt)}</span>
+                </div>
+                <div className="reputation-history__right">
+                  <span className="reputation-history__order">#{e.orderId}</span>
+                  <span className="reputation-history__delta">
+                    {e.delta > 0 ? `+${e.delta}` : e.delta}
+                  </span>
+                </div>
+                {e.note && <p className="reputation-history__note">{e.note}</p>}
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
+    </section>
+  )
+}
+
+// ── Profile ───────────────────────────────────────────────────────────────────
 
 function ProfileDetails({ user, menuHref }: AccountContext) {
   const [saved, setSaved] = useState(() => getAccountContact(user))
@@ -81,6 +212,7 @@ function ProfileDetails({ user, menuHref }: AccountContext) {
         <Link className="site-button" to="/account/orders" state={{ fromMenu: menuHref }}>Xem đơn hàng</Link>
         <Link className="site-button" to="/account/favorites" state={{ fromMenu: menuHref }}>Xem món yêu thích</Link>
       </div>
+      <ReputationSection userId={user.id} />
     </>
   )
 }

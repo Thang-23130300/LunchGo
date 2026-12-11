@@ -1,10 +1,16 @@
 import { useCallback, useRef, useState } from 'react'
-import { Link, useOutletContext, useParams } from 'react-router'
+import { Link, useLocation, useParams } from 'react-router'
 import { useAppSelector } from '@/app/hooks'
 import { usePageTitle } from '@/app/usePageTitle'
+import { useMenuHref } from '@/app/useMenuHref'
 import { selectCurrentUserId } from '@/features/auth/authSlice'
 import { updateOrderStatus } from '@/features/orders/orderStorage'
+import { getOrderByOrderId, updateOrderStatus as apiUpdateOrderStatus } from '@/api'
+import { getOrderFulfillmentType } from '@/features/orders/orderValidation'
 import { useOrders } from '@/features/orders/useOrders'
+import { formatPickupCode } from '@/features/orders/pickupCode'
+import { usePickupSlots, formatSlotRange } from '@/features/pickup/usePickupSlots'
+import { applyReputationEvent } from '@/features/reputation/reputationStorage'
 import type { OrderStatus } from '@/models'
 import Breadcrumb from '@/components/Breadcrumb'
 import '@/styles/orders.scss'
@@ -45,7 +51,7 @@ type ConfirmDialogProps = {
   title: string
   description: string
   confirmLabel: string
-  confirmVariant: 'complete' | 'cancel'
+  confirmVariant: 'cancel'
   onConfirm: () => void
 }
 
@@ -94,38 +100,78 @@ function OrderDetailPage() {
 }
 
 function OrderDetails({ orderId, currentUserId }: { orderId: string | undefined; currentUserId: number | null }) {
-  const menuHref = useOutletContext<string>()
+  const menuHref = useMenuHref()
+  const { pathname } = useLocation()
+  const ordersBaseUrl = pathname.startsWith('/account') ? '/account/orders' : '/orders'
+  const ordersListUrl = ordersBaseUrl
 
-  const orders = useOrders(currentUserId)
+  const { orders } = useOrders(currentUserId)
+  const { slots } = usePickupSlots()
   const order = orders.find((saved) => saved.orderId === orderId) ?? null
 
   usePageTitle(order ? `Đơn hàng ${order.orderId}` : 'Chi tiết đơn hàng')
 
-  const completeDialogRef = useRef<HTMLDialogElement>(null)
   const cancelDialogRef = useRef<HTMLDialogElement>(null)
   const [updating, setUpdating] = useState(false)
   const [updateError, setUpdateError] = useState('')
 
-  const handleUpdateStatus = useCallback(
-    (newStatus: OrderStatus) => {
-      if (!orderId || updating) return
-      setUpdating(true)
-      const updated = updateOrderStatus(orderId, currentUserId, newStatus)
-      setUpdateError(updated ? '' : 'Không thể cập nhật đơn hàng. Vui lòng tải lại hoặc kiểm tra quyền lưu dữ liệu của trình duyệt.')
-      setUpdating(false)
-    },
-    [orderId, currentUserId, updating]
-  )
+  /**
+   * Hủy đơn: cập nhật API trước (giải phóng số phần đã đặt trong khung giờ),
+   * sau đó cập nhật LocalStorage và trừ điểm uy tín.
+   * Đơn demo (chỉ có local) bỏ qua bước API.
+   */
+  const handleCancel = useCallback(async () => {
+    if (!orderId || updating) return
+    setUpdating(true)
+
+    const targetOrder = orders.find((o) => o.orderId === orderId)
+
+    let apiCancelled = false
+    let apiErrorText = ''
+
+    // 1) Đồng bộ API cho đơn thật (không phải demo).
+    if (currentUserId !== null && !targetOrder?.demoSeed) {
+      try {
+        const apiOrder = await getOrderByOrderId(orderId)
+        if (apiOrder && apiOrder.userId === currentUserId) {
+          const patched = await apiUpdateOrderStatus(orderId, 'cancelled')
+          apiCancelled = patched.status === 'cancelled'
+        }
+      } catch (error) {
+        // API lỗi/không chạy: vẫn cho hủy local, ghi chú để hiển thị.
+        apiErrorText = 'Máy chủ không phản hồi; trạng thái chỉ cập nhật trên máy này.'
+      }
+    }
+
+    // 2) Cập nhật LocalStorage (nguồn hiển thị + đơn demo).
+    const updated = updateOrderStatus(orderId, currentUserId, 'cancelled')
+
+    if (updated || apiCancelled) {
+      setUpdateError(apiErrorText)
+      // 3) Áp dụng điểm hủy đơn — guard trùng lặp nằm trong applyReputationEvent.
+      if (currentUserId !== null && targetOrder) {
+        applyReputationEvent(currentUserId, {
+          type: 'order_cancelled',
+          orderId,
+          orderTotal: targetOrder.total,
+        })
+      }
+    } else {
+      setUpdateError('Không thể hủy đơn hàng. Vui lòng tải lại trang hoặc kiểm tra quyền lưu dữ liệu của trình duyệt.')
+    }
+
+    setUpdating(false)
+  }, [orderId, currentUserId, updating, orders])
 
   // ── Không tìm thấy đơn ──────────────────────────────────────────────────────
   if (!order) {
     return (
       <section className="orders-page">
-        <Breadcrumb items={[{ label: 'Lịch sử mua hàng', to: '/orders' }, { label: 'Chi tiết đơn hàng' }]} />
+        <Breadcrumb items={[{ label: 'Lịch sử mua hàng', to: ordersListUrl }, { label: 'Chi tiết đơn hàng' }]} />
         <div className="order-detail__not-found">
           <h1>Không tìm thấy đơn hàng</h1>
           <p>Mã đơn không tồn tại hoặc không thuộc tài khoản đang đăng nhập.</p>
-          <Link to="/orders" state={{ fromMenu: menuHref }} className="site-button site-button--primary" style={{ marginTop: 8 }}>
+          <Link to={ordersListUrl} state={{ fromMenu: menuHref }} className="site-button site-button--primary" style={{ marginTop: 8 }}>
             Về lịch sử mua hàng
           </Link>
         </div>
@@ -137,11 +183,11 @@ function OrderDetails({ orderId, currentUserId }: { orderId: string | undefined;
   if (order.userId !== currentUserId) {
     return (
       <section className="orders-page">
-        <Breadcrumb items={[{ label: 'Lịch sử mua hàng', to: '/orders' }, { label: 'Chi tiết đơn hàng' }]} />
+        <Breadcrumb items={[{ label: 'Lịch sử mua hàng', to: ordersListUrl }, { label: 'Chi tiết đơn hàng' }]} />
         <div className="order-detail__not-found">
           <h1>Không có quyền xem đơn hàng này</h1>
           <p>Đơn hàng không thuộc tài khoản đang đăng nhập.</p>
-          <Link to="/orders" state={{ fromMenu: menuHref }} className="site-button site-button--primary" style={{ marginTop: 8 }}>
+          <Link to={ordersListUrl} state={{ fromMenu: menuHref }} className="site-button site-button--primary" style={{ marginTop: 8 }}>
             Về lịch sử mua hàng
           </Link>
         </div>
@@ -153,11 +199,37 @@ function OrderDetails({ orderId, currentUserId }: { orderId: string | undefined;
   const isCompleted = order.status === 'completed'
   const isCancelled = order.status === 'cancelled'
 
+  const fulfillmentType = getOrderFulfillmentType(order)
+  const isPickup = fulfillmentType === 'pickup'
+  const isDelivery = fulfillmentType === 'delivery'
+
+  // Mã nhận món — chỉ dùng cho đơn Pickup chưa hủy.
+  const pickupCode = isPickup && !isCancelled ? formatPickupCode(order.orderId) : null
+
+  // Nhãn khung giờ: ưu tiên từ API (slots), fallback về slotId.
+  const slotLabel = isPickup ? formatSlotRange(slots, order.pickupSlotId) : null
+
+  // Số tiền cần thanh toán tại quầy: chỉ áp dụng đơn Pickup chưa thanh toán.
+  const amountDue =
+    isPickup && order.paymentStatus === 'unpaid' && !isCancelled
+      ? order.total
+      : null
+
+  const paymentMethodLabel =
+    order.paymentMethod === 'cod' ? 'COD (thanh toán khi nhận)' :
+    order.paymentMethod === 'pay_at_counter' || order.paymentMethod === 'counter' ? 'Thanh toán tại quầy' :
+    order.paymentMethod
+
+  const paymentStatusLabel =
+    order.paymentStatus === 'paid' ? 'Đã thanh toán' :
+    order.paymentStatus === 'unpaid' ? 'Chưa thanh toán' :
+    null
+
   return (
     <section className="orders-page">
       <Breadcrumb
         items={[
-          { label: 'Lịch sử mua hàng', to: '/orders' },
+          { label: 'Lịch sử mua hàng', to: ordersListUrl },
           { label: order.orderId },
         ]}
       />
@@ -169,9 +241,11 @@ function OrderDetails({ orderId, currentUserId }: { orderId: string | undefined;
       <div className="order-detail__layout">
         {/* Cột trái: thông tin đơn */}
         <div>
-          {/* Thông tin người nhận */}
+          {/* Thẻ thông tin nhận hàng */}
           <div className="order-detail__card">
-            <h2 className="order-detail__card-title">Thông tin giao hàng</h2>
+            <h2 className="order-detail__card-title">
+              {isPickup ? '🏪 Thông tin Click & Collect' : isDelivery ? '🚚 Thông tin giao hàng' : 'Thông tin đơn hàng'}
+            </h2>
             <div className="order-detail__divider" />
             <dl>
               <div className="order-detail__info-row">
@@ -182,28 +256,102 @@ function OrderDetails({ orderId, currentUserId }: { orderId: string | undefined;
                 <dt>Ngày đặt</dt>
                 <dd>{formatDate(order.createdAt)}</dd>
               </div>
+
+              {/* Pickup-specific */}
+              {isPickup && (
+                <>
+                  {order.pickupDate && (
+                    <div className="order-detail__info-row">
+                      <dt>Ngày nhận</dt>
+                      <dd>{order.pickupDate}</dd>
+                    </div>
+                  )}
+                  {slotLabel && (
+                    <div className="order-detail__info-row">
+                      <dt>Khung giờ nhận</dt>
+                      <dd>{slotLabel}</dd>
+                    </div>
+                  )}
+                  {pickupCode && (
+                    <div className="order-detail__info-row order-detail__info-row--highlight">
+                      <dt>Mã nhận món</dt>
+                      <dd>
+                        <span className="order-detail__pickup-code" aria-label={`Mã nhận món: ${pickupCode}`}>
+                          {pickupCode}
+                        </span>
+                        <span className="order-detail__pickup-code-hint">Trình mã này tại quầy để nhận món</span>
+                      </dd>
+                    </div>
+                  )}
+                  {amountDue !== null && (
+                    <div className="order-detail__info-row order-detail__info-row--amount-due">
+                      <dt>Cần thanh toán tại quầy</dt>
+                      <dd className="order-detail__amount-due">{formatPrice(amountDue)}</dd>
+                    </div>
+                  )}
+                  <div className="order-detail__info-row">
+                    <dt>Quầy nhận</dt>
+                    <dd>Quầy LunchGo</dd>
+                  </div>
+                  <div className="order-detail__info-row">
+                    <dt>Tên khách</dt>
+                    <dd>{order.customer.customerName}</dd>
+                  </div>
+                  <div className="order-detail__info-row">
+                    <dt>Điện thoại</dt>
+                    <dd>{order.customer.phone}</dd>
+                  </div>
+                </>
+              )}
+
+              {/* Delivery-specific / legacy COD */}
+              {(isDelivery || !isPickup) && (
+                <>
+                  <div className="order-detail__info-row">
+                    <dt>Họ và tên</dt>
+                    <dd>{order.customer.customerName}</dd>
+                  </div>
+                  <div className="order-detail__info-row">
+                    <dt>Điện thoại</dt>
+                    <dd>{order.customer.phone}</dd>
+                  </div>
+                  {order.customer.address && (
+                    <div className="order-detail__info-row">
+                      <dt>Địa chỉ</dt>
+                      <dd>{order.customer.address}</dd>
+                    </div>
+                  )}
+                  {order.customer.note && (
+                    <div className="order-detail__info-row">
+                      <dt>Ghi chú</dt>
+                      <dd>{order.customer.note}</dd>
+                    </div>
+                  )}
+                  {isDelivery && order.estimatedDelivery && (
+                    <div className="order-detail__info-row">
+                      <dt>Thời gian dự kiến</dt>
+                      <dd>
+                        {formatDate(order.estimatedDelivery.earliestAt)}
+                        {' – '}
+                        {formatDate(order.estimatedDelivery.latestAt)}
+                      </dd>
+                    </div>
+                  )}
+                </>
+              )}
+
               <div className="order-detail__info-row">
-                <dt>Họ và tên</dt>
-                <dd>{order.customer.customerName}</dd>
+                <dt>Phương thức thanh toán</dt>
+                <dd>{paymentMethodLabel}</dd>
               </div>
-              <div className="order-detail__info-row">
-                <dt>Điện thoại</dt>
-                <dd>{order.customer.phone}</dd>
-              </div>
-              <div className="order-detail__info-row">
-                <dt>Địa chỉ</dt>
-                <dd>{order.customer.address}</dd>
-              </div>
-              {order.customer.note && (
+              {paymentStatusLabel && (
                 <div className="order-detail__info-row">
-                  <dt>Ghi chú</dt>
-                  <dd>{order.customer.note}</dd>
+                  <dt>Trạng thái thanh toán</dt>
+                  <dd className={`order-detail__payment-status order-detail__payment-status--${order.paymentStatus}`}>
+                    {paymentStatusLabel}
+                  </dd>
                 </div>
               )}
-              <div className="order-detail__info-row">
-                <dt>Thanh toán</dt>
-                <dd>COD (demo)</dd>
-              </div>
             </dl>
           </div>
 
@@ -253,9 +401,17 @@ function OrderDetails({ orderId, currentUserId }: { orderId: string | undefined;
               <span>Tổng cộng</span>
               <strong>{formatPrice(order.total)}</strong>
             </div>
+
+            {/* Nhắc số tiền cần thanh toán (lặp lại nhẹ bên dưới danh sách) */}
+            {amountDue !== null && (
+              <div className="order-detail__due-summary">
+                <span>💳 Thanh toán tại quầy</span>
+                <strong className="order-detail__amount-due">{formatPrice(amountDue)}</strong>
+              </div>
+            )}
           </div>
 
-          <Link to="/orders" state={{ fromMenu: menuHref }} className="order-detail__back">
+          <Link to={ordersListUrl} state={{ fromMenu: menuHref }} className="order-detail__back">
             ← Quay về lịch sử mua hàng
           </Link>
         </div>
@@ -265,12 +421,10 @@ function OrderDetails({ orderId, currentUserId }: { orderId: string | undefined;
           <div className="order-detail__status-card">
             <h2 className="order-detail__status-title">Trạng thái đơn hàng</h2>
             <StatusBadge status={order.status} />
-            {updateError && <p role="alert">{updateError}</p>}
+            {updateError && <p className="order-detail__error" role="alert">{updateError}</p>}
 
             <div className="order-detail__status-time">
-              {isPlaced && (
-                <p>Đặt lúc: {formatDate(order.createdAt)}</p>
-              )}
+              {isPlaced && <p>Đặt lúc: {formatDate(order.createdAt)}</p>}
               {isCompleted && order.completedAt && (
                 <p>Hoàn tất lúc: {formatDate(order.completedAt)}</p>
               )}
@@ -279,16 +433,9 @@ function OrderDetails({ orderId, currentUserId }: { orderId: string | undefined;
               )}
             </div>
 
+            {/* Nút hành động: CHỈ cho phép hủy đơn — không tự xác nhận nhận món */}
             {isPlaced && (
               <div className="order-detail__actions">
-                <button
-                  type="button"
-                  className="order-detail__action-btn order-detail__action-btn--complete"
-                  disabled={updating}
-                  onClick={() => completeDialogRef.current?.showModal()}
-                >
-                  Xác nhận đã nhận món (demo)
-                </button>
                 <button
                   type="button"
                   className="order-detail__action-btn order-detail__action-btn--cancel"
@@ -300,6 +447,7 @@ function OrderDetails({ orderId, currentUserId }: { orderId: string | undefined;
               </div>
             )}
 
+            {/* Liên kết đánh giá sau khi đơn hoàn tất */}
             {isCompleted && (
               <div className="order-detail__actions">
                 {order.items.map((item) => (
@@ -320,37 +468,38 @@ function OrderDetails({ orderId, currentUserId }: { orderId: string | undefined;
                 Đơn hàng đã kết thúc và không thể thay đổi trạng thái.
               </div>
             )}
+
+            {/* Nhắc mã nhận món trong cột phải cho dễ thấy */}
+            {pickupCode && isPlaced && (
+              <div className="order-detail__pickup-code-panel">
+                <p className="order-detail__pickup-code-label">Mã nhận món</p>
+                <p className="order-detail__pickup-code order-detail__pickup-code--large">{pickupCode}</p>
+                <p className="order-detail__pickup-code-hint">Trình mã này tại quầy khi đến nhận</p>
+              </div>
+            )}
           </div>
 
-          {/* Thông tin demo */}
-          <div className="order-detail__status-card" style={{ marginTop: 12 }}>
-            <div style={{ fontSize: 13, color: 'var(--site-muted)', lineHeight: 1.6 }}>
-              <strong style={{ color: 'var(--site-deep)' }}>Đây là đơn hàng demo.</strong>
-              <br />
-              Không có giao dịch tiền thật. Đơn được lưu trong trình duyệt của bạn.
+          {/* Thông tin demo nếu là đơn demo */}
+          {order.demoSeed && (
+            <div className="order-detail__status-card" style={{ marginTop: 12 }}>
+              <div style={{ fontSize: 13, color: 'var(--site-muted)', lineHeight: 1.6 }}>
+                <strong style={{ color: 'var(--site-deep)' }}>Đây là đơn hàng demo.</strong>
+                <br />
+                Không có giao dịch tiền thật. Đơn được lưu trong trình duyệt của bạn.
+              </div>
             </div>
-          </div>
+          )}
         </div>
       </div>
-
-      {/* Dialog xác nhận hoàn tất */}
-      <ConfirmDialog
-        dialogRef={completeDialogRef}
-        title="Xác nhận đã nhận món?"
-        description="Đơn hàng sẽ chuyển sang trạng thái Hoàn tất và không thể thay đổi."
-        confirmLabel="Xác nhận hoàn tất"
-        confirmVariant="complete"
-        onConfirm={() => handleUpdateStatus('completed')}
-      />
 
       {/* Dialog xác nhận hủy */}
       <ConfirmDialog
         dialogRef={cancelDialogRef}
         title="Hủy đơn hàng này?"
-        description="Đơn hàng sẽ bị hủy và không thể thay đổi lại."
+        description="Đơn hàng sẽ bị hủy và không thể thay đổi lại. Điểm uy tín có thể bị trừ."
         confirmLabel="Hủy đơn"
         confirmVariant="cancel"
-        onConfirm={() => handleUpdateStatus('cancelled')}
+        onConfirm={handleCancel}
       />
     </section>
   )
