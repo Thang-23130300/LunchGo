@@ -250,9 +250,6 @@ function OrderSummary({
             >
               {submitting ? 'Đang gửi đơn…' : 'Xác nhận đơn hàng'}
             </button>
-            <p className="checkout-summary__confirm-note">
-              Đơn demo · Không phát sinh thanh toán thật
-            </p>
           </div>
         </>
       )}
@@ -289,7 +286,7 @@ function OrderResult({ order, menuHref, pickupSlotLabel }: OrderResultProps) {
             </svg>
           </div>
 
-          <h1 ref={headingRef} tabIndex={-1} className="order-result__heading">Đặt hàng demo thành công!</h1>
+          <h1 ref={headingRef} tabIndex={-1} className="order-result__heading">Đặt hàng thành công!</h1>
           <p className="order-result__thank-you">Cảm ơn bạn đã lựa chọn LunchGo.</p>
 
           <div className="order-result__notice">
@@ -328,7 +325,7 @@ function OrderResult({ order, menuHref, pickupSlotLabel }: OrderResultProps) {
               )}
               <div className="order-result__info-row">
                 <dt>Thanh toán</dt>
-                <dd>{order.fulfillmentType === 'pickup' ? 'Thanh toán tại quầy' : 'COD'} (demo)</dd>
+                <dd>{order.fulfillmentType === 'pickup' ? 'Thanh toán tại quầy' : 'COD'}</dd>
               </div>
             </dl>
 
@@ -654,7 +651,7 @@ function AccountCheckout() {
                 {mode === 'pickup' ? <PickupForm {...{ info, visibleError, handleChange, handleBlur }} schedule={schedule} /> : <DeliveryForm {...{ info, visibleError, handleChange, handleBlur }} />}
                 {mode === 'delivery' && <section className="checkout-delivery-estimate" aria-label="Thời gian giao hàng">
                   <strong>Thời gian giao hàng dự kiến</strong>
-                  {delivery.loading ? <p role="status">Đang tải thời gian giao hàng…</p> : delivery.error ? <><p role="alert">{delivery.error}</p><button type="button" onClick={delivery.retry}>Thử lại</button></> : <p>{delivery.settings?.minMinutes == null ? 'Chưa có thời gian dự kiến' : delivery.settings.minMinutes + '–' + delivery.settings.maxMinutes + ' phút (mô phỏng)'}</p>}
+                  {delivery.loading ? <p role="status">Đang tải thời gian giao hàng…</p> : delivery.error ? <><p role="alert">{delivery.error}</p><button type="button" onClick={delivery.retry}>Thử lại</button></> : <p>{delivery.settings?.minMinutes == null ? 'Chưa có thời gian dự kiến' : delivery.settings.minMinutes + '–' + delivery.settings.maxMinutes + ' phút'}</p>}
                 </section>}
 
                 <h2 className="checkout-form-card__section-title" style={{ marginTop: 8 }}>
@@ -669,7 +666,7 @@ function AccountCheckout() {
                       {mode === 'pickup' ? 'Thanh toán tại quầy' : 'Thanh toán khi nhận hàng (COD)'}
                     </span>
                     <span className="checkout-form-card__cod-card-sublabel">
-                      Mô phỏng · Không thu tiền thật
+                      Không thu tiền thật
                     </span>
                   </div>
                 </div>
