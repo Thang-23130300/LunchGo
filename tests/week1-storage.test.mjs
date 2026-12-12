@@ -18,7 +18,7 @@ before(async () => {
   const storageModule = await server.ssrLoadModule('/src/features/cart/cartStorage.ts')
   createAppStore = storeModule.createAppStore
   clearCart = cartModule.clearCart
-  cartKey = storageModule.CART_STORAGE_KEY
+  cartKey = storageModule.getCartStorageKey(null)
   catalog = await server.ssrLoadModule('/src/services/catalogService.ts')
   demoCatalog = await server.ssrLoadModule('/src/services/demoCatalogSource.ts')
   // Nguồn catalog thật của ứng dụng (API/db.json, hiện 102 món).

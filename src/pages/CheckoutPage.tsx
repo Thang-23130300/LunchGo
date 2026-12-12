@@ -1,6 +1,9 @@
 import { useEffect, useMemo, useRef, useState, type FormEvent, type KeyboardEvent } from 'react'
 import { Link, useOutletContext, useRevalidator } from 'react-router'
 import { useAppDispatch, useAppSelector } from '@/app/hooks'
+import { store } from '@/app/store'
+import { saveCart } from '@/features/cart/cartStorage'
+import { getBrowserStorage } from '@/utils/safeStorage'
 import { usePageTitle } from '@/app/usePageTitle'
 import Breadcrumb from '@/components/Breadcrumb'
 import { clearCart, increaseQuantity, decreaseQuantity, removeFromCart, applyVoucher, removeVoucher } from '@/features/cart/cartSlice'
@@ -582,7 +585,14 @@ function AccountCheckout() {
       hasConfirmed.current = true
       try { addOrder(order) } catch (error) { console.warn('Order cache failed', error) }
       setConfirmedOrder(order)
-      dispatch(clearCart())
+      // Clear only the cart belonging to the account that placed the order.
+      if (order.userId === currentUserId) {
+        if (selectCurrentUserId(store.getState()) === currentUserId) {
+          dispatch(clearCart())
+        } else {
+          saveCart({ items: [], voucherCode: null }, getBrowserStorage(), currentUserId)
+        }
+      }
       clearCheckoutAttempt(currentUserId, order.orderId)
     } catch (error) {
       setSubmitError(error instanceof Error ? error.message : 'Không thể gửi đơn. Giỏ hàng vẫn được giữ.')
