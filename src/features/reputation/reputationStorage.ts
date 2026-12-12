@@ -97,7 +97,12 @@ function persistRecord(record: ReputationRecord, storage: KeyValueStorage | unde
 
 // ── Voucher grant helpers ─────────────────────────────────────────────────────
 
-type VoucherGrant = { code: string; uses: number; grantedAt: string }
+type VoucherGrant = {
+  code: string
+  uses: number
+  grantedAt: string
+  consumedOrderIds?: string[]
+}
 
 function readVoucherGrants(userId: number, storage: KeyValueStorage | undefined): VoucherGrant[] {
   const raw = readJson(getVoucherGrantKey(userId), storage)
@@ -109,10 +114,27 @@ function readVoucherGrants(userId: number, storage: KeyValueStorage | undefined)
   )
 }
 
-function writeVoucherGrants(userId: number, grants: VoucherGrant[], storage: KeyValueStorage | undefined): void {
+function writeVoucherGrants(
+  userId: number,
+  grants: VoucherGrant[],
+  storage: KeyValueStorage | undefined,
+): boolean {
+  if (!storage) return false
+
   try {
-    storage?.setItem(getVoucherGrantKey(userId), JSON.stringify(grants))
-  } catch { /* ignore */ }
+    const key = getVoucherGrantKey(userId)
+    const value = JSON.stringify(grants)
+
+    storage.setItem(key, value)
+
+    if (storage.getItem(key) !== value) {
+      return false
+    }
+
+    return true
+  } catch {
+    return false
+  }
 }
 
 /**
@@ -290,14 +312,59 @@ export function consumeVoucherGrant(
   userId: number,
   code: string,
   storage: KeyValueStorage | undefined = getBrowserStorage(),
+  orderId?: string,
 ): boolean {
   const grants = readVoucherGrants(userId, storage)
-  // Giảm từ grant có uses > 0, lấy grant cũ nhất trước
-  const idx = grants.findIndex((g) => g.code === code && g.uses > 0)
+
+  // Đơn này đã trừ lượt trước đó.
+  if (
+    orderId &&
+    grants.some(
+      (g) =>
+        g.code === code &&
+        Array.isArray(g.consumedOrderIds) &&
+        g.consumedOrderIds.includes(orderId),
+    )
+  ) {
+    return true
+  }
+
+  // Tìm voucher còn lượt sử dụng.
+  const idx = grants.findIndex(
+    (g) => g.code === code && g.uses > 0,
+  )
+
   if (idx === -1) return false
-  grants[idx] = { ...grants[idx], uses: grants[idx].uses - 1 }
-  writeVoucherGrants(userId, grants.filter((g) => g.uses > 0), storage)
-  return true
+
+  const grant = grants[idx]
+
+  grants[idx] = {
+    ...grant,
+    uses: grant.uses - 1,
+    ...(orderId
+      ? {
+          consumedOrderIds: [
+            ...(Array.isArray(grant.consumedOrderIds)
+              ? grant.consumedOrderIds
+              : []),
+            orderId,
+          ],
+        }
+      : {}),
+  }
+
+  // Giữ lại grant đã hết lượt nếu có lịch sử đơn hàng.
+  const saved = writeVoucherGrants(
+    userId,
+    grants.filter(
+      (g) => g.uses > 0 || g.consumedOrderIds?.length,
+    ),
+    storage,
+  )
+
+  if (saved) notifyReputation()
+
+  return saved
 }
 
 /**

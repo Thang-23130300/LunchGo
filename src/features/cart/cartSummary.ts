@@ -6,14 +6,18 @@ import { optionGroups } from '@/data/optionGroups'
 import { options } from '@/data/options'
 import type { AppliedVoucher } from '@/models/voucher'
 import { calculateDiscount, validateVoucher } from '@/features/cart/voucher'
+import { selectCurrentUserId } from '@/features/auth/authSlice'
+import { getPendingVoucherGrants } from '@/features/reputation/reputationStorage'
 
-export const selectCartSummary = createSelector(
+const selectCartSummaryMemoized = createSelector(
   [
     (state: RootState) => state.cart.items,
     (state: RootState) => state.cart.voucherCode,
     selectCatalog,
+    selectCurrentUserId,
+    (_state: RootState, voucherSnapshot: string) => voucherSnapshot,
   ],
-  (items, voucherCode, { products }) => {
+  (items, voucherCode, { products }, userId) => {
     const productsById = new Map(
       products.map((product) => [product.id, product])
     )
@@ -74,7 +78,7 @@ export const selectCartSummary = createSelector(
     let voucherError: string | undefined
 
     if (voucherCode) {
-      const validation = validateVoucher(voucherCode, total)
+     const validation = validateVoucher(voucherCode, total, userId)
       if (validation.valid) {
         discount = calculateDiscount(validation.voucher, total)
         appliedVoucher = {
@@ -109,3 +113,13 @@ export const selectCartSummary = createSelector(
     }
   }
 )
+export function selectCartSummary(state: RootState) {
+  const userId = selectCurrentUserId(state)
+
+  const voucherSnapshot =
+    userId === null
+      ? ''
+      : JSON.stringify(getPendingVoucherGrants(userId))
+
+  return selectCartSummaryMemoized(state, voucherSnapshot)
+}

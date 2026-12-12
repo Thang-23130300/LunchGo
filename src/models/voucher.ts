@@ -39,6 +39,8 @@ export type VoucherErrorCode =
   | 'NOT_FOUND'
   | 'INACTIVE'
   | 'BELOW_MINIMUM'
+  | 'LOGIN_REQUIRED'
+  | 'NO_VOUCHER_GRANT'
 
 export interface VoucherError {
   code: VoucherErrorCode

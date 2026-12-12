@@ -11,6 +11,11 @@ import { selectCurrentUserId, selectIsAuthenticated } from '@/features/auth/auth
 import { useReputation } from '@/features/reputation/useReputation'
 import { isCartItemTypesValid } from '@/features/reputation/reputationRules'
 import '@/styles/cart.scss'
+import { useSyncExternalStore } from 'react'
+import {
+  getPendingVoucherGrants,
+  subscribeReputation,
+} from '@/features/reputation/reputationStorage'
 
 const cartBreadcrumb = [{ label: 'Giỏ hàng' }]
 const priceFormatter = new Intl.NumberFormat('vi-VN')
@@ -30,6 +35,14 @@ function CartPage() {
   // ── Reputation checks ───────────────────────────────────────────────────────
   const isAuthenticated = useAppSelector(selectIsAuthenticated)
   const userId = useAppSelector(selectCurrentUserId)
+  useSyncExternalStore(
+  subscribeReputation,
+  () =>
+    userId === null
+      ? ''
+      : JSON.stringify(getPendingVoucherGrants(userId)),
+  () => '',
+)
   const { banned, tier, maxItemTypes } = useReputation(isAuthenticated ? userId : null)
 
   // Danh sách productId trong giỏ (mỗi dòng 1 phần tử)
