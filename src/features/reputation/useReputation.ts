@@ -1,6 +1,10 @@
 import { useMemo, useSyncExternalStore } from 'react'
 import type { ReputationRecord } from '@/models/reputation'
-import { getReputation, subscribeReputation } from './reputationStorage'
+import {
+  getReputation,
+  subscribeReputation,
+  getPendingVoucherGrants,
+} from './reputationStorage'
 import { getMaxItemTypes } from './reputationRules'
 
 export interface UseReputationResult {
@@ -16,29 +20,60 @@ export interface UseReputationResult {
   hasPendingVoucher: boolean
 }
 
-export function useReputation(userId: number | null): UseReputationResult {
+export function useReputation(
+  userId: number | null,
+): UseReputationResult {
   const snapshot = useSyncExternalStore(
     subscribeReputation,
     () => (userId === null ? '' : JSON.stringify(getReputation(userId))),
     () => '',
   )
 
+  // Theo dõi voucher thưởng của tài khoản hiện tại.
+  const voucherSnapshot = useSyncExternalStore(
+    subscribeReputation,
+    () =>
+      userId === null
+        ? ''
+        : JSON.stringify(getPendingVoucherGrants(userId)),
+    () => '',
+  )
+
   return useMemo<UseReputationResult>(() => {
+    const hasPendingVoucher =
+      voucherSnapshot !== '' && voucherSnapshot !== '[]'
+
     if (!snapshot) {
-      return { record: null, score: 100, tier: 'diamond', banned: false, maxItemTypes: null, hasPendingVoucher: false }
+      return {
+        record: null,
+        score: 100,
+        tier: 'diamond',
+        banned: false,
+        maxItemTypes: null,
+        hasPendingVoucher,
+      }
     }
+
     try {
       const record = JSON.parse(snapshot) as ReputationRecord
+
       return {
         record,
         score: record.score,
         tier: record.tier,
         banned: record.banned,
         maxItemTypes: getMaxItemTypes(record.tier),
-        hasPendingVoucher: false, // CartPage sẽ check trực tiếp từ getPendingVoucherGrants
+        hasPendingVoucher,
       }
     } catch {
-      return { record: null, score: 100, tier: 'diamond', banned: false, maxItemTypes: null, hasPendingVoucher: false }
+      return {
+        record: null,
+        score: 100,
+        tier: 'diamond',
+        banned: false,
+        maxItemTypes: null,
+        hasPendingVoucher,
+      }
     }
-  }, [snapshot])
+  }, [snapshot, voucherSnapshot])
 }

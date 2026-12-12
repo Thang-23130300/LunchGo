@@ -15,6 +15,7 @@ import { addOrder } from '@/features/orders/orderStorage'
 import { isUserBanned } from '@/features/reputation/reputationStorage'
 import { isCartItemTypesValid } from '@/features/reputation/reputationRules'
 import { getReputation } from '@/features/reputation/reputationStorage'
+import { validateVoucher } from '@/features/cart/voucher'
 import type { AppliedVoucher } from '@/models/voucher'
 import type { ConfirmedOrder, CustomerInfo, OrderDraftItem } from '@/features/checkout/orderTypes'
 import { getCheckoutAttempt, findCheckoutAttempt, clearCheckoutAttempt } from '@/features/checkout/orderTypes'
@@ -22,6 +23,12 @@ import PickupForm from '@/features/checkout/PickupForm'
 import { usePickupSchedule } from '@/features/checkout/usePickupSchedule'
 import DeliveryForm from '@/features/checkout/DeliveryForm'
 import '../styles/checkout.scss'
+import { useSyncExternalStore } from 'react'
+import {
+  consumeVoucherGrant,
+  getPendingVoucherGrants,
+  subscribeReputation,
+} from '@/features/reputation/reputationStorage'
 
 // ─── helpers ────────────────────────────────────────────────────────────────
 
@@ -402,6 +409,14 @@ function AccountCheckout() {
   const { state: revalidationState, revalidate } = useRevalidator()
   const currentUser = useAppSelector(selectCurrentUser)
   const currentUserId = useAppSelector(selectCurrentUserId)
+  useSyncExternalStore(
+  subscribeReputation,
+  () =>
+    currentUserId === null
+      ? ''
+      : JSON.stringify(getPendingVoucherGrants(currentUserId)),
+  () => '',
+)
   const auth = useAppSelector(selectAuth)
 
   const [info, setInfo] = useState<CustomerInfo>(EMPTY_INFO)
@@ -474,7 +489,7 @@ function AccountCheckout() {
     items: orderItems,
     subtotal: total,
     discount,
-    voucherCode: voucherCode,
+    voucherCode: appliedVoucher?.code ?? null,
     total: grandTotal,
     paymentStatus: 'unpaid' as const,
     status: 'placed' as const,
@@ -525,6 +540,19 @@ function AccountCheckout() {
       }
     }
 
+    // Kiểm tra lại quyền sử dụng LUCKY50 trước khi gửi đơn.
+    if (voucherCode === 'LUCKY50') {
+      const validation = validateVoucher(voucherCode, total, currentUserId)
+      if (!validation.valid) {
+        setSubmitError(validation.error.message)
+        return
+      }
+      if (appliedVoucher?.code !== 'LUCKY50') {
+        setSubmitError('Voucher đã thay đổi. Vui lòng áp dụng lại voucher.')
+        return
+      }
+    }
+
     const attempt = getCheckoutAttempt(draft)
 
     submittingRef.current = true
@@ -535,6 +563,17 @@ function AccountCheckout() {
       const order = draft.fulfillmentType === 'pickup'
         ? await createPickupOrder({ ...draft, ...attempt })
         : await createDeliveryOrder({ ...draft, ...attempt })
+
+      // Chỉ trừ lượt sau khi API xác nhận đơn thành công.
+      if (order.voucherCode === 'LUCKY50' && order.discount > 0 && order.userId === currentUserId) {
+        try {
+          const consumed = consumeVoucherGrant(currentUserId, 'LUCKY50', undefined, order.orderId)
+          if (!consumed) console.warn('Không thể cập nhật lượt LUCKY50:', order.orderId)
+        } catch (error) {
+          console.warn('Không thể cập nhật lượt LUCKY50:', order.orderId, error)
+        }
+      }
+
       const slot = schedule.slots.find(s => s.id === schedule.slotId)
       if (mode === 'pickup' && slot) setPickupSlotLabel(slot.startTime + ' – ' + slot.endTime)
       hasConfirmed.current = true

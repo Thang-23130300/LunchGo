@@ -4,7 +4,7 @@ import type {
   Voucher,
   VoucherValidation,
 } from '@/models/voucher'
-
+import { getPendingVoucherGrants } from '@/features/reputation/reputationStorage'
 /**
  * Kiểm tra voucher có hợp lệ để áp dụng cho đơn hàng có giá trị `orderTotal`.
  * Trả về voucher khi hợp lệ, hoặc lỗi kèm thông báo khi không hợp lệ.
@@ -12,6 +12,7 @@ import type {
 export function validateVoucher(
   code: string,
   orderTotal: number,
+  userId: number | null = null,
 ): VoucherValidation {
   const trimmed = code.trim()
 
@@ -47,6 +48,34 @@ export function validateVoucher(
       },
     }
   }
+  if (voucher.code === 'LUCKY50') {
+  if (userId === null) {
+    return {
+      valid: false,
+      error: {
+        code: 'LOGIN_REQUIRED',
+        message: 'Bạn cần đăng nhập để sử dụng LUCKY50.',
+      },
+    }
+  }
+
+  const grants = getPendingVoucherGrants(userId)
+
+  const hasGrant = grants.some(
+    (grant) =>
+      grant.code === voucher.code && grant.uses > 0,
+  )
+
+  if (!hasGrant) {
+    return {
+      valid: false,
+      error: {
+        code: 'NO_VOUCHER_GRANT',
+        message: 'Bạn chưa được cấp LUCKY50 hoặc đã hết lượt sử dụng.',
+      },
+    }
+  }
+}
 
   return { valid: true, voucher }
 }
@@ -71,8 +100,9 @@ export function calculateDiscount(voucher: Voucher, orderTotal: number): number 
 export function applyVoucherCode(
   code: string,
   orderTotal: number,
+  userId: number | null = null,
 ): { result: AppliedVoucher } | { error: string } {
-  const validation = validateVoucher(code, orderTotal)
+  const validation = validateVoucher(code, orderTotal, userId)
 
   if (!validation.valid) {
     return { error: validation.error.message }

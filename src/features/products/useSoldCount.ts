@@ -1,35 +1,134 @@
 
 import { useSyncExternalStore } from 'react'
-import { getSoldCountByProduct } from '@/features/orders/orderQueries'
+import { getOrders } from '@/api'
+import type { Order } from '@/models'
+import { getMergedOrders } from '@/features/orders/orderQueries'
 import { subscribeOrders } from '@/features/orders/orderStorage'
+import { filterValidApiOrders } from '@/features/orders/orderSync'
+
+// Dữ liệu dùng chung cho tất cả ProductCard và ProductPage.
+let apiOrders: Order[] = []
+let soldCounts = new Map<string, number>()
+
+const listeners = new Set<() => void>()
+
+let pendingRequest: Promise<void> | null = null
+let refreshQueued = false
+let unsubscribeOrders: (() => void) | null = null
+
+function notify() {
+  listeners.forEach((listener) => listener())
+}
+
+// Gộp hai nguồn trước khi lọc đơn hoàn thành.
+function rebuildSoldCounts() {
+  const orders = getMergedOrders(apiOrders)
+  const nextCounts = new Map<string, number>()
+
+  for (const order of orders) {
+    if (order.status !== 'completed') continue
+
+    for (const item of order.items) {
+      const previous = nextCounts.get(item.productId) ?? 0
+
+      nextCounts.set(
+        item.productId,
+        previous + item.quantity,
+      )
+    }
+  }
+
+  soldCounts = nextCounts
+  notify()
+}
+
+// Chỉ thực hiện một request tại một thời điểm.
+function refreshApiOrders() {
+  if (pendingRequest) {
+    refreshQueued = true
+    return pendingRequest
+  }
+
+  pendingRequest = getOrders()
+    .then((orders) => {
+      apiOrders = filterValidApiOrders(orders)
+      rebuildSoldCounts()
+    })
+    .catch(() => {
+      // API offline: giữ snapshot API gần nhất
+      // và tiếp tục sử dụng dữ liệu local.
+      rebuildSoldCounts()
+    })
+    .finally(() => {
+      pendingRequest = null
+
+      if (refreshQueued) {
+        refreshQueued = false
+
+        if (listeners.size > 0) {
+          void refreshApiOrders()
+        }
+      }
+    })
+
+  return pendingRequest
+}
+
+function handleOrdersChanged() {
+  rebuildSoldCounts()
+  void refreshApiOrders()
+}
+
+function handleVisibilityChange() {
+  if (document.visibilityState === 'visible') {
+    handleOrdersChanged()
+  }
+}
 
 function subscribe(onStoreChange: () => void) {
-  const unsubscribe = subscribeOrders(onStoreChange)
+  listeners.add(onStoreChange)
 
-  document.addEventListener(
-    'visibilitychange',
-    onStoreChange
-  )
+  // Chỉ đăng ký listener và tải API một lần
+  // khi component đầu tiên sử dụng hook.
+  if (listeners.size === 1) {
+    unsubscribeOrders = subscribeOrders(
+      handleOrdersChanged,
+    )
+
+    document.addEventListener(
+      'visibilitychange',
+      handleVisibilityChange,
+    )
+
+    rebuildSoldCounts()
+    void refreshApiOrders()
+  }
 
   return () => {
-    unsubscribe()
+    listeners.delete(onStoreChange)
 
-    document.removeEventListener(
-      'visibilitychange',
-      onStoreChange
-    )
+    // Dọn listener khi không còn component sử dụng.
+    if (listeners.size === 0) {
+      unsubscribeOrders?.()
+      unsubscribeOrders = null
+
+      document.removeEventListener(
+        'visibilitychange',
+        handleVisibilityChange,
+      )
+    }
   }
 }
 
 export function useSoldCount(
   productId: string,
-  baseSoldCount = 0
+  baseSoldCount = 0,
 ): number {
   return useSyncExternalStore(
     subscribe,
     () =>
       baseSoldCount +
-      getSoldCountByProduct(productId),
-    () => baseSoldCount
+      (soldCounts.get(productId) ?? 0),
+    () => baseSoldCount,
   )
 }
