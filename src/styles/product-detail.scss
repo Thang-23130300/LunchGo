@@ -19,15 +19,6 @@
     }
   }
 
-  &__share-control {
-    max-width: min(100%, 310px);
-    text-align: right;
-  }
-
-  &__share {
-    min-width: min(100%, 185px);
-  }
-
   &__content {
     display: grid;
     grid-template-columns: minmax(0, 1.06fr) minmax(0, 1fr);
@@ -77,31 +68,87 @@
     font-weight: 750;
   }
 
+  &__rating {
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    min-height: 32px;
+    margin-bottom: 6px;
+    color: var(--site-text);
+    font-size: 14px;
+    text-decoration: none;
+
+    > span:last-child {
+      color: var(--site-muted);
+    }
+
+    &:hover {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--site-deep);
+      outline-offset: 4px;
+    }
+  }
+
+  &__rating-star {
+    color: #9b680e;
+    font-size: 20px;
+    line-height: 1;
+  }
+
+  &__sold-count {
+    margin-bottom: 14px;
+    color: var(--site-muted);
+    font-size: 14px;
+  }
+
   &__availability {
     display: flex;
     align-items: center;
-    gap: 7px;
-    margin-bottom: 6px;
-    font-weight: 650;
+    gap: 12px;
+    padding: 12px 14px;
+    margin-bottom: 14px;
+    border: 1px solid;
+    border-radius: 4px;
+
+    > div {
+      display: grid;
+      gap: 2px;
+    }
+
+    strong {
+      font-size: 15px;
+    }
+
+    span {
+      font-size: 13px;
+      line-height: 1.5;
+    }
 
     &--available {
-      color: var(--site-primary);
+      border-color: #b9d3c1;
+      background: #edf6ef;
+      color: #27623c;
     }
 
     &--unavailable {
+      border-color: #e5b4ae;
+      background: #fff4f2;
       color: #8c2929;
     }
   }
 
-  &__availability-dot {
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: currentColor;
+  &__availability-icon {
+    flex: 0 0 24px;
+    width: 24px;
+    height: 24px;
   }
 
   &__calories,
-  &__source,
   &__message {
     color: var(--site-muted);
     font-size: 14px;
@@ -572,17 +619,6 @@
     &__back {
       flex-basis: 100%;
       margin-bottom: 6px;
-    }
-
-    &__share-control {
-      flex: 1;
-      min-width: 0;
-      max-width: none;
-    }
-
-    &__share {
-      width: 100%;
-      min-width: 0;
     }
 
     &__favorite {
