@@ -1,10 +1,11 @@
 import { authRequest, AuthError } from '@/api/auth'
-import type { AuthSession, AuthTokens, LoginCredentials, RefreshTokenRequest, UserAddress, UserProfile } from '@/models/auth'
+import type { AuthSession, AuthTokens, LoginCredentials, RefreshTokenRequest, RegisterCredentials, UserAddress, UserProfile } from '@/models/auth'
 
 export { AuthError } from '@/api/auth'
 
 export interface AuthService {
   login(credentials: LoginCredentials, signal?: AbortSignal): Promise<AuthSession>
+  register(credentials: RegisterCredentials, signal?: AbortSignal): Promise<UserProfile>
   getMe(accessToken: string, signal?: AbortSignal): Promise<UserProfile>
   refresh(request: RefreshTokenRequest, signal?: AbortSignal): Promise<AuthTokens>
 }
@@ -60,6 +61,22 @@ function validateExpiry(expiresInMins: number | undefined) {
 }
 
 export const authService: AuthService = {
+  async register(credentials, signal) {
+    const username = credentials.username.trim()
+    const email = credentials.email.trim()
+    const firstName = credentials.firstName.trim()
+    const lastName = credentials.lastName.trim()
+    if (!username || !credentials.password.trim() || !email || !firstName || !lastName) {
+      throw new AuthError('INVALID_INPUT', 'Vui lòng điền đầy đủ thông tin đăng ký.')
+    }
+    const data = await authRequest('/users/add', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ username, password: credentials.password, email, firstName, lastName }),
+    }, signal)
+    return readUser(data)
+  },
+
   async login(credentials, signal) {
     const username = credentials.username.trim()
     if (!username || !credentials.password.trim()) {
