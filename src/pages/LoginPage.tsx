@@ -96,9 +96,9 @@ function LoginPage() {
             </div>
           ) : (
             <>
-              <p className="login-form__demo">Tài khoản demo: <strong>emilys</strong><br />Mật khẩu: <strong>emilyspass</strong></p>
+              <p className="login-form__demo">Tài khoản: <strong>emilys</strong><br />Mật khẩu: <strong>emilyspass</strong></p>
               <button className="site-button login-form__demo-button" type="button" disabled={loading} onClick={fillDemoCredentials}>
-                Dùng tài khoản demo
+                Điền nhanh thông tin
               </button>
             </>
           )}

@@ -54,12 +54,10 @@ function SiteFooter({ menuHref, compact, navigation }: { menuHref: string; compa
           <div className="site-footer__group">
             <h2>Về LunchGo</h2>
             <NavLink to={navigation.account.to} state={navigationState}>Tài khoản</NavLink>
-            <span>Dự án Front End</span>
             <span>Không thanh toán thật</span>
-            <span>Giao diện học phần</span>
           </div>
         </div>
-        <small className="site-footer__copyright">© 2026 LunchGo · Demo học phần Front End.</small>
+        <small className="site-footer__copyright">© 2026 LunchGo</small>
       </div>
     </footer>
   )
