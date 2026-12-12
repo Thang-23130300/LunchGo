@@ -63,12 +63,33 @@ function countEventsInLast30Days(events, type, fromDate, excludeOrderId) {
 
 function applyEvent(record, event) {
   const newScore = clamp(record.score + event.delta, 0, 100)
+  // Mirror logic giờ địa phương + giữ điểm thấp nhất trong ngày.
+  const dayKey = formatDayKey(new Date(event.appliedAt))
+  const prev = (record.dailyScoreLog ?? {})[dayKey]
   return {
     ...record,
     score: newScore,
     tier: getTier(newScore),
     events: [event, ...record.events],
+    dailyScoreLog: {
+      ...(record.dailyScoreLog ?? {}),
+      [dayKey]: prev === undefined || newScore < prev ? newScore : prev,
+    },
   }
+}
+
+// Helper tháng/ngày theo giờ địa phương (Việt Nam), không dùng toISOString().
+function pad2(value) {
+  return String(value).padStart(2, '0')
+}
+function formatYearMonth(date) {
+  return `${date.getFullYear()}-${pad2(date.getMonth() + 1)}`
+}
+function previousYearMonth(date) {
+  return formatYearMonth(new Date(date.getFullYear(), date.getMonth() - 1, 1))
+}
+function formatDayKey(date) {
+  return `${formatYearMonth(date)}-${pad2(date.getDate())}`
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -201,5 +222,97 @@ describe('Kịch bản thực tế: 6 đơn seed của Tiến (điểm đầu = 
     score = Math.min(100, Math.max(0, score + calcCancelPenalty(1)))       // -5 = 95
     assert.equal(score, 95)
     assert.equal(getTier(score), 'diamond')
+  })
+})
+
+// ── Mục 8: tháng thưởng voucher theo giờ địa phương Việt Nam ──────────────────
+
+describe('formatYearMonth / previousYearMonth – giờ địa phương', () => {
+  it('xét tháng 12 → tháng thưởng cần xét là tháng 11', () => {
+    const december = new Date(2026, 11, 1, 0, 30, 0) // 00:30 ngày 1/12 giờ local
+    assert.equal(previousYearMonth(december), '2026-11')
+  })
+  it('chuyển năm: tháng 1 năm sau → xét tháng 12 năm trước', () => {
+    const january = new Date(2027, 0, 1, 0, 30, 0)
+    assert.equal(previousYearMonth(january), '2026-12')
+  })
+  it('key tháng dùng thành phần local, không lùi tháng qua UTC', () => {
+    // 00:30 ngày 1/11 local → UTC vẫn là 31/10; key phải là 2026-11.
+    const firstOfMonth = new Date(2026, 10, 1, 0, 30, 0)
+    assert.equal(formatYearMonth(firstOfMonth), '2026-11')
+    assert.equal(formatDayKey(firstOfMonth), '2026-11-01')
+  })
+})
+
+// ── Mục 9: giữ điểm thấp nhất trong ngày ─────────────────────────────────────
+
+describe('applyEvent – dailyScoreLog giữ điểm thấp nhất trong ngày', () => {
+  const day = '2026-11-05'
+  it('ngày từng bị giảm còn 95 không bị ghi đè thành 100', () => {
+    const record = { userId: 1, score: 95, tier: 'diamond', events: [], version: 1, dailyScoreLog: { [day]: 95 } }
+    const event = { type: 'order_completed', orderId: 'X9', orderTotal: 600000, delta: 20, appliedAt: '2026-11-05T12:00:00Z' }
+    const updated = applyEvent(record, event)
+    assert.equal(updated.dailyScoreLog[day], 95)
+  })
+  it('điểm giảm trong ngày cập nhật log xuống mức thấp hơn', () => {
+    const record = { userId: 1, score: 100, tier: 'diamond', events: [], version: 1, dailyScoreLog: { [day]: 100 } }
+    const event = { type: 'order_cancelled', orderId: 'X8', orderTotal: 100000, delta: -5, appliedAt: '2026-11-05T13:00:00Z' }
+    const updated = applyEvent(record, event)
+    assert.equal(updated.dailyScoreLog[day], 95)
+  })
+  it('ngày mới được ghi điểm sau sự kiện đầu tiên trong ngày đó', () => {
+    const record = { userId: 1, score: 100, tier: 'diamond', events: [], version: 1, dailyScoreLog: { '2026-11-04': 100 } }
+    const event = { type: 'order_completed', orderId: 'X7', orderTotal: 600000, delta: 20, appliedAt: '2026-11-05T09:00:00Z' }
+    const updated = applyEvent(record, event)
+    assert.equal(updated.dailyScoreLog['2026-11-04'], 100)
+    assert.equal(updated.dailyScoreLog['2026-11-05'], 100)
+  })
+})
+
+// ── Mục 10: đồng bộ điểm theo thứ tự thời gian ───────────────────────────────
+
+describe('Đồng bộ uy tín – cùng lịch sử đơn, khác thứ tự đầu vào, cùng kết quả', () => {
+  // Hai đơn hủy cách nhau 10 ngày: lần 2 phải bị phạt nặng hơn (-10).
+  const cancelA = { orderId: 'ORD-C1', total: 100000, status: 'cancelled', cancelledAt: '2026-11-01T10:00:00.000Z' }
+  const cancelB = { orderId: 'ORD-C2', total: 100000, status: 'cancelled', cancelledAt: '2026-11-11T10:00:00.000Z' }
+
+  function replay(inputOrders) {
+    let record = { userId: 1, score: 100, tier: 'diamond', events: [], version: 1, dailyScoreLog: {} }
+    const pending = [...inputOrders]
+      .map((order) => ({
+        order,
+        appliedAt: order.status === 'cancelled' ? order.cancelledAt : order.completedAt ?? order.createdAt,
+      }))
+      .sort((a, b) => Date.parse(a.appliedAt) - Date.parse(b.appliedAt))
+    for (const { order } of pending) {
+      const fromDate = new Date(order.cancelledAt ?? order.completedAt ?? order.createdAt)
+      const count30d = countEventsInLast30Days(record.events, 'order_cancelled', fromDate) + 1
+      const delta = calcCancelPenalty(count30d)
+      record = applyEvent(record, {
+        type: 'order_cancelled',
+        orderId: order.orderId,
+        orderTotal: order.total,
+        delta,
+        appliedAt: order.cancelledAt,
+      })
+    }
+    return record
+  }
+
+  it('thứ tự cũ → mới và mới → cũ cho cùng điểm và cùng delta từng đơn', () => {
+    const asc = replay([cancelA, cancelB])
+    const desc = replay([cancelB, cancelA])
+    assert.equal(asc.score, desc.score)
+    assert.equal(asc.score, 100 - 5 - 10)
+    assert.deepEqual(
+      asc.events.map((e) => [e.orderId, e.delta]).sort(),
+      desc.events.map((e) => [e.orderId, e.delta]).sort(),
+    )
+  })
+  it('mức phạt lần hủy thứ hai trong 30 ngày là -10 dù chạy lại đồng bộ muộn hơn', () => {
+    const record = replay([cancelA, cancelB])
+    const deltas = Object.fromEntries(record.events.map((e) => [e.orderId, e.delta]))
+    assert.equal(deltas['ORD-C1'], -5)
+    assert.equal(deltas['ORD-C2'], -10)
   })
 })

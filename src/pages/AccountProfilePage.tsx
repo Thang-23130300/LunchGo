@@ -51,7 +51,9 @@ function ReputationSection({ userId }: { userId: number }) {
 
   const score = rep.score
   const tier = rep.tier
-  const events = rep.record?.events ?? []
+  const events = [...(rep.record?.events ?? [])].sort(
+    (a, b) => new Date(b.appliedAt).getTime() - new Date(a.appliedAt).getTime(),
+  )
   const banned = rep.banned
 
   const scorePercent = Math.round((score / 100) * 100)

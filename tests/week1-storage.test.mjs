@@ -10,7 +10,7 @@ function createMemoryStorage() {
   }
 }
 
-let server, createAppStore, clearCart, cartKey, catalog
+let server, createAppStore, clearCart, cartKey, catalog, demoCatalog, authoritativeCatalog
 before(async () => {
   server = await createServer({ server: { middlewareMode: true, watch: null } })
   const storeModule = await server.ssrLoadModule('/src/app/store.ts')
@@ -20,6 +20,9 @@ before(async () => {
   clearCart = cartModule.clearCart
   cartKey = storageModule.CART_STORAGE_KEY
   catalog = await server.ssrLoadModule('/src/services/catalogService.ts')
+  demoCatalog = await server.ssrLoadModule('/src/services/demoCatalogSource.ts')
+  // Nguồn catalog thật của ứng dụng (API/db.json, hiện 102 món).
+  authoritativeCatalog = await catalog.getCatalog()
 })
 after(async () => { await server?.close() })
 
@@ -65,28 +68,31 @@ test('blocked storage leaves Redux and the catalog usable', async () => {
   const store = createAppStore(blocked)
   store.dispatch(clearCart())
   assert.deepEqual(store.getState().cart.items, [])
-  assert.equal((await catalog.getCatalog(blocked)).length, 20)
+  assert.equal((await catalog.getCatalog(blocked)).length, authoritativeCatalog.length)
 })
 
-test('bad, stale or edited caches are rebuilt from the authoritative seed', async () => {
+test('bad, stale or edited demo caches are rebuilt from the authoritative seed', async () => {
+  // Cơ chế cache seed 20 món nằm ở demoCatalogSource; kiểm thử trực tiếp
+  // module đó thay vì giả lập logic trong bài test.
   const storage = createMemoryStorage()
-  const key = catalog.CATALOG_CACHE_KEY
-  const products = await catalog.getCatalog(storage)
-  const edited = structuredClone(products)
+  const key = demoCatalog.CATALOG_CACHE_KEY
+  const seed = await demoCatalog.loadDemoCatalog(storage)
+  const edited = structuredClone(seed)
   edited[0].price = 1
   const invalidCaches = [
-    '{broken', JSON.stringify({ version: 'old', products }),
-    JSON.stringify({ version: catalog.CATALOG_VERSION, products: [] }),
-    JSON.stringify({ version: catalog.CATALOG_VERSION, products: edited }),
+    '{broken',
+    JSON.stringify({ version: 'old', products: seed }),
+    JSON.stringify({ version: demoCatalog.CATALOG_VERSION, products: [] }),
+    JSON.stringify({ version: demoCatalog.CATALOG_VERSION, products: edited }),
   ]
   for (const raw of invalidCaches) {
     storage.setItem(key, raw)
-    assert.deepEqual(await catalog.getCatalog(storage), products)
-    assert.deepEqual(JSON.parse(storage.getItem(key)), { version: catalog.CATALOG_VERSION, products })
+    assert.deepEqual(await demoCatalog.loadDemoCatalog(storage), seed)
+    assert.deepEqual(JSON.parse(storage.getItem(key)), { version: demoCatalog.CATALOG_VERSION, products: seed })
   }
-  const cached = await catalog.getCatalog(storage)
+  const cached = await demoCatalog.loadDemoCatalog(storage)
   cached[0].ingredients.push('new ingredient')
-  assert.deepEqual(await catalog.getCatalog(storage), products)
+  assert.deepEqual(await demoCatalog.loadDemoCatalog(storage), seed)
 })
 
 test('independent storage keeps carts separate and catalog data identical', async () => {

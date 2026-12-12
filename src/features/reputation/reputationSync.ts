@@ -5,6 +5,10 @@
  * đúng một lần, kể khi trạng thái đến từ dữ liệu kiểm thử có kiểm soát
  * (seed demo, bản ghi API do bên kiểm thử cập nhật) thay vì thao tác UI.
  *
+ * Sự kiện được áp theo trình tự thời gian nghiệp vụ (cũ → mới), không phụ
+ * thuộc thứ tự hiển thị của danh sách đơn (mới nhất trước), để cùng một
+ * lịch sử đơn luôn cho cùng kết quả điểm dù thứ tự đầu vào khác nhau.
+ *
  * Guard trùng lặp nằm trong applyReputationEvent (theo orderId), nên hàm
  * này có thể gọi lại nhiều lần (mount, focus, refetch) an toàn.
  *
@@ -19,9 +23,17 @@ import type { Order } from '@/models'
 import { getBrowserStorage, type KeyValueStorage } from '@/utils/safeStorage'
 import { applyReputationEvent, getReputation } from './reputationStorage'
 
+/** Thời điểm nghiệp vụ dùng để đối soát điểm của một đơn. */
+function eventAppliedAt(order: Order): string {
+  if (order.status === 'completed') return order.completedAt ?? order.createdAt
+  if (order.status === 'cancelled') return order.cancelledAt ?? order.createdAt
+  return order.createdAt
+}
+
 /**
- * Với mỗi đơn completed/cancelled chưa có event điểm, áp dụng event tương ứng.
- * Trả về số event mới được áp dụng (0 nếu không có gì thay đổi).
+ * Với mỗi đơn completed/cancelled chưa có event, áp dụng event tương ứng
+ * theo thứ tự thời gian tăng dần. Trả về số event mới được áp dụng
+ * (0 nếu không có gì thay đổi).
  */
 export function syncReputationWithOrders(
   userId: number | null,
@@ -33,10 +45,21 @@ export function syncReputationWithOrders(
   const record = getReputation(userId, storage)
   const seenOrderIds = new Set(record.events.map((event) => event.orderId))
 
-  let applied = 0
-  for (const order of orders) {
-    if (order.userId !== userId || seenOrderIds.has(order.orderId)) continue
+  const pending = orders
+    .filter((order) =>
+      order.userId === userId &&
+      (order.status === 'completed' || order.status === 'cancelled') &&
+      !seenOrderIds.has(order.orderId),
+    )
+    .map((order) => ({ order, appliedAt: eventAppliedAt(order) }))
+    .sort((a, b) => {
+      const diff = Date.parse(a.appliedAt) - Date.parse(b.appliedAt)
+      if (diff !== 0) return diff
+      return a.order.orderId < b.order.orderId ? -1 : a.order.orderId > b.order.orderId ? 1 : 0
+    })
 
+  let applied = 0
+  for (const { order } of pending) {
     if (order.status === 'completed') {
       applyReputationEvent(userId, {
         type: 'order_completed',
@@ -46,7 +69,7 @@ export function syncReputationWithOrders(
         note: order.demoSeed ? 'Đơn demo hoàn tất' : undefined,
       }, storage)
       applied++
-    } else if (order.status === 'cancelled') {
+    } else {
       applyReputationEvent(userId, {
         type: 'order_cancelled',
         orderId: order.orderId,

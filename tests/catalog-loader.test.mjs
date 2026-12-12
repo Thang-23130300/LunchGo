@@ -14,6 +14,11 @@ before(async () => {
 })
 after(async () => { await server?.close() })
 
+/** Model giỏ đã mở rộng (itemId, selectedOptionIds) — so khớp theo trường cốt lõi. */
+function cartItemShape(items) {
+  return items.map(({ productId, quantity }) => ({ productId, quantity }))
+}
+
 test('concurrent loaders share one request and later navigations reuse the catalog', async () => {
   const store = appStore.createAppStore()
   const products = await catalogModule.getCatalog()
@@ -30,12 +35,14 @@ test('concurrent loaders share one request and later navigations reuse the catal
 
   assert.equal(calls, 1)
   assert.equal(store.getState().catalog.status, 'ready')
-  assert.equal(store.getState().catalog.products.length, 20)
-  assert.deepEqual(store.getState().cart.items, [{ productId, quantity: 1 }])
+  // Catalog thực tế lấy từ API (hiện 102 món); so khớp với nguồn đã tải.
+  assert.equal(store.getState().catalog.products.length, products.length)
+  assert.deepEqual(cartItemShape(store.getState().cart.items), [{ productId, quantity: 1 }])
 })
 
 test('catalog can retry after a source failure', async () => {
   const store = appStore.createAppStore()
+  const products = await catalogModule.getCatalog()
   let shouldFail = true
   const load = loaderModule.createCatalogLoader(store, async () => {
     if (shouldFail) throw new Error('catalog unavailable')
@@ -47,7 +54,7 @@ test('catalog can retry after a source failure', async () => {
   shouldFail = false
   await load()
   assert.equal(store.getState().catalog.status, 'ready')
-  assert.equal(store.getState().catalog.products.length, 20)
+  assert.equal(store.getState().catalog.products.length, products.length)
 })
 
 test('shared cart total follows quantity changes and blocks checkout for unavailable items', async () => {
@@ -61,18 +68,21 @@ test('shared cart total follows quantity changes and blocks checkout for unavail
   store.dispatch(addToCart(first.id))
   store.dispatch(addToCart(first.id))
   store.dispatch(addToCart(second.id))
-  assert.equal(summary().total, 130000)
+  // Tổng tính từ giá thật của catalog hiện tại, không hardcode số liệu cũ.
+  const expectedInitialTotal = first.price * 2 + second.price
+  const expectedAfterDecrease = first.price + second.price
+  assert.equal(summary().total, expectedInitialTotal)
   assert.equal(summary().totalQuantity, 3)
   assert.equal(summary().canCheckout, true)
 
   store.dispatch(decreaseQuantity(first.id))
-  assert.equal(summary().total, 85000)
+  assert.equal(summary().total, expectedAfterDecrease)
 
   for (const id of ['local:missing', third.id]) {
     store.dispatch(addToCart(id))
     assert.equal(summary().lines.find((line) => line.productId === id).lineTotal, null)
     assert.equal(summary().canCheckout, false)
-    assert.equal(summary().total, 85000)
+    assert.equal(summary().total, expectedAfterDecrease)
     store.dispatch(removeFromCart(id))
     assert.equal(summary().canCheckout, true)
   }

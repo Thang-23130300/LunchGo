@@ -23,6 +23,8 @@ import {
   getTier,
   isBanExpired,
   isPerfectMonth,
+  previousYearMonth,
+  formatDayKey,
   INITIAL_SCORE,
   MIN_SCORE,
   MAX_SCORE,
@@ -123,9 +125,9 @@ function tryGrantPerfectMonthVoucher(
   now: Date,
   storage: KeyValueStorage | undefined,
 ): boolean {
-  // Kiểm tra tháng vừa qua
-  const prevMonth = new Date(now.getFullYear(), now.getMonth() - 1, 1)
-  const prevYearMonth = prevMonth.toISOString().slice(0, 7)
+  // Kiểm tra tháng vừa qua — tính theo giờ địa phương, không qua UTC
+  // (để tháng 12 xét đúng tháng 11, kể cả lúc giao tháng/chuyển năm).
+  const prevYearMonth = previousYearMonth(now)
 
   // Đã ghi nhận tháng này chưa?
   if (record.perfectMonths.some((p) => p.yearMonth === prevYearMonth)) return false
@@ -168,9 +170,7 @@ function applyMonthlyTransitions(
   // 2. Voucher tháng hoàn hảo
   const voucherGranted = tryGrantPerfectMonthVoucher(record, now, storage)
   if (voucherGranted) {
-    const prevMonth = new Date(now.getFullYear(), now.getMonth() - 1, 1)
-    const prevYearMonth = prevMonth.toISOString().slice(0, 7)
-    const newPerfect: PerfectMonthRecord = { yearMonth: prevYearMonth, rewardGranted: true }
+    const newPerfect: PerfectMonthRecord = { yearMonth: previousYearMonth(now), rewardGranted: true }
     updated = { ...updated, perfectMonths: [...updated.perfectMonths, newPerfect] }
     changed = true
   }
@@ -189,7 +189,8 @@ function logDailyScore(
   record: ReputationRecord,
   storage: KeyValueStorage | undefined,
 ): ReputationRecord {
-  const today = new Date().toISOString().slice(0, 10)
+  // Key ngày theo giờ địa phương (Việt Nam), không dùng toISOString().
+  const today = formatDayKey(new Date())
   const existing = record.dailyScoreLog[today]
   // Chỉ ghi điểm thấp nhất trong ngày
   if (existing !== undefined && existing <= record.score) return record
@@ -234,8 +235,8 @@ export function applyReputationEvent(
 
   if (record.events.some((e) => e.orderId === input.orderId)) return record
 
-  const now = new Date()
-  const appliedAt = input.appliedAt ?? now.toISOString()
+  const appliedDate = input.appliedAt !== undefined ? new Date(input.appliedAt) : new Date()
+  const appliedAt = input.appliedAt ?? appliedDate.toISOString()
 
   let delta: number
   let note: string | undefined = input.note
@@ -243,11 +244,13 @@ export function applyReputationEvent(
   if (input.type === 'order_completed') {
     delta = calcOrderPoints(input.orderTotal)
   } else if (input.type === 'order_cancelled') {
-    const count = countEventsInLast30Days(record.events, 'order_cancelled', now) + 1
+    // Đếm theo mốc thời gian của chính sự kiện để cùng một lịch sử đơn luôn
+    // cho cùng kết quả điểm, bất kể thứ tự hoặc thời điểm gọi đồng bộ.
+    const count = countEventsInLast30Days(record.events, 'order_cancelled', appliedDate) + 1
     delta = calcCancelPenalty(count)
     if (count > 1) note = note ?? `Lần hủy thứ ${count} trong 30 ngày`
   } else if (input.type === 'no_pickup') {
-    const count = countEventsInLast30Days(record.events, 'no_pickup', now) + 1
+    const count = countEventsInLast30Days(record.events, 'no_pickup', appliedDate) + 1
     delta = calcNoPickupPenalty(count)
     if (count > 1) note = note ?? `Lần không nhận thứ ${count} trong 30 ngày`
   } else {
