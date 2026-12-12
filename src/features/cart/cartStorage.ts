@@ -11,6 +11,13 @@ import type { KeyValueStorage } from '@/utils/safeStorage'
 export const CART_STORAGE_KEY = 'lunchgo:v1:cart'
 const CART_STORAGE_VERSION = 1
 
+// Tạo khóa giỏ hàng riêng theo tài khoản.
+export function getCartStorageKey(
+  userId: number | null,
+): string {
+  return `${CART_STORAGE_KEY}:${userId ?? 'guest'}`
+}
+
 function isCartItem(value: unknown): value is CartItem {
   if (typeof value !== 'object' || value === null) {
     return false
@@ -59,10 +66,19 @@ function isCartItem(value: unknown): value is CartItem {
   return true
 }
 
+// Đọc giỏ hàng theo tài khoản.
+// undefined: tương thích khóa cũ.
+// null: giỏ hàng Guest.
+// number: giỏ hàng tài khoản.
 export function loadCart(
-  storage: KeyValueStorage | undefined = getBrowserStorage()
+  storage: KeyValueStorage | undefined = getBrowserStorage(),
+  userId?: number | null,
 ): CartState {
-  const saved = readJson(CART_STORAGE_KEY, storage)
+  const key = userId === undefined
+    ? CART_STORAGE_KEY
+    : getCartStorageKey(userId)
+
+  const saved = readJson(key, storage)
 
   if (
     typeof saved !== 'object' ||
@@ -76,12 +92,19 @@ export function loadCart(
     return { items: [], voucherCode: null }
   }
 
-  // Old carts stored at most one line per product before options were added.
+  // Tương thích giỏ hàng cũ trước khi có tùy chọn.
   const legacyProductIds = saved.items
-    .filter((item) => item.itemId === undefined && item.selectedOptionIds === undefined)
+    .filter(
+      (item) =>
+        item.itemId === undefined &&
+        item.selectedOptionIds === undefined
+    )
     .map((item) => item.productId)
 
-  if (new Set(legacyProductIds).size !== legacyProductIds.length) {
+  if (
+    new Set(legacyProductIds).size !==
+    legacyProductIds.length
+  ) {
     return { items: [], voucherCode: null }
   }
 
@@ -107,17 +130,23 @@ export function loadCart(
   return { items, voucherCode }
 }
 
+// Lưu giỏ hàng vào đúng khóa của tài khoản.
 export function saveCart(
   state: CartState,
-  storage: KeyValueStorage | undefined
+  storage: KeyValueStorage | undefined,
+  userId?: number | null,
 ) {
+  const key = userId === undefined
+    ? CART_STORAGE_KEY
+    : getCartStorageKey(userId)
+
   writeJson(
-    CART_STORAGE_KEY,
+    key,
     {
       version: CART_STORAGE_VERSION,
       items: state.items,
       voucherCode: state.voucherCode,
     },
-    storage
+    storage,
   )
 }

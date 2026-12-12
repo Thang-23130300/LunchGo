@@ -23,28 +23,43 @@ const initialState: CartState = {
 const cartSlice = createSlice({
   name: 'cart',
   initialState,
+
   reducers: {
+    // Thay thế giỏ hàng khi chuyển tài khoản.
+    replaceCart(
+      _state,
+      action: PayloadAction<CartState>,
+    ) {
+      return action.payload
+    },
+
     addToCart(
       state,
       action: PayloadAction<string | AddToCartPayload>
     ) {
       const payload = action.payload
 
-      // Tương thích với cách thêm món cũ từ MenuPage
+      // Tương thích với cách thêm món cũ từ MenuPage.
       const productId =
-        typeof payload === 'string' ? payload : payload.productId
+        typeof payload === 'string'
+          ? payload
+          : payload.productId
 
       const quantity =
-        typeof payload === 'string' ? 1 : payload.quantity ?? 1
+        typeof payload === 'string'
+          ? 1
+          : payload.quantity ?? 1
 
       const selectedOptionIds =
         typeof payload === 'string'
           ? []
           : [...(payload.selectedOptionIds ?? [])].sort()
 
-      // Chỉ gộp khi cùng sản phẩm và cùng cấu hình tùy chọn
+      // Chỉ gộp khi cùng sản phẩm và cùng tùy chọn.
       const existingItem = state.items.find((item) => {
-        const currentOptions = [...(item.selectedOptionIds ?? [])].sort()
+        const currentOptions = [
+          ...(item.selectedOptionIds ?? [])
+        ].sort()
 
         return (
           item.productId === productId &&
@@ -65,7 +80,10 @@ const cartSlice = createSlice({
       }
     },
 
-    increaseQuantity(state, action: PayloadAction<string>) {
+    increaseQuantity(
+      state,
+      action: PayloadAction<string>
+    ) {
       const item = state.items.find(
         (item) =>
           item.itemId === action.payload ||
@@ -77,7 +95,10 @@ const cartSlice = createSlice({
       }
     },
 
-    decreaseQuantity(state, action: PayloadAction<string>) {
+    decreaseQuantity(
+      state,
+      action: PayloadAction<string>
+    ) {
       const item = state.items.find(
         (item) =>
           item.itemId === action.payload ||
@@ -89,7 +110,10 @@ const cartSlice = createSlice({
       }
     },
 
-    removeFromCart(state, action: PayloadAction<string>) {
+    removeFromCart(
+      state,
+      action: PayloadAction<string>
+    ) {
       const index = state.items.findIndex(
         (item) =>
           item.itemId === action.payload ||
@@ -106,7 +130,10 @@ const cartSlice = createSlice({
       state.voucherCode = null
     },
 
-    applyVoucher(state, action: PayloadAction<string>) {
+    applyVoucher(
+      state,
+      action: PayloadAction<string>
+    ) {
       const code = action.payload.trim().toUpperCase()
       state.voucherCode = code || null
     },
@@ -118,6 +145,7 @@ const cartSlice = createSlice({
 })
 
 export const {
+  replaceCart,
   addToCart,
   increaseQuantity,
   decreaseQuantity,
