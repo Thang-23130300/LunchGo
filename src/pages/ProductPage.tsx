@@ -15,6 +15,7 @@ import '../styles/product-detail.scss'
 import { useFavorites } from '@/features/favorites/useFavorites'
 import ProductReviews from '@/components/ProductReviews'
 import { useSoldCount } from '@/features/products/useSoldCount'
+import { useReviews } from '@/features/reviews/useReviews'
 
 const CATEGORY_LABELS: Record<string, string> = {
   COM: 'Cơm',
@@ -31,42 +32,6 @@ const CATEGORY_LABELS: Record<string, string> = {
 
 function formatPrice(price: number): string {
   return new Intl.NumberFormat('vi-VN').format(price) + 'đ'
-}
-
-type ShareButtonProps = {
-  productName: string
-}
-
-function ShareButton({ productName }: ShareButtonProps) {
-  const [result, setResult] = useState<'copied' | 'failed'>()
-
-  async function handleCopy() {
-    const url = new URL(window.location.href)
-    url.hash = ''
-    try {
-      await navigator.clipboard.writeText(url.href)
-      setResult('copied')
-    } catch {
-      setResult('failed')
-    }
-  }
-
-  return (
-    <div className="product-detail__share-control">
-      <button
-        type="button"
-        className="site-button product-detail__share"
-        onClick={handleCopy}
-        aria-label={`Sao chép liên kết món ${productName}`}
-      >
-        Sao chép liên kết
-      </button>
-      <p className="action-status" role="status">
-        {result === 'copied' && 'Đã sao chép liên kết.'}
-        {result === 'failed' && 'Không thể sao chép. Bạn có thể dùng địa chỉ trên thanh trình duyệt.'}
-      </p>
-    </div>
-  )
 }
 
 function ProductPage() {
@@ -88,9 +53,14 @@ function ProductDetails({ id }: { id: string | undefined }) {
 
   const product = products.find((item) => item.id === id)
   const soldCount = useSoldCount(
-  id ?? '',
-  product?.baseSoldCount ?? 0
-)
+    id ?? '',
+    product?.baseSoldCount ?? 0
+  )
+  const { averageRating, reviewCount } = useReviews(
+    id ?? '',
+    product?.baseRating ?? 0,
+    product?.baseReviewCount ?? 0
+  )
   const rawCategory =
   categories.find((category) => category.id === product?.categoryId)?.name
   ?? product?.category
@@ -254,8 +224,6 @@ const categoryName =
         <div className="product-detail__actions">
           <Link className="product-detail__back" to={menuHref}>← Quay lại thực đơn</Link>
 
-          <ShareButton key={pathname + search} productName={product.name} />
-
           <button
             type="button"
             className={`product-detail__favorite ${isFavorite(product.id)
@@ -302,6 +270,18 @@ const categoryName =
             <h1 className="product-detail__name">
               {product.name}
             </h1>
+            <Link
+              className="product-detail__rating"
+              to={`${pathname}${search}#reviews`}
+            >
+              <span className="product-detail__rating-star" aria-hidden="true">★</span>
+              {reviewCount > 0 ? (
+                <>
+                  <strong>{averageRating.toLocaleString('vi-VN', { minimumFractionDigits: 1, maximumFractionDigits: 1 })}/5</strong>
+                  <span>({reviewCount} lượt đánh giá)</span>
+                </>
+              ) : <span>Chưa có đánh giá</span>}
+            </Link>
             <div className="product-detail__sold-count">
   Đã bán <strong>{soldCount}</strong> phần
 </div>
@@ -316,17 +296,22 @@ const categoryName =
             </p>
 
             <div className="product-detail__divider" />
-            <p
+            <div
               className={
                 product.isAvailable
                   ? 'product-detail__availability product-detail__availability--available'
                   : 'product-detail__availability product-detail__availability--unavailable'
               }
             >
-              <span className="product-detail__availability-dot" />
-              {product.isAvailable ? 'Đang có sẵn' : 'Tạm hết món'}
-            </p>
-            <p className="product-detail__source">Nguồn dữ liệu: {product.source}</p>
+              <svg className="product-detail__availability-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                <circle cx="12" cy="12" r="9" />
+                {product.isAvailable ? <path d="m8 12 3 3 5-6" /> : <path d="m9 9 6 6m0-6-6 6" />}
+              </svg>
+              <div>
+                <strong>{product.isAvailable ? 'Còn món' : 'Tạm hết món'}</strong>
+                <span>{product.isAvailable ? 'Có thể thêm vào giỏ hàng' : 'Hiện chưa thể đặt món này'}</span>
+              </div>
+            </div>
 
             {product.calories !== undefined && (
               <p className="product-detail__calories">
@@ -334,21 +319,19 @@ const categoryName =
               </p>
             )}
 
-            <div className="product-detail__divider" />
-
-            <div className="product-detail__ingredients">
-              <h2>NGUYÊN LIỆU</h2>
-
-              {product.ingredients.length > 0 ? (
-                <ul>
-                  {product.ingredients.map((ingredient, index) => (
-                    <li key={`${ingredient}-${index}`}>{ingredient}</li>
-                  ))}
-                </ul>
-              ) : (
-                <p>Chưa có thông tin nguyên liệu.</p>
-              )}
-            </div>
+            {product.ingredients.length > 0 && (
+              <>
+                <div className="product-detail__divider" />
+                <div className="product-detail__ingredients">
+                  <h2>NGUYÊN LIỆU</h2>
+                  <ul>
+                    {product.ingredients.map((ingredient, index) => (
+                      <li key={`${ingredient}-${index}`}>{ingredient}</li>
+                    ))}
+                  </ul>
+                </div>
+              </>
+            )}
             {productGroups.length > 0 && (
               <div className="product-detail__customization">
                 <h2>TÙY CHỌN MÓN ĂN</h2>
