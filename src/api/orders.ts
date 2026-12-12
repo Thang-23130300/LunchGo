@@ -2,7 +2,7 @@ import type { ApiOrder, DeliveryOrderInput, DeliverySettings, FulfillmentType, O
 import { getJson, patchJson, postJson } from './client'
 import { getProducts } from './products'
 import { calculateMealCount, checkPickupCapacity, isPickupDate, isPickupRules, isPickupSlot, PickupError, validatePickupOrder } from '@/features/pickup'
-import { isValidOrder, getOrderFulfillmentType } from '@/features/orders/orderValidation'
+import { isValidOrder, getOrderFulfillmentType, getOrderRequestKey } from '@/features/orders/orderValidation'
 import { calculateDeliveryEstimate, isDeliverySettings, validateDeliveryOrder } from '@/features/delivery'
 
 export interface OrderFilters {
@@ -50,12 +50,39 @@ export async function getPickupCapacity(pickupDate: string, pickupSlotId: string
 
 async function submitPickupOrder(order: PickupOrder, signal?: AbortSignal): Promise<ApiOrder> {
   if (!isValidOrder(order)) throw new PickupError('INVALID_ORDER', 'Cấu trúc đơn nhận tại quầy không hợp lệ.')
-  const [products, existing] = await Promise.all([getProducts(signal), getOrderByOrderId(order.orderId, signal)])
-  if (existing) throw new PickupError('ORDER_EXISTS', 'Mã đơn này đã được sử dụng. Kiểm tra lại đơn trước khi gửi lại.')
+  const existing = await findMatchingOrder(order, signal)
+  if (existing) return existing
+  const products = await getProducts(signal)
   validatePickupOrder(order, products)
   const capacity = await getPickupCapacity(order.pickupDate, order.pickupSlotId, calculateMealCount(order.items, products), signal)
   if (!capacity.isAvailable) throw new PickupError('SLOT_FULL', `Khung giờ này chỉ còn ${capacity.remainingMeals} phần ăn.`)
-  return postJson<ApiOrder>('orders', order, signal)
+  return postWithRecovery(order, signal)
+}
+
+/** Cùng mã và cùng nội dung trả lại đơn đã lưu; cùng mã nhưng khác nội dung vẫn báo xung đột. */
+async function findMatchingOrder(order: Order, signal?: AbortSignal): Promise<ApiOrder | null> {
+  const existing = await getOrderByOrderId(order.orderId, signal)
+  if (!existing) return null
+  if (!isValidOrder(existing) || existing.demoSeed || getOrderRequestKey(existing) !== getOrderRequestKey(order)) {
+    throw new PickupError('ORDER_EXISTS', 'Mã đơn này đã được dùng cho nội dung khác. Vui lòng kiểm tra lịch sử đơn hàng.')
+  }
+  return existing
+}
+
+/** POST có thể đã thành công dù client mất phản hồi; thử đối soát trước khi yêu cầu người dùng gửi lại. */
+async function postWithRecovery(order: Order, signal?: AbortSignal): Promise<ApiOrder> {
+  try { return await postJson<ApiOrder>('orders', order, signal) }
+  catch (error) {
+    if (!signal?.aborted) {
+      try {
+        const existing = await findMatchingOrder(order, signal)
+        if (existing) return existing
+      } catch (recoveryError) {
+        if (recoveryError instanceof PickupError && recoveryError.code === 'ORDER_EXISTS') throw recoveryError
+      }
+    }
+    throw error
+  }
 }
 
 let orderWriteQueue: Promise<void> = Promise.resolve()
@@ -78,13 +105,14 @@ export async function getDeliverySettings(signal?: AbortSignal): Promise<Deliver
 }
 
 async function submitDeliveryOrder(order: DeliveryOrderInput, signal?: AbortSignal): Promise<ApiOrder> {
-  const [products, settings, existing] = await Promise.all([
-    getProducts(signal), getDeliverySettings(signal), getOrderByOrderId(order.orderId, signal),
-  ])
-  if (existing) throw new PickupError('ORDER_EXISTS', 'Mã đơn này đã được sử dụng. Kiểm tra lại đơn trước khi gửi lại.')
+  const request = { ...order, estimatedDelivery: order.estimatedDelivery ?? null }
+  if (!isValidOrder(request)) throw new PickupError('INVALID_ORDER', 'Cấu trúc đơn giao hàng không hợp lệ.')
+  const existing = await findMatchingOrder(request, signal)
+  if (existing) return existing
+  const [products, settings] = await Promise.all([getProducts(signal), getDeliverySettings(signal)])
   const snapshot = { ...order, estimatedDelivery: calculateDeliveryEstimate(order.createdAt, settings) }
   validateDeliveryOrder(snapshot, products)
-  return postJson<ApiOrder>('orders', snapshot, signal)
+  return postWithRecovery(snapshot, signal)
 }
 
 /** Delivery không đọc khung giờ hoặc sức chứa Pickup; vẫn chặn gửi trùng mã trong cùng tab. */

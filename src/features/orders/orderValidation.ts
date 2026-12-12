@@ -1,5 +1,21 @@
 import type { DemoSeedMetadata, FulfillmentType, Order, OrderItem, PickupSlot, SelectedOption } from '@/models'
 
+/** Nội dung nghiệp vụ của lần đặt; bỏ ID, thời gian và trạng thái do server cập nhật. */
+export function getOrderRequestKey(order: Omit<Order, 'orderId' | 'createdAt'>): string {
+  function stable(value: unknown): unknown {
+    if (Array.isArray(value)) return value.map(stable)
+    if (typeof value !== 'object' || value === null) return value
+    return Object.fromEntries(Object.entries(value).sort(([a], [b]) => a.localeCompare(b)).map(([key, item]) => [key, stable(item)]))
+  }
+  return JSON.stringify(stable({
+    userId: order.userId, customer: order.customer, items: order.items,
+    subtotal: order.subtotal, discount: order.discount, voucherCode: order.voucherCode, total: order.total,
+    fulfillmentType: getOrderFulfillmentType(order),
+    paymentMethod: order.paymentMethod === 'counter' ? 'pay_at_counter' : order.paymentMethod,
+    pickupDate: order.pickupDate, pickupSlotId: order.pickupSlotId, mealCount: order.mealCount,
+  }))
+}
+
 export function isUserId(value: unknown): value is number {
   return typeof value === 'number' && Number.isSafeInteger(value) && value > 0
 }
