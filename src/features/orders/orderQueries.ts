@@ -1,68 +1,95 @@
+
 /**
- * orderQueries.ts
- *
- * Utility dùng chung cho Người 2 (review và sold count).
- * Import từ '@/features/orders/orderQueries'
+ * Utility dùng chung cho review và sold count.
  */
 
 import { getOrdersByUserId, loadOrders } from './orderStorage'
+import { mergeLocalAndApiOrders } from './orderSync'
 import type { Order } from '@/models'
 
 /**
- * Lấy tất cả đơn hàng đã HOÀN TẤT (status === 'completed').
- * Người 2 dùng để kiểm tra quyền đánh giá và tính lượt bán.
+ * Gộp đơn local và API, ưu tiên API,
+ * giữ đơn demo và loại bỏ đơn trùng.
  */
-export function getCompletedOrders(): Order[] {
-  return loadOrders().filter((o) => o.status === 'completed')
-}
-
-/**
- * Kiểm tra user có đơn hoàn tất chứa sản phẩm (productId) không.
- * Dùng để xác định xem user có quyền đánh giá sản phẩm đó không.
- *
- * @param userId   - ID số của tài khoản DummyJSON
- * @param productId - ID sản phẩm cần kiểm tra (ví dụ 'FOOD015')
- */
-export function hasCompletedOrderWithProduct(
-  userId: number,
-  productId: string
-): boolean {
-  const completed = getCompletedOrders()
-  return completed.some(
-    (o) =>
-      o.userId === userId &&
-      o.items.some((item) => item.productId === productId)
+export function getMergedOrders(
+  apiOrders: readonly Order[] = [],
+  localOrders: readonly Order[] = loadOrders(),
+): Order[] {
+  return mergeLocalAndApiOrders(
+    [...localOrders],
+    [...apiOrders],
   )
 }
 
 /**
- * Tổng số lượng đã bán của một sản phẩm (chỉ tính đơn hoàn tất).
- * Đơn bị hủy hoặc chờ KHÔNG được tính.
- *
- * @param productId - ID sản phẩm cần tính
+ * Chỉ lấy đơn hàng đã hoàn thành.
  */
-export function getSoldCountByProduct(productId: string): number {
-  const completed = getCompletedOrders()
-  return completed.reduce((total, order) => {
-    const matched = order.items
-      .filter((item) => item.productId === productId)
-      .reduce((sum, item) => sum + item.quantity, 0)
-    return total + matched
-  }, 0)
+export function getCompletedOrders(
+  orders: readonly Order[] = loadOrders(),
+): Order[] {
+  return orders.filter(
+    (order) => order.status === 'completed',
+  )
 }
 
 /**
- * Lấy tất cả đơn hoàn tất của một user cụ thể.
- * Người 2 có thể dùng để liệt kê món đủ điều kiện đánh giá.
- *
- * @param userId - ID số của tài khoản DummyJSON
+ * Kiểm tra quyền đánh giá sản phẩm.
  */
-export function getCompletedOrdersByUser(userId: number): Order[] {
-  return getOrdersByUserId(userId)
-    .filter((o) => o.status === 'completed')
+export function hasCompletedOrderWithProduct(
+  userId: number,
+  productId: string,
+  orders: readonly Order[] = loadOrders(),
+): boolean {
+  return getCompletedOrders(orders).some(
+    (order) =>
+      order.userId === userId &&
+      order.items.some(
+        (item) => item.productId === productId,
+      ),
+  )
+}
+
+/**
+ * Tính tổng số lượng sản phẩm đã bán.
+ * Chỉ tính đơn completed.
+ */
+export function getSoldCountByProduct(
+  productId: string,
+  orders: readonly Order[] = loadOrders(),
+): number {
+  return getCompletedOrders(orders).reduce(
+    (total, order) => {
+      const matched = order.items
+        .filter(
+          (item) => item.productId === productId,
+        )
+        .reduce(
+          (sum, item) => sum + item.quantity,
+          0,
+        )
+
+      return total + matched
+    },
+    0,
+  )
+}
+
+/**
+ * Lấy đơn hoàn thành của một tài khoản.
+ */
+export function getCompletedOrdersByUser(
+  userId: number,
+  orders: readonly Order[] = getOrdersByUserId(userId),
+): Order[] {
+  return getCompletedOrders(orders)
+    .filter((order) => order.userId === userId)
     .sort(
       (a, b) =>
-        new Date(b.completedAt ?? b.createdAt).getTime() -
-        new Date(a.completedAt ?? a.createdAt).getTime()
+        new Date(
+          b.completedAt ?? b.createdAt,
+        ).getTime() -
+        new Date(
+          a.completedAt ?? a.createdAt,
+        ).getTime(),
     )
 }

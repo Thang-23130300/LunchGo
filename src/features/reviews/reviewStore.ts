@@ -2,6 +2,7 @@
 import type { Review, ReviewDraft } from '@/models/review'
 import { getOrderById } from '@/features/orders/orderStorage'
 import { hasReviewedOrder } from './reviewQueries'
+import type { Order } from '@/models/order'
 import {
   loadReviews,
   saveReviews,
@@ -35,7 +36,8 @@ type SubmitReviewResult =
 export function submitReview(
   userId: number | null,
   userName: string,
-  draft: ReviewDraft
+  draft: ReviewDraft,
+  orders?: readonly Order[],
 ): SubmitReviewResult {
   if (userId === null) {
     return {
@@ -55,7 +57,13 @@ export function submitReview(
     }
   }
 
-  const order = getOrderById(draft.orderId, userId)
+const order = orders !== undefined
+  ? orders.find(
+      (order) =>
+        order.orderId === draft.orderId &&
+        order.userId === userId,
+    )
+  : getOrderById(draft.orderId, userId)
 
   if (
     !order ||
