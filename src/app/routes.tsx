@@ -9,6 +9,7 @@ import CheckoutPage from '@/pages/CheckoutPage'
 import HomePage from '@/pages/HomePage'
 import NotFoundPage from '@/pages/NotFoundPage'
 import LoginPage from '@/pages/LoginPage'
+import RegisterPage from '@/pages/RegisterPage'
 import AccountLayout, { type AccountContext } from '@/components/layouts/AccountLayout'
 import AccountProfilePage from '@/pages/AccountProfilePage'
 import OrdersPage from '@/pages/OrdersPage'
@@ -50,6 +51,7 @@ const router = createBrowserRouter(
       <Route path="cart" element={<CartPage />} loader={catalogLoader} />
       <Route path="checkout" element={<CheckoutPage />} loader={catalogLoader} />
       <Route path="login" element={<LoginPage />} />
+      <Route path="register" element={<RegisterPage />} />
       <Route element={<RequireAuth />} loader={initializeAuthSession}>
         <Route path="account" element={<AccountLayout />}>
           <Route index element={<AccountProfilePage />} />

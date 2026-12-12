@@ -24,6 +24,14 @@ export interface LoginCredentials {
   expiresInMins?: number
 }
 
+export interface RegisterCredentials {
+  username: string
+  password: string
+  email: string
+  firstName: string
+  lastName: string
+}
+
 export interface AuthTokens {
   accessToken: string
   refreshToken: string

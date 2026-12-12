@@ -1,4 +1,5 @@
 import { Navigate, useLocation, useOutletContext, useSearchParams } from 'react-router'
+import { Link } from 'react-router'
 import { useAppSelector } from '@/app/hooks'
 import { usePageTitle } from '@/app/usePageTitle'
 import Breadcrumb from '@/components/Breadcrumb'
@@ -96,12 +97,21 @@ function LoginPage() {
             </div>
           ) : (
             <>
-              <p className="login-form__demo">Tài khoản demo: <strong>emilys</strong><br />Mật khẩu: <strong>emilyspass</strong></p>
+              <p className="login-form__demo">Tài khoản: <strong>emilys</strong><br />Mật khẩu: <strong>emilyspass</strong></p>
               <button className="site-button login-form__demo-button" type="button" disabled={loading} onClick={fillDemoCredentials}>
-                Dùng tài khoản demo
+                Điền nhanh thông tin
               </button>
             </>
           )}
+          <div style={{ marginTop: 14 }}>
+            <Link
+              to="/register"
+              className="site-button"
+              style={{ display: 'flex', justifyContent: 'center', width: '100%', minHeight: 42, borderRadius: 0, fontSize: 13, alignItems: 'center', boxSizing: 'border-box' }}
+            >
+              Chưa có tài khoản?&nbsp;<span style={{ color: 'var(--site-primary)', textDecoration: 'underline' }}>Đăng ký</span>
+            </Link>
+          </div>
         </form>
       </div>
     </section>

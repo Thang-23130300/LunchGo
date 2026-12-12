@@ -13,7 +13,7 @@ export class AuthError extends Error {
   }
 }
 
-type AuthEndpoint = '/auth/login' | '/auth/me' | '/auth/refresh'
+type AuthEndpoint = '/auth/login' | '/auth/me' | '/auth/refresh' | '/users/add'
 
 // Auth uses its own host; product/order requests continue to use JSON Server.
 export async function authRequest(

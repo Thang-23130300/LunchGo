@@ -455,16 +455,7 @@ function OrderDetails({ orderId, currentUserId }: { orderId: string | undefined;
             )}
           </div>
 
-          {/* Thông tin demo nếu là đơn demo */}
-          {order.demoSeed && (
-            <div className="order-detail__status-card" style={{ marginTop: 12 }}>
-              <div style={{ fontSize: 13, color: 'var(--site-muted)', lineHeight: 1.6 }}>
-                <strong style={{ color: 'var(--site-deep)' }}>Đây là đơn hàng demo.</strong>
-                <br />
-                Không có giao dịch tiền thật. Đơn được lưu trong trình duyệt của bạn.
-              </div>
-            </div>
-          )}
+
         </div>
       </div>
 
