@@ -4,14 +4,12 @@ import { useAppSelector } from '@/app/hooks'
 import { usePageTitle } from '@/app/usePageTitle'
 import { useMenuHref } from '@/app/useMenuHref'
 import { selectCurrentUserId } from '@/features/auth/authSlice'
-import { updateOrderStatus } from '@/features/orders/orderStorage'
-import { getOrderByOrderId, updateOrderStatus as apiUpdateOrderStatus } from '@/api'
+import { cancelOrderForUser } from '@/features/orders/orderSync'
 import { getOrderFulfillmentType } from '@/features/orders/orderValidation'
 import { useOrders } from '@/features/orders/useOrders'
 import { formatPickupCode } from '@/features/orders/pickupCode'
 import { usePickupSlots, formatSlotRange } from '@/features/pickup/usePickupSlots'
-import { applyReputationEvent } from '@/features/reputation/reputationStorage'
-import type { OrderStatus } from '@/models'
+import type { Order, OrderStatus } from '@/models'
 import Breadcrumb from '@/components/Breadcrumb'
 import '@/styles/orders.scss'
 
@@ -105,15 +103,17 @@ function OrderDetails({ orderId, currentUserId }: { orderId: string | undefined;
   const ordersBaseUrl = pathname.startsWith('/account') ? '/account/orders' : '/orders'
   const ordersListUrl = ordersBaseUrl
 
-  const { orders } = useOrders(currentUserId)
+  const { orders, refresh } = useOrders(currentUserId)
   const { slots } = usePickupSlots()
-  const order = orders.find((saved) => saved.orderId === orderId) ?? null
+  const [cancelledOrder, setCancelledOrder] = useState<Order | null>(null)
+  const order = cancelledOrder ?? orders.find((saved) => saved.orderId === orderId) ?? null
 
   usePageTitle(order ? `Đơn hàng ${order.orderId}` : 'Chi tiết đơn hàng')
 
   const cancelDialogRef = useRef<HTMLDialogElement>(null)
   const [updating, setUpdating] = useState(false)
   const [updateError, setUpdateError] = useState('')
+  const updatingRef = useRef(false)
 
   /**
    * Hủy đơn: cập nhật API trước (giải phóng số phần đã đặt trong khung giờ),
@@ -121,47 +121,23 @@ function OrderDetails({ orderId, currentUserId }: { orderId: string | undefined;
    * Đơn demo (chỉ có local) bỏ qua bước API.
    */
   const handleCancel = useCallback(async () => {
-    if (!orderId || updating) return
+    if (!orderId || !order || currentUserId === null || updatingRef.current) return
+    updatingRef.current = true
     setUpdating(true)
-
-    const targetOrder = orders.find((o) => o.orderId === orderId)
-
-    let apiCancelled = false
-    let apiErrorText = ''
-
-    // 1) Đồng bộ API cho đơn thật (không phải demo).
-    if (currentUserId !== null && !targetOrder?.demoSeed) {
-      try {
-        const apiOrder = await getOrderByOrderId(orderId)
-        if (apiOrder && apiOrder.userId === currentUserId) {
-          const patched = await apiUpdateOrderStatus(orderId, 'cancelled')
-          apiCancelled = patched.status === 'cancelled'
-        }
-      } catch (error) {
-        // API lỗi/không chạy: vẫn cho hủy local, ghi chú để hiển thị.
-        apiErrorText = 'Máy chủ không phản hồi; trạng thái chỉ cập nhật trên máy này.'
-      }
+    setUpdateError('')
+    try {
+      const result = await cancelOrderForUser(order, currentUserId)
+      setCancelledOrder(result.order)
+      setUpdateError(!result.cacheSaved || !result.reputationSaved
+        ? 'Đơn đã được hủy. Trình duyệt chưa lưu đầy đủ dữ liệu cục bộ; vui lòng tải lại khi có thể lưu dữ liệu.' : '')
+      refresh()
+    } catch (error) {
+      setUpdateError(error instanceof Error ? `Chưa xác nhận hủy đơn: ${error.message}` : 'Chưa thể hủy đơn. Vui lòng thử lại.')
+    } finally {
+      updatingRef.current = false
+      setUpdating(false)
     }
-
-    // 2) Cập nhật LocalStorage (nguồn hiển thị + đơn demo).
-    const updated = updateOrderStatus(orderId, currentUserId, 'cancelled')
-
-    if (updated || apiCancelled) {
-      setUpdateError(apiErrorText)
-      // 3) Áp dụng điểm hủy đơn — guard trùng lặp nằm trong applyReputationEvent.
-      if (currentUserId !== null && targetOrder) {
-        applyReputationEvent(currentUserId, {
-          type: 'order_cancelled',
-          orderId,
-          orderTotal: targetOrder.total,
-        })
-      }
-    } else {
-      setUpdateError('Không thể hủy đơn hàng. Vui lòng tải lại trang hoặc kiểm tra quyền lưu dữ liệu của trình duyệt.')
-    }
-
-    setUpdating(false)
-  }, [orderId, currentUserId, updating, orders])
+  }, [orderId, currentUserId, order, refresh])
 
   // ── Không tìm thấy đơn ──────────────────────────────────────────────────────
   if (!order) {
