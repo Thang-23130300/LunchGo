@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react'
+import { useCallback, useEffect, useMemo, useState, useSyncExternalStore } from 'react'
 import type { Order } from '@/models'
 import { getOrders, type OrderFilters } from '@/api'
 import { getOrdersByUserId, subscribeOrders } from './orderStorage'
@@ -14,10 +14,9 @@ import { syncReputationWithOrders } from '@/features/reputation/reputationSync'
  * nhận lại focus, và khi đổi tài khoản. Đơn demo luôn giữ bản local.
  */
 export function useOrders(userId: number | null) {
-  const [apiOrders, setApiOrders] = useState<Order[]>([])
-  const [apiError, setApiError] = useState<string | null>(null)
-  const userIdRef = useRef(userId)
-  userIdRef.current = userId
+  const [apiSnapshot, setApiSnapshot] = useState<{ userId: number; orders: Order[]; error: string | null } | null>(null)
+  const [revision, setRevision] = useState(0)
+  const refresh = useCallback(() => setRevision((value) => value + 1), [])
 
   const snapshot = useSyncExternalStore(
     subscribeOrders,
@@ -32,26 +31,30 @@ export function useOrders(userId: number | null) {
   // Fetch (và fetch lại) đơn từ API theo userId.
   useEffect(() => {
     let cancelled = false
-    if (userId === null) {
-      setApiOrders([])
-      setApiError(null)
-      return
-    }
+    if (userId === null) return
+    let controller: AbortController | undefined
+    let requestId = 0
 
-    const load = (signal?: AbortSignal) => {
+    const load = () => {
+      controller?.abort()
+      controller = new AbortController()
+      const signal = controller.signal
+      const currentRequest = ++requestId
       const filters: OrderFilters = { userId }
       getOrders(filters, signal)
         .then((orders) => {
-          if (cancelled) return
+          if (cancelled || signal.aborted || currentRequest !== requestId) return
           const valid = filterValidApiOrders(orders)
           // Chỉ giữ đơn thuộc đúng tài khoản (phòng API trả rộng).
-          setApiOrders(valid.filter((order) => order.userId === userId))
-          setApiError(null)
+          setApiSnapshot({ userId, orders: valid.filter((order) => order.userId === userId), error: null })
         })
         .catch(() => {
-          if (cancelled) return
+          if (cancelled || signal.aborted || currentRequest !== requestId) return
           // API offline → vẫn hiển thị đơn local, không chặn giao diện.
-          setApiError('Không tải được đơn từ máy chủ; hiển thị dữ liệu đã lưu.')
+          setApiSnapshot((previous) => ({
+            userId, orders: previous?.userId === userId ? previous.orders : [],
+            error: 'Không tải được đơn từ máy chủ; hiển thị dữ liệu đã lưu.',
+          }))
         })
     }
 
@@ -63,14 +66,18 @@ export function useOrders(userId: number | null) {
     window.addEventListener('lunchgo:orders-changed', onOrdersChanged)
     return () => {
       cancelled = true
+      controller?.abort()
       window.removeEventListener('focus', onFocus)
       window.removeEventListener('lunchgo:orders-changed', onOrdersChanged)
     }
-  }, [userId])
+  }, [userId, revision])
 
   const orders = useMemo(
-    () => mergeLocalAndApiOrders(localOrders, apiOrders),
-    [localOrders, apiOrders],
+    () => userId === null ? [] : mergeLocalAndApiOrders(
+      localOrders.filter((order) => order.userId === userId),
+      apiSnapshot?.userId === userId ? apiSnapshot.orders : [],
+    ),
+    [localOrders, apiSnapshot, userId],
   )
 
   // Đối soát điểm uy tín: đơn completed/cancelled chưa có event sẽ được
@@ -81,5 +88,5 @@ export function useOrders(userId: number | null) {
     syncReputationWithOrders(userId, orders)
   }, [userId, orders])
 
-  return { orders, apiError }
+  return { orders, apiError: apiSnapshot?.userId === userId ? apiSnapshot.error : null, refresh }
 }

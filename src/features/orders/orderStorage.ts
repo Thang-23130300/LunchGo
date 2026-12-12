@@ -88,6 +88,17 @@ export function addOrder(order: Order, storage: KeyValueStorage | undefined = ge
   return persistOrders(getOrdersKey(order.userId), [...orders, order], storage)
 }
 
+/** Ghi snapshot API đã xác nhận, không ghi đè đơn demo trùng mã. */
+export function cacheApiOrder(order: Order, storage: KeyValueStorage | undefined = getBrowserStorage()): boolean {
+  if (!isValidOrder(order) || order.demoSeed) return false
+  const current = loadUserOrders(order.userId, storage)
+  const existing = current.find((saved) => saved.orderId === order.orderId)
+  if (existing?.demoSeed) return false
+  const next = current.filter((saved) => saved.orderId !== order.orderId)
+  next.push(order)
+  return persistOrders(getOrdersKey(order.userId), next, storage)
+}
+
 /** Thay phiên bản seed của đúng người phụ trách, giữ đơn tự đặt và trạng thái đã sửa. */
 export function installDemoOrders(
   userId: number,

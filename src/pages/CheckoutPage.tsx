@@ -10,7 +10,6 @@ import { fetchUserProfile, restoreSession, selectAuth, selectCurrentUser, select
 import { getAccountContact } from '@/features/account/accountProfile'
 import { buildLoginHref } from '@/features/auth/loginForm'
 import { createPickupOrder, createDeliveryOrder } from '@/api'
-import type { PickupOrder, DeliveryOrderInput } from '@/models'
 import { useDeliveryEstimate } from '@/features/checkout/useDeliveryEstimate'
 import { addOrder } from '@/features/orders/orderStorage'
 import { isUserBanned } from '@/features/reputation/reputationStorage'
@@ -18,7 +17,7 @@ import { isCartItemTypesValid } from '@/features/reputation/reputationRules'
 import { getReputation } from '@/features/reputation/reputationStorage'
 import type { AppliedVoucher } from '@/models/voucher'
 import type { ConfirmedOrder, CustomerInfo, OrderDraftItem } from '@/features/checkout/orderTypes'
-import { generateOrderId } from '@/features/checkout/orderTypes'
+import { getCheckoutAttempt, findCheckoutAttempt, clearCheckoutAttempt } from '@/features/checkout/orderTypes'
 import PickupForm from '@/features/checkout/PickupForm'
 import { usePickupSchedule } from '@/features/checkout/usePickupSchedule'
 import DeliveryForm from '@/features/checkout/DeliveryForm'
@@ -467,6 +466,31 @@ function AccountCheckout() {
   const formErrors = validateForm(info)
   if (mode === 'pickup') delete formErrors.address
 
+  const base = {
+    userId: currentUserId,
+    customer: {
+      customerName: info.customerName.trim(),
+      phone: info.phone.trim(),
+      address: mode === 'pickup' ? '' : info.address.trim(),
+      note: info.note.trim(),
+    },
+    items: orderItems,
+    subtotal: total,
+    discount,
+    voucherCode: voucherCode,
+    total: grandTotal,
+    paymentStatus: 'unpaid' as const,
+    status: 'placed' as const,
+  }
+
+  const draft = mode === 'pickup'
+    ? { ...base, fulfillmentType: 'pickup' as const, paymentMethod: 'pay_at_counter' as const, pickupDate: schedule.date, pickupSlotId: schedule.slotId, mealCount: schedule.mealCount ?? 0 }
+    : { ...base, fulfillmentType: 'delivery' as const, paymentMethod: 'cod' as const }
+  // Lần gửi trước có thể đã chiếm chỗ trên API dù client chưa nhận phản hồi.
+  // Cho phép đối soát cùng mã; Service vẫn kiểm tra sức chứa nếu đơn chưa tồn tại.
+  const pendingAttempt = findCheckoutAttempt(draft)
+  const fulfillmentReady = (mode === 'pickup' ? schedule.mealCount !== null && (schedule.valid || !!pendingAttempt) : delivery.ready || !!pendingAttempt)
+
   function visibleError(field: keyof CustomerInfo) {
     return invalidAttempts > 0 || touched[field] ? formErrors[field] : undefined
   }
@@ -483,7 +507,7 @@ function AccountCheckout() {
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault()
     if (!currentUser || currentUserId === null || !canCheckout || hasConfirmed.current || submittingRef.current || submitting || auth.status === 'idle' || auth.status === 'loading' || (auth.tokens && !auth.user)) return
-    if (mode === 'pickup' ? !schedule.valid || schedule.mealCount === null : !delivery.ready) return
+    if (!fulfillmentReady) return
 
     if (Object.keys(formErrors).length > 0) {
       setInvalidAttempts((attempts) => attempts + 1)
@@ -504,39 +528,23 @@ function AccountCheckout() {
       }
     }
 
-    const base = {
-      orderId: generateOrderId(),
-      userId: currentUserId,
-      customer: {
-        customerName: info.customerName.trim(),
-        phone: info.phone.trim(),
-        address: mode === 'pickup' ? '' : info.address.trim(),
-        note: info.note.trim(),
-      },
-      items: orderItems,
-      subtotal: total,
-      discount,
-      voucherCode: voucherCode,
-      total: grandTotal,
-      paymentStatus: 'unpaid' as const,
-      status: 'placed' as const,
-      createdAt: new Date().toISOString(),
-    }
+    const attempt = getCheckoutAttempt(draft)
 
     submittingRef.current = true
     setSubmitting(true)
     setSubmitError(null)
 
     try {
-      const order = mode === 'pickup'
-        ? await createPickupOrder({ ...base, fulfillmentType: 'pickup', paymentMethod: 'pay_at_counter', pickupDate: schedule.date, pickupSlotId: schedule.slotId, mealCount: schedule.mealCount! } satisfies PickupOrder)
-        : await createDeliveryOrder({ ...base, fulfillmentType: 'delivery', paymentMethod: 'cod' } satisfies DeliveryOrderInput)
+      const order = draft.fulfillmentType === 'pickup'
+        ? await createPickupOrder({ ...draft, ...attempt })
+        : await createDeliveryOrder({ ...draft, ...attempt })
       const slot = schedule.slots.find(s => s.id === schedule.slotId)
       if (mode === 'pickup' && slot) setPickupSlotLabel(slot.startTime + ' – ' + slot.endTime)
       hasConfirmed.current = true
       try { addOrder(order) } catch (error) { console.warn('Order cache failed', error) }
       setConfirmedOrder(order)
       dispatch(clearCart())
+      clearCheckoutAttempt(currentUserId, order.orderId)
     } catch (error) {
       setSubmitError(error instanceof Error ? error.message : 'Không thể gửi đơn. Giỏ hàng vẫn được giữ.')
       if (mode === 'pickup') schedule.retry()
@@ -705,7 +713,7 @@ function AccountCheckout() {
             grandTotal={grandTotal}
             appliedVoucher={appliedVoucher}
             voucherError={voucherError}
-            canCheckout={canCheckout && !!currentUser && currentUserId !== null && (mode === 'pickup' ? schedule.valid : delivery.ready)}
+            canCheckout={canCheckout && !!currentUser && currentUserId !== null && fulfillmentReady}
             submitting={submitting}
             onIncrease={(id) => dispatch(increaseQuantity(id))}
             onDecrease={(id) => dispatch(decreaseQuantity(id))}
