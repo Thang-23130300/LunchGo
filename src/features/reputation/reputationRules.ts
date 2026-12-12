@@ -28,6 +28,29 @@ import { TIER_MAX_ITEM_TYPES } from '@/models/reputation'
 
 export { TIER_MAX_ITEM_TYPES }
 
+// ── Helper thời gian theo giờ địa phương (Việt Nam, UTC+7) ────────────────────
+// Không dùng toISOString(): chuyển ngày đầu tháng local sang UTC có thể lùi
+// tháng (00:00 ngày 1/11 → 17:00 ngày 31/10 UTC), làm xét sai tháng thưởng.
+
+function pad2(value: number): string {
+  return String(value).padStart(2, '0')
+}
+
+/** "YYYY-MM" theo giờ địa phương. */
+export function formatYearMonth(date: Date): string {
+  return `${date.getFullYear()}-${pad2(date.getMonth() + 1)}`
+}
+
+/** Tháng liền trước theo giờ địa phương; xử lý lùi năm (01 → 12 của năm trước). */
+export function previousYearMonth(date: Date): string {
+  return formatYearMonth(new Date(date.getFullYear(), date.getMonth() - 1, 1))
+}
+
+/** "YYYY-MM-DD" theo giờ địa phương, dùng làm key dailyScoreLog. */
+export function formatDayKey(date: Date): string {
+  return `${formatYearMonth(date)}-${pad2(date.getDate())}`
+}
+
 /** Điểm khởi đầu khi tạo hồ sơ mới. */
 export const INITIAL_SCORE = 100
 export const MIN_SCORE = 0
@@ -116,16 +139,22 @@ export function applyEvent(
   const newScore = clamp(record.score + event.delta, MIN_SCORE, MAX_SCORE)
   const newTier = getTier(newScore)
 
-  // Ghi nhận điểm hôm nay cho log tháng hoàn hảo
-  const today = new Date(event.appliedAt).toISOString().slice(0, 10)
-  const dailyScoreLog = { ...record.dailyScoreLog, [today]: newScore }
+  // Ghi nhận điểm thấp nhất trong ngày cho log tháng hoàn hảo.
+  // Ngày tính theo giờ địa phương của thời điểm sự kiện.
+  const dayKey = formatDayKey(new Date(event.appliedAt))
+  const loggedScore = record.dailyScoreLog[dayKey]
+  const dailyScoreLog = {
+    ...record.dailyScoreLog,
+    // Giữ điểm thấp nhất đã ghi; điểm cao hơn không ghi đè.
+    [dayKey]: loggedScore === undefined || newScore < loggedScore ? newScore : loggedScore,
+  }
 
   // Kiểm tra cấm mua: hạng Đồng + no_pickup
   let banned = record.banned
   let bannedOnMonth = record.bannedOnMonth
   if (event.type === 'no_pickup' && newTier === 'bronze') {
     banned = true
-    bannedOnMonth = new Date(event.appliedAt).toISOString().slice(0, 7) // "YYYY-MM"
+    bannedOnMonth = formatYearMonth(new Date(event.appliedAt))
   }
 
   return {
@@ -142,8 +171,8 @@ export function applyEvent(
 /** Kiểm tra xem ban có hết hạn chưa (sang tháng mới). */
 export function isBanExpired(record: ReputationRecord, now: Date = new Date()): boolean {
   if (!record.banned || !record.bannedOnMonth) return false
-  const currentMonth = now.toISOString().slice(0, 7)
-  return currentMonth > record.bannedOnMonth
+  // So sánh tháng theo giờ địa phương, cùng định dạng "YYYY-MM".
+  return formatYearMonth(now) > record.bannedOnMonth
 }
 
 /**
@@ -156,7 +185,7 @@ export function isPerfectMonth(
   yearMonth: string,
   now: Date = new Date(),
 ): boolean {
-  const currentMonth = now.toISOString().slice(0, 7)
+  const currentMonth = formatYearMonth(now)
   if (yearMonth >= currentMonth) return false // chưa hết tháng
 
   const [year, month] = yearMonth.split('-').map(Number)
