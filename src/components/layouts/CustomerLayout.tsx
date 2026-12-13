@@ -10,6 +10,7 @@ function CustomerLayout({ loading = false }: { loading?: boolean }) {
   const location = useLocation()
   const isHome = useMatch('/') !== null
   const isMenu = useMatch('/menu') !== null
+  const isProduct = useMatch('/product/:id') !== null
   const user = useAppSelector(selectCurrentUser)
   const authLoading = useAppSelector(selectAuthLoading)
   const cartQuantity = useAppSelector((state) =>
@@ -27,13 +28,13 @@ function CustomerLayout({ loading = false }: { loading?: boolean }) {
   const navigation = createSiteNavigation(menuHref, user || authLoading ? '/account' : loginHref)
 
   return (
-    <div className="site-shell">
+    <div className={`site-shell${isProduct ? ' site-shell--product' : ''}`}>
       <a className="site-skip-link" href="#noi-dung-chinh">Bỏ qua đến nội dung chính</a>
       <SiteHeader menuHref={menuHref} cartQuantity={cartQuantity} navigation={navigation} user={user} authLoading={authLoading} />
       <main id="noi-dung-chinh" tabIndex={-1} aria-busy={loading || undefined} className={isHome ? 'page-content' : 'page-content page-content--inner'}>
         {loading ? <p className={isHome ? 'site-container py-4' : undefined} role="status">Đang tải dữ liệu LunchGo...</p> : <Outlet context={menuHref} />}
       </main>
-      <SiteFooter menuHref={menuHref} compact={!isHome} navigation={navigation} />
+      <SiteFooter menuHref={menuHref} compact={!isHome && !isProduct} navigation={navigation} />
     </div>
   )
 }
