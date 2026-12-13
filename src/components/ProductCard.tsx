@@ -8,6 +8,7 @@ import { useSoldCount } from '@/features/products/useSoldCount'
 
 interface ProductCardProps {
   product: LunchProduct
+  variant?: 'default' | 'related'
   menuHref?: string
   categoryName?: string
   onAddToCart: (productId: string) => void
@@ -23,6 +24,7 @@ const priceFormatter = new Intl.NumberFormat('vi-VN')
 
 function ProductCard({
   product,
+  variant = 'default',
   menuHref = '/menu',
   categoryName,
   onAddToCart,
@@ -53,7 +55,7 @@ const soldCount =
   soldCountOverride ?? calculatedSoldCount
 
   return (
-    <article className="product-card">
+    <article className={`product-card${variant === 'related' ? ' product-card--related' : ''}`}>
       <div className="product-card__media">
         <Link
           to={`/product/${encodeURIComponent(product.id)}`}
@@ -95,13 +97,17 @@ const soldCount =
       </div>
 
       <div className="product-card__body">
-        <p className="product-card__category">
-          {categoryName ?? product.category}
-        </p>
-
-        <h3 className="product-card__name">
-          {product.name}
-        </h3>
+        {variant === 'related' ? (
+          <>
+            <h3 className="product-card__name"><Link to={`/product/${encodeURIComponent(product.id)}`} state={{ fromMenu: menuHref }}>{product.name}</Link></h3>
+            <p className="product-card__category">{categoryName ?? product.category}</p>
+          </>
+        ) : (
+          <>
+            <p className="product-card__category">{categoryName ?? product.category}</p>
+            <h3 className="product-card__name">{product.name}</h3>
+          </>
+        )}
 
         <p className="product-card__description">
           {product.description ||
@@ -119,7 +125,7 @@ const soldCount =
               : '—'}
           </span>
 
-          <span>({reviewCount} đánh giá)</span>
+          {variant !== 'related' && <span>({reviewCount} đánh giá)</span>}
           <span>Đã bán {soldCount}</span>
         </div>
 
@@ -140,14 +146,14 @@ const soldCount =
                 : 'Tạm hết món'}
             </button>
 
-            <Link
+            {variant !== 'related' && <Link
               className="site-button"
               to={`/product/${encodeURIComponent(product.id)}`}
               state={{ fromMenu: menuHref }}
               aria-label={`Chi tiết món ${product.name}`}
             >
               Chi tiết →
-            </Link>
+            </Link>}
           </div>
 
           {statusMessage && (
