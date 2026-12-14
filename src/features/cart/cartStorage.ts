@@ -140,7 +140,7 @@ export function saveCart(
     ? CART_STORAGE_KEY
     : getCartStorageKey(userId)
 
-  writeJson(
+  return writeJson(
     key,
     {
       version: CART_STORAGE_VERSION,

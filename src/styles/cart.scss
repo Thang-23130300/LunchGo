@@ -361,3 +361,12 @@
 .cart-options-dialog input { accent-color: #54745b; }
 .cart-options-dialog__actions { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 10px; }
 .cart-options-dialog button:disabled { opacity: .5; cursor: not-allowed; }
+
+.cart-page__dialog { border-radius: 14px; }
+.cart-page__danger { background: #b42318; color: white; border-color: #b42318; }
+.cart-page__danger:hover { background: #912018; color: white; }
+.cart-save-note { display: flex; align-items: center; gap: 12px; padding: 14px 16px; margin-top: 20px; background: #eaf0e8; border: 1px solid #d8ded7; border-radius: 12px; color: #202820; }
+.cart-save-note > span { display: grid; place-items: center; flex: 0 0 32px; height: 32px; border-radius: 50%; background: #54745b; color: white; }
+.cart-save-note p { margin: 4px 0 0; font-size: 14px; }
+.cart-save-note--error { background: #fff1f0; border-color: #fecaca; }
+.cart-save-note--error > span { background: #b42318; }

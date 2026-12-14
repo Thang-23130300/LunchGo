@@ -2,6 +2,10 @@ import { useEffect, useRef, useState } from 'react'
 import { Link, useOutletContext, useRevalidator } from 'react-router'
 import { useAppDispatch, useAppSelector } from '@/app/hooks'
 import { usePageTitle } from '@/app/usePageTitle'
+import ActionToast from '@/components/ActionToast'
+import { useActionToast } from '@/components/useActionToast'
+import { useStore } from 'react-redux'
+import type { RootState } from '@/app/store'
 import Breadcrumb from '@/components/Breadcrumb'
 import CartOptionsDialog from '@/components/CartOptionsDialog'
 import { getCartOptionGroups } from '@/features/cart/cartOptions'
@@ -29,6 +33,9 @@ function formatPrice(price: number) {
 function CartPage() {
   usePageTitle('Giỏ hàng')
   const dispatch = useAppDispatch()
+  const appStore = useStore<RootState>()
+  const saved = useAppSelector(state => state.cartPersistence.saved)
+  const { toast, notify, dismiss } = useActionToast()
   const { lines, totalQuantity, total, discount, grandTotal, voucherCode, appliedVoucher, voucherError, canCheckout } = useAppSelector(selectCartSummary)
   const foodTotal = lines.reduce((sum, line) => sum + (line.lineTotal === null ? 0 : (line.unitPrice - line.optionsTotal) * line.quantity), 0)
   const addonTotal = total - foodTotal
@@ -81,10 +88,13 @@ function CartPage() {
     setVoucherTouched(true)
     if (!voucherInput.trim()) return
     dispatch(applyVoucher(voucherInput))
+    const result = selectCartSummary(appStore.getState())
+    notify(result.appliedVoucher ? { title: "Áp dụng voucher thành công", description: `Giảm ${formatPrice(result.discount)}` } : { title: "Không thể áp dụng voucher", description: result.voucherError ?? "Vui lòng kiểm tra lại mã.", error: true })
   }
 
   function handleRemoveVoucher() {
     dispatch(removeVoucher())
+    notify({ title: "Đã bỏ voucher", description: "Tổng đơn hàng đã được cập nhật." })
     setVoucherInput('')
     setVoucherTouched(false)
   }
@@ -92,6 +102,7 @@ function CartPage() {
   return (
     <section className="cart-page">
       {editingLine?.product && editingLine.lineTotal !== null && editing && <CartOptionsDialog key={editing.id} productId={editingLine.productId} name={editingLine.product.name} price={editingLine.product.price} quantity={editingLine.quantity} selectedIds={editingLine.selectedOptions.map(option => option.id)} onClose={() => setEditing(null)} onSave={ids => { dispatch(updateCartItemOptions({ itemId: editing.id, selectedOptionIds: ids })); setEditing(null) }} />}
+      <ActionToast message={toast} onClose={dismiss} />
       <Breadcrumb items={cartBreadcrumb} />
       <div className="cart-page__header">
         <div>
@@ -170,7 +181,7 @@ function CartPage() {
                               type="button"
                               aria-label={`Giảm số lượng ${lineLabel}`}
                               disabled={quantity <= 1}
-                              onClick={() => dispatch(decreaseQuantity(lineId))}
+                              onClick={() => { dispatch(decreaseQuantity(lineId)); notify({ title: "Giảm số lượng", description: product?.name ?? "Món không khả dụng" }) }}
                             >
                               −
                             </button>
@@ -180,7 +191,7 @@ function CartPage() {
                             <button
                               type="button"
                               aria-label={`Tăng số lượng ${lineLabel}`}
-                              onClick={() => dispatch(increaseQuantity(lineId))}
+                              onClick={() => { dispatch(increaseQuantity(lineId)); notify({ title: "Tăng số lượng", description: product?.name ?? "Món không khả dụng" }) }}
                             >
                               +
                             </button>
@@ -201,7 +212,7 @@ function CartPage() {
                     <button
                       type="button"
                       className="cart-item__remove"
-                      onClick={() => dispatch(removeFromCart(lineId))}
+                      onClick={() => { dispatch(removeFromCart(lineId)); notify({ title: "Đã xóa sản phẩm", description: product?.name ?? "Món không khả dụng" }) }}
                       aria-label={product ? `Xóa ${lineLabel} khỏi giỏ hàng` : `Xóa món không khả dụng ở dòng ${index + 1}`}
                     >
                       <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7M14 10v7" /></svg>
@@ -302,18 +313,11 @@ function CartPage() {
             </aside>
           </div>
 
-          {canProceed ? (
-            <div className="page-note">
-              <strong>Giỏ hàng được lưu lại</strong>
-              <p>Các món vẫn có trong giỏ khi bạn tải lại trang.</p>
+          {!canProceed && !banned && !itemTypesExceeded && (
+            <div className="cart-page__warning" role="alert">
+              <strong>Không thể thanh toán khi còn món không khả dụng.</strong>
+              <p>Hãy xóa món không khả dụng để tiếp tục.</p>
             </div>
-          ) : (
-            !banned && !itemTypesExceeded && (
-              <div className="cart-page__warning" role="alert">
-                <strong>Không thể thanh toán khi còn món không khả dụng.</strong>
-                <p>Hãy xóa món không khả dụng để tiếp tục.</p>
-              </div>
-            )
           )}
 
           <dialog
@@ -322,17 +326,27 @@ function CartPage() {
             aria-labelledby="clear-cart-title"
             aria-describedby="clear-cart-description"
             onClose={(event) => {
-              if (event.currentTarget.returnValue === 'clear') dispatch(clearCart())
+              if (event.currentTarget.returnValue === 'clear') {
+                dispatch(clearCart())
+                notify({ title: 'Đã xóa toàn bộ giỏ hàng', description: 'Bạn có thể tiếp tục chọn món trong thực đơn.' })
+              }
             }}
           >
             <h2 id="clear-cart-title">Xóa toàn bộ giỏ hàng?</h2>
-            <p id="clear-cart-description">Tất cả món trong giỏ sẽ bị xóa.</p>
+            <p id="clear-cart-description">Tất cả món và Add-on đã chọn sẽ được xóa khỏi giỏ hàng.</p>
             <form method="dialog">
               <button ref={cancelButton} type="submit" value="cancel" className="site-button">Hủy</button>
-              <button type="submit" value="clear" className="site-button site-button--primary">Xóa toàn bộ</button>
+              <button type="submit" value="clear" className="site-button cart-page__danger">Xóa toàn bộ</button>
             </form>
           </dialog>
         </>
+      )}
+      {status === 'ready' && (lines.length > 0 || !saved) && (
+        <div className={`cart-save-note${saved ? '' : ' cart-save-note--error'}`} role={saved ? 'status' : 'alert'}>
+          <span aria-hidden="true">{saved ? '✓' : '!'}</span>
+          <div><strong>{saved ? 'Giỏ hàng đã được lưu' : 'Chưa lưu được giỏ hàng'}</strong>
+          <p>{saved ? 'Các món và tùy chọn vẫn còn khi bạn tải lại trang.' : 'Dữ liệu có thể mất khi tải lại.'}</p></div>
+        </div>
       )}
     </section>
   )
