@@ -13,6 +13,7 @@ type Props = {
 export default function PickupForm({ info, visibleError, handleChange, handleBlur, schedule }: Props) {
   return (
     <>
+      <div className="checkout-recipient-grid">
       <FormField
                   id="checkout-name"
                   label="Họ và tên"
@@ -38,6 +39,7 @@ export default function PickupForm({ info, visibleError, handleChange, handleBlu
                   onBlur={() => handleBlur('phone')}
                 />
                 
+      </div>
                 <FormField
                   id="checkout-note"
                   label="Ghi chú"
@@ -48,7 +50,8 @@ export default function PickupForm({ info, visibleError, handleChange, handleBlu
                   onChange={(v) => handleChange('note', v)}
                   onBlur={() => handleBlur('note')}
                 />
-      <p className="checkout-pickup-location">Địa điểm nhận món: Quầy LunchGo</p>
+      <h2 className="checkout-form-card__section-title">3. Khung giờ nhận món</h2>
+      <p className="checkout-pickup-location">Địa điểm nhận món: Quầy LunchGo. Xuất trình mã nhận món và đến đúng giờ đã chọn.</p>
       <section className="checkout-schedule" aria-label="Lịch nhận món">
         <label htmlFor="pickup-date">Ngày nhận món *</label>
         <input id="pickup-date" className="form-control" type="date" value={schedule.date} onChange={e => schedule.setDate(e.target.value)} />
@@ -65,7 +68,7 @@ export default function PickupForm({ info, visibleError, handleChange, handleBlu
               return <label key={slot.id} className="checkout-schedule__slot">
                 <input type="radio" name="pickup-slot" checked={schedule.slotId === slot.id} disabled={!available} onChange={() => schedule.setSlotId(slot.id)} />
                 <strong>{slot.startTime} – {slot.endTime}</strong>
-                <span>{!slot.isActive ? 'Ngừng hoạt động' : capacity ? 'Đã đặt ' + capacity.reservedMeals + ' · Còn ' + capacity.remainingMeals + ' phần' : 'Chưa có dữ liệu'}</span>
+                <span>{!slot.isActive ? 'Ngừng hoạt động' : capacity ? capacity.remainingMeals === 0 ? 'Đã đầy' : 'Còn ' + capacity.remainingMeals + ' phần' : 'Chưa có dữ liệu'}</span>
                 {slot.isActive && capacity && !capacity.isAvailable && <span>Không đủ sức chứa</span>}
               </label>
             })}
