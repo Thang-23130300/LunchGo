@@ -30,6 +30,7 @@ function SiteHeader({ menuHref, cartQuantity, navigation, user, authLoading }: S
   const productRoute = useMatch('/product/:id')
   const accountRoute = useMatch('/account/*')
   const ordersRoute = useMatch('/orders/*')
+  const authRoute = /^\/login\/?$/.test(useLocation().pathname)
   const accountMenu = useRef<HTMLDetailsElement>(null)
   const navigationState = { fromMenu: menuHref }
   const primaryLinks = [navigation.home, navigation.menu, navigation.cart, { id: 'checkout', to: '/checkout', label: 'Thanh toán' }]
@@ -93,7 +94,7 @@ function SiteHeader({ menuHref, cartQuantity, navigation, user, authLoading }: S
               </div>
             </details>
           ) : (
-            <NavLink className="site-account-link" to={navigation.account.to} state={navigationState} aria-label="Tài khoản" title="Đăng nhập tài khoản">
+            <NavLink className="site-account-link" data-active={authRoute || undefined} to={navigation.account.to} state={navigationState} aria-label="Tài khoản" title="Đăng nhập tài khoản">
               <HeaderIcon name="account" /><span className="site-action-label">Tài khoản</span>
             </NavLink>
           )}
