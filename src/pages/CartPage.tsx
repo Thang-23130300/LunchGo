@@ -3,8 +3,10 @@ import { Link, useOutletContext, useRevalidator } from 'react-router'
 import { useAppDispatch, useAppSelector } from '@/app/hooks'
 import { usePageTitle } from '@/app/usePageTitle'
 import Breadcrumb from '@/components/Breadcrumb'
+import CartOptionsDialog from '@/components/CartOptionsDialog'
+import { getCartOptionGroups } from '@/features/cart/cartOptions'
 import DishImage from '@/components/DishImage'
-import { applyVoucher, clearCart, decreaseQuantity, increaseQuantity, removeFromCart, removeVoucher } from '@/features/cart/cartSlice'
+import { applyVoucher, clearCart, decreaseQuantity, increaseQuantity, removeFromCart, removeVoucher, updateCartItemOptions } from '@/features/cart/cartSlice'
 import { selectCartSummary } from '@/features/cart/cartSummary'
 import { selectCatalog } from '@/features/catalog/catalogSlice'
 import { selectCurrentUserId, selectIsAuthenticated } from '@/features/auth/authSlice'
@@ -28,6 +30,8 @@ function CartPage() {
   usePageTitle('Giỏ hàng')
   const dispatch = useAppDispatch()
   const { lines, totalQuantity, total, discount, grandTotal, voucherCode, appliedVoucher, voucherError, canCheckout } = useAppSelector(selectCartSummary)
+  const foodTotal = lines.reduce((sum, line) => sum + (line.lineTotal === null ? 0 : (line.unitPrice - line.optionsTotal) * line.quantity), 0)
+  const addonTotal = total - foodTotal
   const { status } = useAppSelector(selectCatalog)
   const { state: revalidationState, revalidate } = useRevalidator()
   const menuHref = useOutletContext<string>()
@@ -54,6 +58,8 @@ function CartPage() {
   const cancelButton = useRef<HTMLButtonElement>(null)
   const emptyHeading = useRef<HTMLHeadingElement>(null)
   const hadItems = useRef(lines.length > 0)
+  const [editing, setEditing] = useState<{ id: string; owner: typeof userId } | null>(null)
+  const editingLine = editing && editing.owner === userId ? lines.find(line => (line.itemId ?? line.productId) === editing.id) : undefined
   const [voucherInput, setVoucherInput] = useState('')
   const [voucherTouched, setVoucherTouched] = useState(false)
 
@@ -85,6 +91,7 @@ function CartPage() {
 
   return (
     <section className="cart-page">
+      {editingLine?.product && editingLine.lineTotal !== null && editing && <CartOptionsDialog key={editing.id} productId={editingLine.productId} name={editingLine.product.name} price={editingLine.product.price} quantity={editingLine.quantity} selectedIds={editingLine.selectedOptions.map(option => option.id)} onClose={() => setEditing(null)} onSave={ids => { dispatch(updateCartItemOptions({ itemId: editing.id, selectedOptionIds: ids })); setEditing(null) }} />}
       <Breadcrumb items={cartBreadcrumb} />
       <div className="cart-page__header">
         <div>
@@ -94,7 +101,7 @@ function CartPage() {
           )}
         </div>
         {status === 'ready' && lines.length > 0 && (
-          <button type="button" className="site-button" onClick={openClearDialog}>Xóa toàn bộ</button>
+          <button type="button" className="site-button cart-page__clear" onClick={openClearDialog}>Xóa toàn bộ</button>
         )}
       </div>
 
@@ -133,7 +140,8 @@ function CartPage() {
           <div className="cart-page__layout">
             <div className="cart-page__items">
               <h2 className="visually-hidden">Danh sách món ăn</h2>
-              {lines.map(({ itemId, productId, product, quantity, lineTotal, unitPrice, selectedOptions }, index) => {
+              <div className="cart-page__list">
+              {lines.map(({ itemId, productId, product, quantity, lineTotal, selectedOptions }, index) => {
                 const lineId = itemId ?? productId
                 const lineLabel = [product?.name, ...selectedOptions.map(({ name }) => name)].join(', ')
 
@@ -144,18 +152,19 @@ function CartPage() {
                         <DishImage src={product.image} name={product.name} className="cart-item__image" />
                         <div className="cart-item__details">
                           <h3>{product.name}</h3>
-                          <p className="cart-item__price">{formatPrice(unitPrice)}</p>
+                          <p className="cart-item__price">Đơn giá món: {formatPrice(product.price)} / phần</p>
                           {selectedOptions.length > 0 && (
                             <div className="cart-item__options">
-                              <p>Tùy chọn đã chọn:</p>
+                              <p>Topping đã chọn</p>
                               {selectedOptions.map(({ id, name, additionalPrice }) => (
                                 <div className="cart-item__option" key={id}>
-                                  <span>{name}</span>
+                                  <span>+ {name}</span>
                                   <span>{additionalPrice > 0 ? `+${formatPrice(additionalPrice)}` : 'Miễn phí'}</span>
                                 </div>
                               ))}
                             </div>
                           )}
+                          {getCartOptionGroups(productId).length > 0 && <button type="button" className="cart-item__edit-options" onClick={() => setEditing({ id: lineId, owner: userId })}>{selectedOptions.length ? 'Chỉnh sửa topping' : 'Thêm topping'}</button>}
                           <div className="cart-item__quantity">
                             <button
                               type="button"
@@ -176,7 +185,7 @@ function CartPage() {
                               +
                             </button>
                           </div>
-                          <p className="cart-item__total">Thành tiền: {formatPrice(lineTotal)}</p>
+
                         </div>
                       </>
                     ) : (
@@ -188,35 +197,36 @@ function CartPage() {
                         </div>
                       </>
                     )}
+                    <div className="cart-item__actions">
                     <button
                       type="button"
-                      className="site-button cart-item__remove"
+                      className="cart-item__remove"
                       onClick={() => dispatch(removeFromCart(lineId))}
                       aria-label={product ? `Xóa ${lineLabel} khỏi giỏ hàng` : `Xóa món không khả dụng ở dòng ${index + 1}`}
                     >
+                      <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7M14 10v7" /></svg>
                       Xóa
                     </button>
+                    {lineTotal !== null && <div className="cart-item__total"><span>Thành tiền</span><strong>{formatPrice(lineTotal)}</strong></div>}
+                    </div>
                   </article>
                 )
               })}
-              <Link to={menuHref} className="site-button">← Tiếp tục mua hàng</Link>
+              </div>
+              <Link to={menuHref} className="site-button cart-page__continue">← Tiếp tục mua hàng</Link>
             </div>
 
             <aside className="cart-summary" aria-labelledby="cart-summary-title">
               <h2 id="cart-summary-title">Tổng đơn hàng</h2>
               <dl>
                 <div><dt>Số lượng sản phẩm</dt><dd>{totalQuantity}</dd></div>
-                <div><dt>Tạm tính</dt><dd>{formatPrice(total)}</dd></div>
-                {discount > 0 && (
-                  <div className="cart-summary__discount">
-                    <dt>Giảm giá ({appliedVoucher?.code})</dt>
-                    <dd>−{formatPrice(discount)}</dd>
-                  </div>
-                )}
-                <div className="cart-summary__total"><dt>Tổng cộng</dt><dd>{formatPrice(grandTotal)}</dd></div>
+                <div><dt>Tiền món ăn</dt><dd>{formatPrice(foodTotal)}</dd></div>
+                <div><dt>Phụ phí Add-on</dt><dd>{formatPrice(addonTotal)}</dd></div>
+                <div className="cart-summary__subtotal"><dt>Tạm tính</dt><dd>{formatPrice(total)}</dd></div>
               </dl>
 
               <div className="cart-voucher">
+                <p className="cart-voucher__label">Mã voucher</p>
                 {appliedVoucher ? (
                   <div className="cart-voucher__applied">
                     <div className="cart-voucher__applied-info">
@@ -234,7 +244,7 @@ function CartPage() {
                   </div>
                 ) : (
                   <>
-                    <label htmlFor="cart-voucher-input" className="cart-voucher__label">Mã voucher</label>
+                    <label htmlFor="cart-voucher-input" className="visually-hidden">Mã voucher</label>
                     <div className="cart-voucher__input-row">
                       <input
                         id="cart-voucher-input"
@@ -261,6 +271,11 @@ function CartPage() {
                 )}
               </div>
 
+              <dl>
+                <div className="cart-summary__discount"><dt>Giảm giá voucher</dt><dd>{discount > 0 ? '−' : ''}{formatPrice(discount)}</dd></div>
+                <div className="cart-summary__total"><dt>Tổng cộng</dt><dd>{formatPrice(grandTotal)}</dd></div>
+              </dl>
+
               {/* Cảnh báo reputation */}
               {isAuthenticated && banned && (
                 <div className="cart-page__warning cart-page__warning--banned" role="alert">
@@ -281,7 +296,7 @@ function CartPage() {
 
               {canProceed && (
                 <Link to="/checkout" state={{ fromMenu: menuHref }} className="site-button site-button--primary">
-                  Tiến hành thanh toán
+                  Tiến hành thanh toán →
                 </Link>
               )}
             </aside>
