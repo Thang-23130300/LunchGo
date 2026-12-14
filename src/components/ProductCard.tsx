@@ -17,6 +17,7 @@ interface ProductCardProps {
   reviewCount?: number
   soldCount?: number
   statusMessage?: string
+  showDetailLink?: boolean
 }
 
 const priceFormatter = new Intl.NumberFormat('vi-VN')
@@ -29,9 +30,10 @@ function ProductCard({
   isFavorite = false,
   onToggleFavorite,
   rating: ratingOverride,
-reviewCount: reviewCountOverride,
- soldCount: soldCountOverride,
+  reviewCount: reviewCountOverride,
+  soldCount: soldCountOverride,
   statusMessage,
+  showDetailLink = false,
 }: ProductCardProps) {
   const reviewSummary = useReviews(
     product.id,
@@ -95,13 +97,21 @@ const soldCount =
       </div>
 
       <div className="product-card__body">
+        <Link
+          className="product-card__name-link"
+          to={`/product/${encodeURIComponent(product.id)}`}
+          state={{ fromMenu: menuHref }}
+          tabIndex={-1}
+          aria-hidden="true"
+        >
+          <h3 className="product-card__name">
+            {product.name}
+          </h3>
+        </Link>
+
         <p className="product-card__category">
           {categoryName ?? product.category}
         </p>
-
-        <h3 className="product-card__name">
-          {product.name}
-        </h3>
 
         <p className="product-card__description">
           {product.description ||
@@ -111,16 +121,18 @@ const soldCount =
 
         <div className="product-card__stats">
           <span className="product-card__rating">
-            ★ {reviewCount > 0
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="#A87921" aria-hidden="true">
+              <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+            </svg>
+            {' '}{reviewCount > 0
               ? rating.toLocaleString('vi-VN', {
                   minimumFractionDigits: 1,
                   maximumFractionDigits: 1,
                 })
               : '—'}
           </span>
-
           <span>({reviewCount} đánh giá)</span>
-          <span>Đã bán {soldCount}</span>
+          <span className="product-card__sold">Đã bán {soldCount}</span>
         </div>
 
         <div className="product-card__order">
@@ -131,7 +143,7 @@ const soldCount =
           <div className="product-card__actions">
             <button
               type="button"
-              className="site-button site-button--primary"
+              className="site-button site-button--primary product-card__add-btn"
               disabled={!product.isAvailable}
               onClick={() => onAddToCart(product.id)}
             >
@@ -140,14 +152,16 @@ const soldCount =
                 : 'Tạm hết món'}
             </button>
 
-            <Link
-              className="site-button"
-              to={`/product/${encodeURIComponent(product.id)}`}
-              state={{ fromMenu: menuHref }}
-              aria-label={`Chi tiết món ${product.name}`}
-            >
-              Chi tiết →
-            </Link>
+            {showDetailLink && (
+              <Link
+                className="site-button"
+                to={`/product/${encodeURIComponent(product.id)}`}
+                state={{ fromMenu: menuHref }}
+                aria-label={`Chi tiết món ${product.name}`}
+              >
+                Chi tiết →
+              </Link>
+            )}
           </div>
 
           {statusMessage && (

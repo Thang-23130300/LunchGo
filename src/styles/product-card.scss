@@ -1,16 +1,25 @@
-
 .product-card {
   display: flex;
   flex-direction: column;
   min-width: 0;
-  border: 1px solid var(--site-border);
-  border-radius: 2px;
+  border: 1px solid #D8DED7;
+  border-radius: 14px;
   background: #fff;
   overflow: hidden;
+  transition: transform 200ms ease, box-shadow 200ms ease;
+
+  &:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 14px rgba(39, 59, 42, 0.07);
+  }
 
   &__media {
     position: relative;
     background: #e7ece5;
+    margin: 10px 10px 0;
+    border-radius: 10px;
+    overflow: hidden;
+    flex-shrink: 0;
 
     > a {
       display: block;
@@ -20,32 +29,39 @@
   &__image {
     display: block;
     width: 100%;
-    aspect-ratio: 1.55;
+    height: 182px;
     object-fit: cover;
   }
 
   &__favorite {
     position: absolute;
-    top: 10px;
-    right: 10px;
+    top: 9px;
+    right: 9px;
     display: grid;
     place-items: center;
-    width: 34px;
-    height: 34px;
+    width: 36px;
+    height: 36px;
     padding: 0;
-    border: 1px solid var(--site-border);
-    border-radius: 2px;
-    background: #fff;
-    color: var(--site-primary);
+    border: none;
+    border-radius: 50%;
+    background: #DCE8DE;
+    color: #54745B;
     cursor: pointer;
+    transition: background 150ms ease;
+    flex-shrink: 0;
 
-    &:hover,
+    &:hover {
+      background: #c9dece;
+    }
+
     &.is-active {
-      background: #e7ece5;
+      color: #D43F4C;
+      background: #DCE8DE;
     }
 
     &:disabled {
       cursor: default;
+      opacity: 0.7;
     }
   }
 
@@ -53,22 +69,34 @@
     display: flex;
     flex: 1;
     flex-direction: column;
-    gap: 8px;
-    padding: 14px;
+    padding: 12px 14px 14px;
+    min-width: 0;
   }
 
-  &__category {
-    margin: 0;
-    color: var(--site-deep);
-    font-size: 11px;
-    font-weight: 700;
-    text-transform: uppercase;
+  &__name-link {
+    text-decoration: none;
+    color: inherit;
+
+    &:hover .product-card__name {
+      color: #54745B;
+    }
   }
 
   &__name {
-    margin: 0;
+    margin: 0 0 3px;
     font-size: 18px;
     font-weight: 700;
+    line-height: 1.25;
+    color: #202820;
+    transition: color 150ms ease;
+  }
+
+  &__category {
+    margin: 0 0 6px;
+    color: #54745B;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.3;
   }
 
   &__description {
@@ -76,60 +104,97 @@
     -webkit-line-clamp: 2;
     -webkit-box-orient: vertical;
     overflow: hidden;
-    margin: 0;
-    color: var(--site-muted);
+    margin: 0 0 7px;
+    color: #526056;
     font-size: 13px;
-    line-height: 1.5;
+    line-height: 1.4;
+    min-height: 36.4px;
   }
 
   &__stats {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 5px;
-    color: var(--site-muted);
-    font-size: 11px;
+    gap: 4px;
+    color: #526056;
+    font-size: 11.5px;
+    line-height: 1.4;
   }
 
   &__rating {
-    color: var(--site-primary);
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    color: #202820;
+    font-size: 13px;
     font-weight: 700;
+
+    svg {
+      flex-shrink: 0;
+    }
+  }
+
+  &__sold {
+    margin-left: auto;
   }
 
   &__order {
     margin-top: auto;
-    padding-top: 8px;
+    padding-top: 0;
   }
 
   &__price {
-    margin: 0 0 12px;
-    color: var(--site-deep);
-    font-size: 18px;
-    font-weight: 750;
+    margin: 8px 0 9px;
+    color: #54745B;
+    font-size: 23px;
+    font-weight: 700;
+    line-height: 1.2;
   }
 
   &__actions {
-    display: grid;
-    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+    display: flex;
+    flex-direction: column;
     gap: 8px;
+  }
 
-    .site-button {
-      min-height: 40px;
-      padding-inline: 5px;
-      font-size: 12px;
-      text-align: center;
+  &__add-btn {
+    width: 100%;
+    height: 40px;
+    min-height: 40px;
+    border-radius: 10px !important;
+    font-size: 13px !important;
+    font-weight: 700 !important;
+    background: #54745B !important;
+    border-color: #54745B !important;
+    color: #fff !important;
+    transition: background 150ms ease, border-color 150ms ease;
+
+    &:hover:not(:disabled) {
+      background: #45634C !important;
+      border-color: #45634C !important;
+    }
+
+    &:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
     }
   }
 
   &__status {
-    margin: 8px 0 0;
-    color: var(--site-primary);
+    margin: 6px 0 0;
+    color: #54745B;
     font-size: 12px;
+    line-height: 1.4;
   }
 }
 
-@media (max-width: 360px) {
-  .product-card__actions {
-    grid-template-columns: 1fr;
+@media (prefers-reduced-motion: reduce) {
+  .product-card {
+    transition: none;
+
+    &:hover {
+      transform: none;
+      box-shadow: none;
+    }
   }
 }
