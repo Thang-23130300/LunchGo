@@ -7,13 +7,14 @@ import { useActionToast } from '@/components/useActionToast'
 import { useStore } from 'react-redux'
 import type { RootState } from '@/app/store'
 import Breadcrumb from '@/components/Breadcrumb'
+import CartEmptyState from '@/components/CartEmptyState'
 import CartOptionsDialog from '@/components/CartOptionsDialog'
 import { getCartOptionGroups } from '@/features/cart/cartOptions'
 import DishImage from '@/components/DishImage'
 import { applyVoucher, clearCart, decreaseQuantity, increaseQuantity, removeFromCart, removeVoucher, updateCartItemOptions } from '@/features/cart/cartSlice'
 import { selectCartSummary } from '@/features/cart/cartSummary'
 import { selectCatalog } from '@/features/catalog/catalogSlice'
-import { selectCurrentUserId, selectIsAuthenticated } from '@/features/auth/authSlice'
+import { selectAuth, selectCurrentUserId, selectIsAuthenticated } from '@/features/auth/authSlice'
 import { useReputation } from '@/features/reputation/useReputation'
 import { isCartItemTypesValid } from '@/features/reputation/reputationRules'
 import '@/styles/cart.scss'
@@ -40,6 +41,9 @@ function CartPage() {
   const foodTotal = lines.reduce((sum, line) => sum + (line.lineTotal === null ? 0 : (line.unitPrice - line.optionsTotal) * line.quantity), 0)
   const addonTotal = total - foodTotal
   const { status } = useAppSelector(selectCatalog)
+  const auth = useAppSelector(selectAuth)
+  const restoring = auth.status === 'idle' || auth.status === 'loading'
+  const empty = !restoring && status === 'ready' && lines.length === 0
   const { state: revalidationState, revalidate } = useRevalidator()
   const menuHref = useOutletContext<string>()
 
@@ -100,25 +104,25 @@ function CartPage() {
   }
 
   return (
-    <section className="cart-page">
+    <section className={`cart-page${empty ? ' empty-cart-page' : ''}`}>
       {editingLine?.product && editingLine.lineTotal !== null && editing && <CartOptionsDialog key={editing.id} productId={editingLine.productId} name={editingLine.product.name} price={editingLine.product.price} quantity={editingLine.quantity} selectedIds={editingLine.selectedOptions.map(option => option.id)} onClose={() => setEditing(null)} onSave={ids => { dispatch(updateCartItemOptions({ itemId: editing.id, selectedOptionIds: ids })); setEditing(null) }} />}
       <ActionToast message={toast} onClose={dismiss} />
       <Breadcrumb items={cartBreadcrumb} />
       <div className="cart-page__header">
         <div>
           <h1>{status === 'ready' && canCheckout ? 'Giỏ hàng của bạn' : 'Giỏ hàng'}</h1>
-          {status === 'ready' && lines.length > 0 && (
-            <p>{canCheckout ? `Bạn đang có ${totalQuantity} sản phẩm trong giỏ hàng.` : 'Giỏ hàng có món không còn khả dụng.'}</p>
+          {!restoring && status === 'ready' && (
+            <p>{(canCheckout || empty) ? `Bạn đang có ${totalQuantity} sản phẩm trong giỏ hàng.` : 'Giỏ hàng có món không còn khả dụng.'}</p>
           )}
         </div>
-        {status === 'ready' && lines.length > 0 && (
+        {!restoring && status === 'ready' && lines.length > 0 && (
           <button type="button" className="site-button cart-page__clear" onClick={openClearDialog}>Xóa toàn bộ</button>
         )}
       </div>
 
-      {status === 'idle' && <p role="status">Đang tải giỏ hàng...</p>}
+      {(restoring || status === 'idle') && <p role="status">Đang tải giỏ hàng...</p>}
 
-      {status === 'error' && (
+      {!restoring && status === 'error' && (
         <div className="cart-page__warning" role="alert">
           <p>Không thể tải danh sách sản phẩm.</p>
           <button
@@ -132,21 +136,9 @@ function CartPage() {
         </div>
       )}
 
-      {status === 'ready' && lines.length === 0 && (
-        <div className="cart-page__empty">
-          <div className="cart-page__empty-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" strokeWidth="1.5">
-              <path d="M4 8h16l1 13H3L4 8Z" />
-              <path d="M8 10V6a4 4 0 0 1 8 0v4" />
-            </svg>
-          </div>
-          <h2 ref={emptyHeading} tabIndex={-1}>Giỏ hàng của bạn đang trống.</h2>
-          <p>Hãy khám phá thực đơn và chọn món ăn bạn yêu thích.</p>
-          <Link to={menuHref} className="site-button site-button--primary">Tiếp tục mua hàng →</Link>
-        </div>
-      )}
+      {empty && <CartEmptyState variant="cart" menuHref={menuHref} headingRef={emptyHeading} />}
 
-      {status === 'ready' && lines.length > 0 && (
+      {!restoring && status === 'ready' && lines.length > 0 && (
         <>
           <div className="cart-page__layout">
             <div className="cart-page__items">
@@ -341,7 +333,7 @@ function CartPage() {
           </dialog>
         </>
       )}
-      {status === 'ready' && (lines.length > 0 || !saved) && (
+      {!restoring && status === 'ready' && (lines.length > 0 || !saved) && (
         <div className={`cart-save-note${saved ? '' : ' cart-save-note--error'}`} role={saved ? 'status' : 'alert'}>
           <span aria-hidden="true">{saved ? '✓' : '!'}</span>
           <div><strong>{saved ? 'Giỏ hàng đã được lưu' : 'Chưa lưu được giỏ hàng'}</strong>

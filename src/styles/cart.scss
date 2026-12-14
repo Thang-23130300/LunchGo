@@ -25,30 +25,6 @@
     > .site-button { justify-self: start; }
   }
 
-  &__empty {
-    display: grid;
-    place-items: center;
-    align-content: center;
-    min-height: 310px;
-    padding: 32px;
-    border: 1px solid var(--site-border);
-    background: #fff;
-    text-align: center;
-
-    h2 { margin: 0 0 8px; font-size: 21px; font-weight: 700; }
-    p { color: var(--site-muted); }
-  }
-
-  &__empty-icon {
-    display: grid;
-    place-items: center;
-    width: 60px;
-    height: 60px;
-    margin-bottom: 20px;
-    background: var(--site-image);
-    color: var(--site-deep);
-  }
-
   &__warning {
     margin-top: 24px;
     padding: 20px 24px;

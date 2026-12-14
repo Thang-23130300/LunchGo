@@ -10,6 +10,7 @@ import { useActionToast } from '@/components/useActionToast'
 import DishImage from '@/components/DishImage'
 import { formatPickupCode } from '@/features/orders/pickupCode'
 import Breadcrumb from '@/components/Breadcrumb'
+import CartEmptyState from '@/components/CartEmptyState'
 import { clearCart, increaseQuantity, decreaseQuantity, removeFromCart, applyVoucher, removeVoucher } from '@/features/cart/cartSlice'
 import { selectCartSummary } from '@/features/cart/cartSummary'
 import { selectCatalog } from '@/features/catalog/catalogSlice'
@@ -433,6 +434,7 @@ function AccountCheckout() {
   () => '',
 )
   const auth = useAppSelector(selectAuth)
+  const saved = useAppSelector(state => state.cartPersistence.saved)
 
   const [info, setInfo] = useState<CustomerInfo>(EMPTY_INFO)
   const [touched, setTouched] = useState<Partial<Record<keyof CustomerInfo, boolean>>>({})
@@ -647,17 +649,18 @@ function AccountCheckout() {
     )
   }
 
-  // ── Giỏ trống ──────────────────────────────────────────────────────────────
+  // ── Giỏ trống: kết quả đơn hàng luôn được ưu tiên ở trên ──
   if (lines.length === 0) {
     return (
-      <div className="checkout-page">
-        <div className="checkout-page__container checkout-page__status">
+      <div className="checkout-page empty-cart-page">
+        <div className="checkout-page__container">
+          <Breadcrumb items={[{ label: 'Giỏ hàng', to: '/cart' }, { label: 'Thanh toán' }]} />
           <h1 className="checkout-page__title">Thanh toán</h1>
-          <p style={{ color: '#64748b', marginBottom: 24 }}>Giỏ hàng của bạn đang trống.</p>
-          <Link to={menuHref} className="checkout-page__button checkout-page__button--primary">
-            Xem thực đơn
-          </Link>
+          <p className="checkout-page__subtitle">Chọn hình thức nhận món và điền thông tin đặt hàng.</p>
+          <CartEmptyState variant="checkout" menuHref={menuHref} />
+          {!saved && <p className="empty-cart-storage-error" role="alert">Chưa lưu được giỏ hàng. Dữ liệu có thể mất khi tải lại.</p>}
         </div>
+        <ActionToast message={toast} onClose={dismiss} />
       </div>
     )
   }
@@ -785,7 +788,13 @@ function AccountCheckout() {
             submitting={submitting}
             onIncrease={(id) => dispatch(increaseQuantity(id))}
             onDecrease={(id) => dispatch(decreaseQuantity(id))}
-            onRemove={(id) => dispatch(removeFromCart(id))}
+            onRemove={(id) => {
+              const line = lines.find(item => item.itemId === id)
+              if (!line) return
+              dispatch(removeFromCart(id))
+              const persisted = store.getState().cartPersistence.saved
+              notify({ title: 'Đã xóa món khỏi giỏ', description: persisted ? `${line.product?.name ?? 'Món ăn'} đã được xóa.` : 'Đã cập nhật giỏ nhưng chưa lưu được dữ liệu.', error: !persisted })
+            }}
             onApplyVoucher={(code) => { dispatch(applyVoucher(code)); const result = selectCartSummary(store.getState()); notify(result.appliedVoucher ? { title: "Áp dụng voucher thành công", description: `Giảm ${formatPrice(result.discount)}` } : { title: "Voucher không hợp lệ", description: result.voucherError ?? "Vui lòng kiểm tra mã.", error: true }) }}
             onRemoveVoucher={() => { dispatch(removeVoucher()); notify({ title: "Đã bỏ voucher", description: "Tổng đơn hàng đã được cập nhật." }) }}
           />
