@@ -818,3 +818,24 @@
   .order-result__info-row { flex-wrap: wrap; }
 }
 @media (prefers-reduced-motion: reduce) { .checkout-spinner { animation: none; } }
+
+/* Final review: keep summary and order result within the viewport. */
+.checkout-page__layout > * { min-width: 0; }
+.checkout-summary__item-controls, .checkout-summary__total, .checkout-summary__row { flex-wrap: wrap; }
+.checkout-summary__item-linetotal, .checkout-summary__total strong { min-width: 0; overflow-wrap: anywhere; }
+.order-result__card-header, .order-result__item-row, .order-result__total-row { flex-wrap: wrap; overflow-wrap: anywhere; }
+@media (max-width: 560px) {
+  .checkout-summary__item-quantity button { width: 40px; height: 40px; }
+  .checkout-summary__item-remove { min-height: 36px; }
+  .order-result__panel { padding: 14px; }
+  .order-result__card { padding: 14px; }
+  .order-result__info-row dt, .order-result__info-row dd { flex: 0 0 100%; }
+  .order-result__actions > a { max-width: 100%; text-align: center; overflow-wrap: anywhere; }
+}
+@media (max-width: 380px) {
+  .checkout-summary__item-header { flex-wrap: wrap; }
+  .checkout-summary__item-info { flex-basis: calc(100% - 66px); }
+  .checkout-summary__voucher-row { flex-direction: column; }
+  .checkout-summary__voucher-row input { width: 100%; }
+  .checkout-schedule__slots { grid-template-columns: minmax(0, 1fr); }
+}

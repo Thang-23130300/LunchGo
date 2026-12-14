@@ -5,3 +5,7 @@
 .action-toast p { margin: 4px 0 0; font-size: 14px; overflow-wrap: anywhere; }
 .action-toast button { margin-left: auto; background: transparent; border: 0; font-size: 24px; line-height: 1; color: #526056; }
 @media (max-width: 576px) { .action-toast { right: 16px; } }
+
+/* Final review: long messages and close control on small screens. */
+.action-toast > div { min-width: 0; overflow-wrap: anywhere; }
+.action-toast button { flex-shrink: 0; min-width: 32px; min-height: 32px; }
