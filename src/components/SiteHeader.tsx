@@ -51,7 +51,7 @@ function SiteHeader({ menuHref, cartQuantity, navigation, user, authLoading }: S
     <header className="site-header">
       <div className="site-container site-header__inner">
         <Link className="site-brand" to={navigation.home.to} state={navigationState} aria-label="LunchGo">
-          <span className="site-brand__mark" aria-hidden="true">→</span>
+          <span className="site-brand__mark" aria-hidden="true"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M4 3v6a3 3 0 0 0 6 0V3M7 3v18M19 3c-3 2-4 5-4 9h4m0-9v18" /></svg></span>
           <span>Lunch <span className="site-brand__accent">Go.</span></span>
         </Link>
         <nav className="site-nav" aria-label="Điều hướng chính">

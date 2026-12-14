@@ -97,17 +97,10 @@ const soldCount =
       </div>
 
       <div className="product-card__body">
-        {variant === 'related' ? (
-          <>
-            <h3 className="product-card__name"><Link to={`/product/${encodeURIComponent(product.id)}`} state={{ fromMenu: menuHref }}>{product.name}</Link></h3>
-            <p className="product-card__category">{categoryName ?? product.category}</p>
-          </>
-        ) : (
-          <>
-            <p className="product-card__category">{categoryName ?? product.category}</p>
-            <h3 className="product-card__name">{product.name}</h3>
-          </>
-        )}
+        <h3 className="product-card__name">
+          <Link to={`/product/${encodeURIComponent(product.id)}`} state={{ fromMenu: menuHref }}>{product.name}</Link>
+        </h3>
+        <p className="product-card__category">{categoryName ?? product.category}</p>
 
         <p className="product-card__description">
           {product.description ||
@@ -146,14 +139,7 @@ const soldCount =
                 : 'Tạm hết món'}
             </button>
 
-            {variant !== 'related' && <Link
-              className="site-button"
-              to={`/product/${encodeURIComponent(product.id)}`}
-              state={{ fromMenu: menuHref }}
-              aria-label={`Chi tiết món ${product.name}`}
-            >
-              Chi tiết →
-            </Link>}
+
           </div>
 
           {statusMessage && (
