@@ -14,6 +14,7 @@ import DishImage from '@/components/DishImage'
 import '../styles/product-detail.scss'
 import { useFavorites } from '@/features/favorites/useFavorites'
 import ProductReviews from '@/components/ProductReviews'
+import ProductCard from '@/components/ProductCard'
 import { useSoldCount } from '@/features/products/useSoldCount'
 import { useReviews } from '@/features/reviews/useReviews'
 
@@ -48,7 +49,7 @@ function ProductDetails({ id }: { id: string | undefined }) {
   const [optionError, setOptionError] = useState('')
   const { pathname, search } = useLocation()
   const menuHref = useOutletContext<string>()
- const { products, status, categories } = useAppSelector(selectCatalog)
+  const { products, status, categories } = useAppSelector(selectCatalog)
   const { state: revalidationState, revalidate } = useRevalidator()
 
   const product = products.find((item) => item.id === id)
@@ -62,16 +63,20 @@ function ProductDetails({ id }: { id: string | undefined }) {
     product?.baseReviewCount ?? 0
   )
   const rawCategory =
-  categories.find((category) => category.id === product?.categoryId)?.name
-  ?? product?.category
-  ?? ''
+    categories.find((category) => category.id === product?.categoryId)?.name
+    ?? product?.category
+    ?? ''
 
-const categoryName =
-  CATEGORY_LABELS[rawCategory.toUpperCase()] ?? rawCategory
+  const categoryName = CATEGORY_LABELS[rawCategory.toUpperCase()] ?? rawCategory
   usePageTitle(product?.name ?? 'Chi tiết món')
-  const cartQuantity = useAppSelector((state) =>
-    state.cart.items.reduce((sum, item) => item.productId === id ? sum + item.quantity : sum, 0)
-  )
+  const cartItems = useAppSelector((state) => state.cart.items)
+  const cartQuantity = cartItems.reduce((sum, item) => item.productId === id ? sum + item.quantity : sum, 0)
+  const relatedProducts = product?.categoryId?.trim()
+    ? products.filter((item) => item.id !== product.id && item.categoryId === product.categoryId)
+      .sort((a, b) => Number(b.isAvailable) - Number(a.isAvailable))
+      .slice(0, 4)
+    : []
+  const relatedMenuHref = `/menu?${new URLSearchParams({ category: rawCategory })}`
   const productGroups = optionGroups
     .filter(
       (group) =>
@@ -169,6 +174,14 @@ const categoryName =
     setOptionError('')
   }
 
+  function handleAddRelatedProduct(productId: string) {
+    const related = relatedProducts.find((item) => item.id === productId)
+    if (!related?.isAvailable) return
+    dispatch(addToCart({ productId, quantity: 1 }))
+    const count = cartItems.reduce((sum, item) => item.productId === productId ? sum + item.quantity : sum, 0) + 1
+    setAddedProduct({ id: productId, count })
+  }
+
   if (status === 'idle') {
     return (
       <section className="product-detail">
@@ -263,13 +276,11 @@ const categoryName =
           </div>
 
           <div className="product-detail__information">
-          <span className="product-detail__category">
-  {categoryName}
-</span>
-
             <h1 className="product-detail__name">
               {product.name}
             </h1>
+            <span className="product-detail__category">{categoryName}</span>
+            <div className="product-detail__metrics">
             <Link
               className="product-detail__rating"
               to={`${pathname}${search}#reviews`}
@@ -285,6 +296,7 @@ const categoryName =
             <div className="product-detail__sold-count">
   Đã bán <strong>{soldCount}</strong> phần
 </div>
+            </div>
             {product.description && (
   <p className="product-detail__description">
     {product.description}
@@ -295,7 +307,6 @@ const categoryName =
               {formatPrice(product.price)}
             </p>
 
-            <div className="product-detail__divider" />
             <div
               className={
                 product.isAvailable
@@ -482,6 +493,31 @@ const categoryName =
 
       </div>
       <ProductReviews product={product} />
+      {relatedProducts.length > 0 && (
+        <section className="product-detail__related" aria-labelledby="related-products-title">
+          <div className="product-detail__related-heading">
+            <div>
+              <h2 id="related-products-title">Sản phẩm liên quan</h2>
+              <p>Gợi ý thêm những món {categoryName.toLocaleLowerCase('vi-VN')} phù hợp với lựa chọn hiện tại.</p>
+            </div>
+            <Link className="site-button" to={relatedMenuHref}>Xem thêm →</Link>
+          </div>
+          <div className="product-detail__related-grid">
+            {relatedProducts.map((item) => (
+              <ProductCard
+                key={item.id}
+                variant="related"
+                product={item}
+                menuHref={menuHref}
+                onAddToCart={handleAddRelatedProduct}
+                isFavorite={isFavorite(item.id)}
+                onToggleFavorite={authLoading ? undefined : toggleFavorite}
+                statusMessage={addedProduct?.id === item.id ? `Đã thêm ${item.name} · ${addedProduct.count} phần trong giỏ.` : undefined}
+              />
+            ))}
+          </div>
+        </section>
+      )}
     </section>
   )
 }
