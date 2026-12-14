@@ -1,4 +1,3 @@
-
 import { Link } from 'react-router'
 import DishImage from '@/components/DishImage'
 import type { LunchProduct } from '@/models/product'
@@ -8,6 +7,7 @@ import { useSoldCount } from '@/features/products/useSoldCount'
 
 interface ProductCardProps {
   product: LunchProduct
+  variant?: 'default' | 'related'
   menuHref?: string
   categoryName?: string
   onAddToCart: (productId: string) => void
@@ -24,6 +24,7 @@ const priceFormatter = new Intl.NumberFormat('vi-VN')
 
 function ProductCard({
   product,
+  variant = 'default',
   menuHref = '/menu',
   categoryName,
   onAddToCart,
@@ -41,21 +42,13 @@ function ProductCard({
     product.baseReviewCount ?? 0
   )
 
-  const rating =
-    ratingOverride ?? reviewSummary.averageRating
-
-  const reviewCount =
-    reviewCountOverride ?? reviewSummary.reviewCount
-    const calculatedSoldCount = useSoldCount(
-  product.id,
-  product.baseSoldCount ?? 0
-)
-
-const soldCount =
-  soldCountOverride ?? calculatedSoldCount
+  const rating = ratingOverride ?? reviewSummary.averageRating
+  const reviewCount = reviewCountOverride ?? reviewSummary.reviewCount
+  const calculatedSoldCount = useSoldCount(product.id, product.baseSoldCount ?? 0)
+  const soldCount = soldCountOverride ?? calculatedSoldCount
 
   return (
-    <article className="product-card">
+    <article className={`product-card${variant === 'related' ? ' product-card--related' : ''}`}>
       <div className="product-card__media">
         <Link
           to={`/product/${encodeURIComponent(product.id)}`}
@@ -73,11 +66,7 @@ const soldCount =
         <button
           type="button"
           className={`product-card__favorite${isFavorite ? ' is-active' : ''}`}
-          aria-label={
-            isFavorite
-              ? `Bỏ yêu thích ${product.name}`
-              : `Yêu thích ${product.name}`
-          }
+          aria-label={isFavorite ? `Bỏ yêu thích ${product.name}` : `Yêu thích ${product.name}`}
           aria-pressed={isFavorite}
           disabled={!onToggleFavorite}
           onClick={() => onToggleFavorite?.(product.id)}
@@ -131,7 +120,7 @@ const soldCount =
                 })
               : '—'}
           </span>
-          <span>({reviewCount} đánh giá)</span>
+          {variant !== 'related' && <span>({reviewCount} đánh giá)</span>}
           <span className="product-card__sold">Đã bán {soldCount}</span>
         </div>
 
@@ -147,9 +136,7 @@ const soldCount =
               disabled={!product.isAvailable}
               onClick={() => onAddToCart(product.id)}
             >
-              {product.isAvailable
-                ? '+ Thêm vào giỏ'
-                : 'Tạm hết món'}
+              {product.isAvailable ? '+ Thêm vào giỏ' : 'Tạm hết món'}
             </button>
 
             {showDetailLink && (
