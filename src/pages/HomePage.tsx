@@ -1,5 +1,5 @@
-import { useEffect, useState, type FormEvent } from 'react'
-import { Link, useLocation, useNavigate, useOutletContext, useRevalidator } from 'react-router'
+import { useEffect, useState } from 'react'
+import { Link, useLocation, useOutletContext, useRevalidator } from 'react-router'
 import { useAppSelector } from '@/app/hooks'
 import { usePageTitle } from '@/app/usePageTitle'
 import ProductCard from '@/components/ProductCard'
@@ -7,14 +7,36 @@ import { useDispatch } from 'react-redux'
 import type { AppDispatch } from '@/app/store'
 import { addToCart } from '@/features/cart/cartSlice'
 import { selectCatalog } from '@/features/catalog/catalogSlice'
-import bunBoImage from '@/assets/home/bunbo.webp'
+import DishImage from '@/components/DishImage'
+import categoryIcon0 from '@/assets/categories/com.svg'
+import categoryIcon1 from '@/assets/categories/mon-nuoc-pho.svg'
+import categoryIcon2 from '@/assets/categories/banh-mi.svg'
+import categoryIcon3 from '@/assets/categories/mon-cuon.svg'
+import categoryIcon4 from '@/assets/categories/banh.svg'
+import categoryIcon5 from '@/assets/categories/chao.svg'
+import categoryIcon6 from '@/assets/categories/salad.svg'
+import categoryIcon7 from '@/assets/categories/do-uong.svg'
+import benefitIcon0 from '@/assets/benefits/cua-hang-tai-toa-nha.svg'
+import benefitIcon1 from '@/assets/benefits/nhan-tai-quay.svg'
+import benefitIcon2 from '@/assets/benefits/giao-tan-noi.svg'
 import '@/styles/home.scss'
 import { useFavorites } from '@/features/favorites/useFavorites'
 
+const homeCategories = [
+  { key: 'Com', label: 'Cơm', sources: ['Com'], icon: categoryIcon0 },
+  { key: 'MonNuoc', label: 'Món nước', sources: ['Bun', 'PhoHuTieu', 'Mi'], icon: categoryIcon1 },
+  { key: 'BanhMi', label: 'Bánh mì', sources: ['BanhMi'], icon: categoryIcon2 },
+  { key: 'Cuon', label: 'Món cuốn', sources: ['Cuon'], icon: categoryIcon3 },
+  { key: 'Banh', label: 'Bánh', sources: ['Banh'], icon: categoryIcon4 },
+  { key: 'Chao', label: 'Cháo', sources: ['Chao'], icon: categoryIcon5 },
+  { key: 'Salad', label: 'Salad', sources: ['Salad'], icon: categoryIcon6 },
+  { key: 'DoUong', label: 'Đồ uống', sources: ['DoUong'], icon: categoryIcon7 },
+]
+
 const benefits = [
-  { icon: '☷', title: 'Cửa hàng tại tòa nhà', description: 'Dành cho nhân viên và khách bên ngoài' },
-  { icon: '◷', title: 'Nhận tại quầy', description: 'Đặt trước, chọn ngày và khung giờ nhận' },
-  { icon: '✓', title: 'Giao tận nơi', description: 'Giao theo địa chỉ, thanh toán COD' },
+  { icon: benefitIcon0, title: 'Cửa hàng tại tòa nhà', description: 'Dành cho nhân viên và khách bên ngoài' },
+  { icon: benefitIcon1, title: 'Nhận tại quầy', description: 'Đặt trước, chọn ngày và khung giờ nhận' },
+  { icon: benefitIcon2, title: 'Giao tận nơi', description: 'Giao theo địa chỉ, thanh toán COD' },
 ]
 
 const orderSteps = [
@@ -29,7 +51,6 @@ function HomePage() {
   const { isFavorite, toggleFavorite, authLoading } = useFavorites()
   const { products, status, categories, categoriesStatus } = useAppSelector(selectCatalog)
   const { state: revalidationState, revalidate } = useRevalidator()
-  const navigate = useNavigate()
   const { hash, key } = useLocation()
   const menuHref = useOutletContext<string>()
   const cartItems = useAppSelector((state) => state.cart.items)
@@ -64,13 +85,6 @@ function HomePage() {
     }
   }, [hash, key])
 
-  function handleSearch(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault()
-    const formData = new FormData(event.currentTarget)
-    const q = String(formData.get('q') ?? '').normalize('NFC').trim()
-    navigate(q ? `/menu?${new URLSearchParams({ q })}` : '/menu')
-  }
-
   return (
     <div className="home-page">
       <div className="site-container">
@@ -94,15 +108,24 @@ function HomePage() {
             </p>
           </div>
           <div className="home-hero__art">
-            <img src={bunBoImage} alt="" width="600" height="563" />
-            <p className="home-hero__note"><small>Chọn cách nhận món</small><strong>Tại quầy hoặc tận nơi</strong></p>
+            {featuredProducts.length > 0 ? (
+              <div className="home-hero__collage" data-count={featuredProducts.length}>
+                {featuredProducts.map((product) => (
+                  <Link key={product.id} className="home-hero__tile" to={`/product/${encodeURIComponent(product.id)}`} state={{ fromMenu: menuHref }} aria-label={product.name}>
+                    <DishImage src={product.image} name={product.name} className="home-hero__dish" />
+                  </Link>
+                ))}
+              </div>
+            ) : (
+              <div className="home-hero__empty" role="status">{status === 'idle' ? 'Đang tải món nổi bật...' : 'Khám phá thực đơn LunchGo'}</div>
+            )}
           </div>
         </section>
 
         <ul className="home-benefits">
           {benefits.map(({ icon, title, description }) => (
             <li key={title}>
-              <span className="home-benefits__icon" aria-hidden="true">{icon}</span>
+              <span className="home-benefits__icon" aria-hidden="true"><img src={icon} alt="" width="26" height="26" /></span>
               <div><strong>{title}</strong><p>{description}</p></div>
             </li>
           ))}
@@ -112,39 +135,6 @@ function HomePage() {
           <p className="home-eyebrow">Khám phá danh mục</p>
           <h2 id="home-discover-title">Hôm nay bạn muốn ăn gì?</h2>
           <p className="home-section-description">Chọn món quen, đổi vị mỗi ngày dù bạn ở văn phòng hay bên ngoài.</p>
-          <div className="home-discover__actions">
-            <form className="home-search" role="search" onSubmit={handleSearch}>
-              <label htmlFor="home-search">Tìm món ăn yêu thích</label>
-              <div className="home-search__fields">
-
-                <div className="home-search__input">
-                  <svg
-                    width="20"
-                    height="20"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="1.8"
-                    aria-hidden="true"
-                  >
-                    <circle cx="11" cy="11" r="7" />
-                    <path d="m16 16 5 5" />
-                  </svg>
-
-                  <input
-                    id="home-search"
-                    name="q"
-                    type="search"
-                    placeholder="Tìm cơm, phở, bún, đồ uống..."
-                    autoComplete="off"
-                  />
-                </div>
-
-                <button className="home-button home-button--primary" type="submit">Tìm món</button>
-              </div>
-            </form>
-            <Link className="home-text-link" to="/menu">Xem toàn bộ thực đơn <span aria-hidden="true">↗</span></Link>
-          </div>
           {categoriesStatus === 'idle' && <p role="status">Đang tải danh mục...</p>}
           {categoriesStatus === 'error' && (
             <div className="home-data-error">
@@ -158,23 +148,17 @@ function HomePage() {
           {categoriesStatus === 'ready' && categories.length === 0 && <p role="status">Hiện chưa có danh mục.</p>}
           {categoriesStatus === 'ready' && categories.length > 0 && (
             <ul className="home-grid home-categories">
-              {categories.map((category) => (
-                <li key={category.id}>
+              {homeCategories.filter((group) => categories.some((category) => group.sources.includes(category.name))).map((category) => (
+                <li key={category.key}>
 
                   <Link
                     className="home-category"
                     to={`/menu?${new URLSearchParams({
-                      category: category.name,
+                      category: category.key,
                     })}`}
                   >
-                    <div className="home-category__content">
-                      <strong>{category.name}</strong>
-                      <small>Khám phá thực đơn</small>
-                    </div>
-
-                    <span className="home-category__arrow" aria-hidden="true">
-                      →
-                    </span>
+                    <img className="home-category__icon" src={category.icon} alt="" width="56" height="56" />
+                    <span>{category.label}</span>
                   </Link>
 
                 </li>
@@ -241,7 +225,7 @@ function HomePage() {
           <ol className="home-order__steps">
             {orderSteps.map(({ title, description }, index) => (
               <li key={title}>
-                <span aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+                <span aria-hidden="true">{index + 1}</span>
                 <h3>{title}</h3>
                 <p>{description}</p>
               </li>
