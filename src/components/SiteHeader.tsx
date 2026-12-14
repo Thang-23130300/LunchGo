@@ -90,7 +90,9 @@ function SiteHeader({ menuHref, cartQuantity, navigation, user, authLoading }: S
                 <nav className="site-account-menu__links" aria-label="Lối tắt tài khoản">
                   {accountLinks.map(({ to, label }) => <Link key={to} to={to} state={navigationState} onClick={closeAccountMenu}>{label}</Link>)}
                 </nav>
-                <button className="site-button" type="button" onClick={() => { closeAccountMenu(); dispatch(logout()) }}>Đăng xuất</button>
+                <button className="site-button" type="button" onClick={() => {
+                  if (window.confirm('Bạn có muốn đăng xuất tài khoản?')) { closeAccountMenu(); dispatch(logout()) }
+                }}>Đăng xuất</button>
               </div>
             </details>
           ) : (

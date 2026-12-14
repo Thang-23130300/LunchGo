@@ -1,4 +1,5 @@
 import { authRequest, AuthError } from '@/api/auth'
+import { applyProfileExtras } from '@/features/account/accountProfile'
 import type { AuthSession, AuthTokens, LoginCredentials, RefreshTokenRequest, RegisterCredentials, UserAddress, UserProfile } from '@/models/auth'
 
 export { AuthError } from '@/api/auth'
@@ -89,7 +90,7 @@ export const authService: AuthService = {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ ...credentials, username }),
     }, signal)
-    return { user: readUser(data), tokens: readTokens(data) }
+    return { user: applyProfileExtras(readUser(data)), tokens: readTokens(data) }
   },
 
   async getMe(accessToken, signal) {
@@ -100,7 +101,7 @@ export const authService: AuthService = {
       method: 'GET',
       headers: { Authorization: `Bearer ${accessToken}` },
     }, signal)
-    return readUser(data)
+    return applyProfileExtras(readUser(data))
   },
 
   async refresh(request, signal) {

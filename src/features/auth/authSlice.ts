@@ -1,4 +1,4 @@
-import { createAsyncThunk, createSlice, isAnyOf } from '@reduxjs/toolkit'
+import { createAsyncThunk, createSlice, isAnyOf, type PayloadAction } from '@reduxjs/toolkit'
 import { authService, AuthError } from '@/services/authService'
 import type { AuthFailure, AuthSession, AuthStatus, AuthTokens, LoginCredentials, UserProfile } from '@/models/auth'
 
@@ -121,6 +121,9 @@ const authSlice = createSlice({
   initialState: createInitialAuthState(),
   reducers: {
     logout: () => createInitialAuthState(),
+    updateAccountProfile(state, action: PayloadAction<UserProfile>) {
+      if (state.user?.id === action.payload.id) state.user = action.payload
+    },
     clearAuthError(state) {
       state.error = null
       if (state.status === 'error') state.status = state.tokens ? 'idle' : 'unauthenticated'
@@ -203,7 +206,7 @@ const authSlice = createSlice({
   },
 })
 
-export const { logout, clearAuthError } = authSlice.actions
+export const { logout, clearAuthError, updateAccountProfile } = authSlice.actions
 export const {
   selectAuth, selectCurrentUser, selectCurrentUserId, selectIsAuthenticated,
   selectAuthLoading, selectAuthError, selectIsRestoringSession,

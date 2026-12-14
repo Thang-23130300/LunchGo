@@ -4,6 +4,8 @@ import { getBrowserStorage, readJson, type KeyValueStorage } from '@/utils/safeS
 export interface ProfileExtras {
   phone: string
   address: string
+  fullName?: string
+  email?: string
 }
 
 export type ProfileFieldErrors = Partial<Record<keyof ProfileExtras, string>>
@@ -25,6 +27,8 @@ export function validateProfileExtras(values: ProfileExtras): ProfileFieldErrors
     errors.phone = 'Nhập số điện thoại hợp lệ gồm 7–15 chữ số, có thể có mã quốc gia.'
   }
   if (values.address.trim().length > 500) errors.address = 'Địa chỉ không được dài quá 500 ký tự.'
+  if (values.fullName !== undefined && !values.fullName.trim()) errors.fullName = 'Vui lòng nhập họ và tên.'
+  if (values.email !== undefined && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email.trim())) errors.email = 'Nhập địa chỉ email hợp lệ.'
   return errors
 }
 
@@ -38,7 +42,11 @@ export function loadProfileExtras(
       !('version' in saved) || saved.version !== 1 || !('userId' in saved) || saved.userId !== userId ||
       !('phone' in saved) || typeof saved.phone !== 'string' ||
       !('address' in saved) || typeof saved.address !== 'string') return null
-  const values = { phone: saved.phone.trim(), address: saved.address.trim() }
+  const values: ProfileExtras = {
+    phone: saved.phone.trim(), address: saved.address.trim(),
+    ...('fullName' in saved && typeof saved.fullName === 'string' ? { fullName: saved.fullName.trim() } : {}),
+    ...('email' in saved && typeof saved.email === 'string' ? { email: saved.email.trim() } : {}),
+  }
   return Object.keys(validateProfileExtras(values)).length ? null : values
 }
 
@@ -61,9 +69,24 @@ export function saveProfileExtras(
       userId,
       phone: values.phone.trim(),
       address: values.address.trim(),
+      ...(values.fullName !== undefined ? { fullName: values.fullName.trim() } : {}),
+      ...(values.email !== undefined ? { email: values.email.trim() } : {}),
     }))
     return true
   } catch {
     return false
+  }
+}
+
+/** Apply this browser's optional profile fields without changing the API identity. */
+export function applyProfileExtras(user: UserProfile): UserProfile {
+  const extras = loadProfileExtras(user.id)
+  if (!extras) return user
+  const [firstName, ...lastName] = extras.fullName?.split(/\s+/) ?? []
+  return {
+    ...user,
+    ...(firstName ? { firstName, lastName: lastName.join(' ') } : {}),
+    ...(extras.email ? { email: extras.email } : {}),
+    phone: extras.phone,
   }
 }

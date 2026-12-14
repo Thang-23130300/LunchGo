@@ -11,7 +11,7 @@ function CustomerLayout({ loading = false }: { loading?: boolean }) {
   const isHome = useMatch('/') !== null
   const isMenu = useMatch('/menu') !== null
   const isProduct = useMatch('/product/:id') !== null
-  const isAccountUI = /^\/(login|register)(\/|$)/.test(location.pathname)
+  const isAccountUI = /^\/(login|register|account)(\/|$)/.test(location.pathname)
   const user = useAppSelector(selectCurrentUser)
   const authLoading = useAppSelector(selectAuthLoading)
   const cartQuantity = useAppSelector((state) =>
