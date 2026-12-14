@@ -354,15 +354,34 @@ function MenuPage() {
     [filteredProducts, sort],
   )
 
-  const totalPages = Math.max(1, Math.ceil(sortedProducts.length / pageSize))
-  const safePage = Math.min(page, totalPages)
-  const query: MenuQuery = { q: keyword, category: selectedUiCategory, sort, page: safePage, pageSize }
-  const canonicalSearch = buildSearch(query)
-  const hasActiveFilters =
-    keyword !== '' ||
-    selectedUiCategory !== ALL_CATEGORIES ||
-    sort !== 'default' ||
-    pageSize !== DEFAULT_PAGE_SIZE
+  const totalPages = useMemo(
+    () => Math.max(1, Math.ceil(sortedProducts.length / pageSize)),
+    [sortedProducts.length, pageSize],
+  )
+
+  const safePage = useMemo(
+    () => Math.min(page, totalPages),
+    [page, totalPages],
+  )
+
+  const query: MenuQuery = useMemo(
+    () => ({ q: keyword, category: selectedUiCategory, sort, page: safePage, pageSize }),
+    [keyword, selectedUiCategory, sort, safePage, pageSize],
+  )
+
+  const canonicalSearch = useMemo(
+    () => buildSearch(query),
+    [query],
+  )
+
+  const hasActiveFilters = useMemo(
+    () =>
+      keyword !== '' ||
+      selectedUiCategory !== ALL_CATEGORIES ||
+      sort !== 'default' ||
+      pageSize !== DEFAULT_PAGE_SIZE,
+    [keyword, selectedUiCategory, sort, pageSize],
+  )
 
   useEffect(() => {
     pendingSearch.current = null
