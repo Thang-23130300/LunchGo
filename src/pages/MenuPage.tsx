@@ -112,15 +112,15 @@ function MenuPage() {
   const categories = useMemo(
     () => [
       ALL_CATEGORIES,
-      'MonNuoc',
-      ...new Set(
-        categoriesStatus === 'ready'
+      ...new Set([
+        'MonNuoc',
+        ...(categoriesStatus === 'ready'
           ? catalogCategories.map((category) => category.name)
           : [
             ...products.map((product) => product.category),
             ...(rawCategory && rawCategory !== ALL_CATEGORIES ? [rawCategory] : []),
-          ],
-      ),
+          ]),
+      ]),
     ],
     [catalogCategories, categoriesStatus, products, rawCategory],
   )

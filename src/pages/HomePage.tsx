@@ -97,10 +97,10 @@ function HomePage() {
             </p>
             <div className="home-hero__actions">
               <Link className="home-button home-button--primary" to="/menu">
-                Chọn món cho bữa trưa <span aria-hidden="true">↗</span>
+                Chọn món cho bữa trưa 
               </Link>
               <Link className="home-button" to="#cach-dat-mon" state={{ fromMenu: menuHref }}>
-                Cách đặt món <span aria-hidden="true">→</span>
+                Cách đặt món
               </Link>
             </div>
             <p className="home-hero__fact">
@@ -238,7 +238,7 @@ function HomePage() {
             <h2 id="home-menu-cta-title">Bữa trưa chủ động, giờ nghỉ trọn vẹn.</h2>
             <p>Chọn món yêu thích, nhận tại quầy theo lịch hẹn hoặc giao đến địa chỉ của bạn.</p>
           </div>
-          <Link className="home-button" to="/menu">Đến thực đơn <span aria-hidden="true">↗</span></Link>
+          <Link className="home-button" to="/menu">Đến thực đơn</Link>
         </section>
       </div>
     </div>

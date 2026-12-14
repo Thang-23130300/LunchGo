@@ -406,3 +406,14 @@
 .site-footer a:hover, .site-footer a[aria-current='page'] { color: #fff; }
 .site-footer__copyright { border-top-color: rgb(255 255 255 / 35%); }
 .site-footer :focus-visible { outline-color: #fff; }
+
+/* Preserve access to navigation on narrow phones. */
+@media (max-width: 380px) {
+  .site-header__inner { grid-template-columns: minmax(0, 1fr) auto; }
+  .site-header .site-brand { font-size: 18px; gap: 5px; }
+  .site-header .site-brand__mark { width: 28px; height: 28px; flex-shrink: 0; }
+  .site-header__actions { gap: 3px; }
+  .site-header__actions :is(.site-cart-link, .site-favorites-link, .site-account-link) { min-width: 40px; padding-inline: 6px; }
+  .site-nav { justify-content: flex-start; gap: 0 12px; }
+  .site-account-menu__panel { max-width: calc(100vw - 32px); }
+}

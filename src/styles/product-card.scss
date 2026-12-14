@@ -136,3 +136,12 @@
     font-size: 12px;
   }
 }
+
+/* Shared mobile card refinements across Home, Menu, Favorites and related items. */
+.product-card__body { min-width: 0; overflow-wrap: anywhere; }
+.product-card__actions { grid-template-columns: minmax(0, 1fr); }
+@media (max-width: 576px) {
+  .product-card__image { height: auto; aspect-ratio: 16 / 10; }
+  .product-card__actions .site-button { min-height: 44px; }
+  .product-card__favorite { width: 44px; height: 44px; }
+}
