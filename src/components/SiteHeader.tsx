@@ -30,7 +30,7 @@ function SiteHeader({ menuHref, cartQuantity, navigation, user, authLoading }: S
   const productRoute = useMatch('/product/:id')
   const accountRoute = useMatch('/account/*')
   const ordersRoute = useMatch('/orders/*')
-  const authRoute = /^\/login\/?$/.test(useLocation().pathname)
+  const authRoute = /^\/(login|register)\/?$/.test(useLocation().pathname)
   const accountMenu = useRef<HTMLDetailsElement>(null)
   const navigationState = { fromMenu: menuHref }
   const primaryLinks = [navigation.home, navigation.menu, navigation.cart, { id: 'checkout', to: '/checkout', label: 'Thanh toán' }]
