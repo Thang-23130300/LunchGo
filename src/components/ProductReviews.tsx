@@ -14,12 +14,25 @@ import { useOrders } from '@/features/orders/useOrders'
 import { buildLoginHref } from '@/features/auth/loginForm'
 import { getSampleReviews } from '@/data/sampleReviews'
 import type { LunchProduct } from '@/models/product'
-import type { ReviewDraft } from '@/models/review'
+import type { ReviewDraft, ReviewRating } from '@/models/review'
 import ReviewDialog from '@/components/ReviewDialog'
 import '@/styles/reviews.scss'
 
 interface ProductReviewsProps {
   product: LunchProduct
+}
+
+const REVIEWS_PER_PAGE = 5
+const RATINGS: ReviewRating[] = [5, 4, 3, 2, 1]
+
+function RatingStars({ rating }: { rating: number }) {
+  return (
+    <span className="product-reviews__stars" role="img" aria-label={`${rating.toLocaleString('vi-VN', { maximumFractionDigits: 1 })} trên 5 sao`}>
+      {[1, 2, 3, 4, 5].map((star) => (
+        <span key={star} className={star <= Math.round(rating) ? 'is-filled' : undefined} aria-hidden="true">★</span>
+      ))}
+    </span>
+  )
 }
 
 function ProductReviews({
@@ -47,6 +60,9 @@ function AccountProductReviews({
 
   const [dialogOpen, setDialogOpen] = useState(false)
   const [message, setMessage] = useState('')
+  const [selectedRating, setSelectedRating] = useState<ReviewRating | 'all'>('all')
+  const [currentPage, setCurrentPage] = useState(1)
+  const listRef = useRef<HTMLDivElement>(null)
 
   const {
     allReviews,
@@ -86,6 +102,30 @@ function AccountProductReviews({
       new Date(a.createdAt).getTime()
   )
 
+  // Tổng quan luôn dùng toàn bộ nhận xét; lọc và phân trang chỉ áp dụng cho danh sách.
+  const distribution = RATINGS.map((rating) => ({
+    rating,
+    count: displayedReviews.filter((review) => review.rating === rating).length,
+  }))
+  const filteredReviews = selectedRating === 'all'
+    ? displayedReviews
+    : displayedReviews.filter((review) => review.rating === selectedRating)
+  const totalPages = Math.ceil(filteredReviews.length / REVIEWS_PER_PAGE)
+  const page = Math.min(currentPage, Math.max(1, totalPages))
+  const pageStart = (page - 1) * REVIEWS_PER_PAGE
+  const pageReviews = filteredReviews.slice(pageStart, pageStart + REVIEWS_PER_PAGE)
+
+  function changeRating(rating: ReviewRating | 'all') {
+    setSelectedRating(rating)
+    setCurrentPage(1)
+  }
+
+  function changePage(nextPage: number) {
+    setCurrentPage(nextPage)
+    listRef.current?.focus({ preventScroll: true })
+    listRef.current?.scrollIntoView({ block: 'start' })
+  }
+
   const loginHref = buildLoginHref(location.pathname + location.search + '#reviews')
 
   function handleWriteReview() {
@@ -115,12 +155,7 @@ function AccountProductReviews({
       `${user.firstName} ${user.lastName}`.trim() ||
       user.username
 
-    const result = submitReview(
-  user.id,
-  userName,
-  draft,
-  orders,
-)
+    const result = submitReview(user.id, userName, draft, orders)
 
     if (!result.success) {
       return result.message
@@ -129,6 +164,7 @@ function AccountProductReviews({
     setMessage(
       'Đánh giá thành công! Cảm ơn bạn đã chia sẻ trải nghiệm.'
     )
+    changeRating('all')
 
     return null
   }
@@ -157,29 +193,58 @@ function AccountProductReviews({
         </button>
       </div>
 
-      <div className="product-reviews__summary">
-        <strong>
+      <div className="product-reviews__overview">
+        <div className="product-reviews__summary">
+          <strong>
           {reviewCount > 0
             ? averageRating.toLocaleString('vi-VN', {
                 minimumFractionDigits: 1,
                 maximumFractionDigits: 1,
               })
             : '—'}
-        </strong>
-
-        <div>
-          <div
-            className="product-reviews__stars"
-            aria-label={`${averageRating.toFixed(1)} trên 5 sao`}
-          >
-            {'★'.repeat(Math.round(averageRating))}
-            {'☆'.repeat(
-              5 - Math.round(averageRating)
-            )}
-          </div>
-
+          </strong>
+          <RatingStars rating={averageRating} />
           <p>{reviewCount} lượt đánh giá</p>
         </div>
+        <div className="product-reviews__distribution">
+          <h3>Phân bố đánh giá</h3>
+          {distribution.map(({ rating, count }) => (
+            <button
+              key={rating}
+              type="button"
+              className="product-reviews__distribution-row"
+              aria-label={`Lọc ${rating} sao, ${count} đánh giá`}
+              aria-pressed={selectedRating === rating}
+              onClick={() => changeRating(rating)}
+            >
+              <span>{rating} sao</span>
+              <span className="product-reviews__bar" aria-hidden="true">
+                <span style={{ width: `${displayedReviews.length ? count / displayedReviews.length * 100 : 0}%` }} />
+              </span>
+              <span>{count}</span>
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div className="product-reviews__filters" role="group" aria-label="Lọc đánh giá theo số sao">
+        {(['all', ...RATINGS] as const).map((rating) => (
+          <button
+            key={rating}
+            type="button"
+            aria-pressed={selectedRating === rating}
+            onClick={() => changeRating(rating)}
+          >
+            {rating === 'all' ? 'Tất cả' : `${rating} sao`}
+          </button>
+        ))}
+      </div>
+
+      <div className="product-reviews__meta">
+        <p role="status" aria-atomic="true">
+          Hiển thị <strong>{filteredReviews.length ? `${pageStart + 1}–${pageStart + pageReviews.length}` : '0'} / {filteredReviews.length}</strong> đánh giá
+        </p>
+        <p>Mặc định: mới nhất trước · {REVIEWS_PER_PAGE} đánh giá / trang</p>
       </div>
 
       {message && (
@@ -217,53 +282,47 @@ function AccountProductReviews({
             về món ăn này.
           </p>
         </div>
+      ) : filteredReviews.length === 0 ? (
+        <div className="product-reviews__empty product-reviews__empty--filtered">
+          <p>Không có đánh giá phù hợp với bộ lọc này.</p>
+        </div>
       ) : (
-        <div className="product-reviews__list">
-          {displayedReviews.map((review) => (
+        <div className="product-reviews__list" ref={listRef} tabIndex={-1} aria-label="Danh sách đánh giá">
+          {pageReviews.map((review) => (
             <article
               key={review.id}
               className="product-review"
             >
-              <div className="product-review__header">
-                <div className="product-review__avatar">
+                <div className="product-review__avatar" aria-hidden="true">
                   {review.userName
                     .charAt(0)
                     .toUpperCase()}
                 </div>
 
-                <div className="product-review__author">
+              <div className="product-review__content">
+                <div className="product-review__header">
                   <strong>{review.userName}</strong>
-
-                  <small>
-                    {review.isSample
-                      ? 'Nhận xét món ăn'
-                      : 'Đã mua món này'}
-                  </small>
+                  <time dateTime={review.createdAt}>
+                    {new Date(review.createdAt).toLocaleDateString('vi-VN')}
+                  </time>
                 </div>
-
-                <time dateTime={review.createdAt}>
-                  {new Date(
-                    review.createdAt
-                  ).toLocaleDateString('vi-VN')}
-                </time>
+                {!review.isSample && <small className="product-review__verified">Đã mua món này</small>}
+                <RatingStars rating={review.rating} />
+                {review.comment && <p className="product-review__comment">{review.comment}</p>}
               </div>
-
-              <div
-                className="product-reviews__stars"
-                aria-label={`${review.rating} trên 5 sao`}
-              >
-                {'★'.repeat(review.rating)}
-                {'☆'.repeat(5 - review.rating)}
-              </div>
-
-              {review.comment && (
-                <p className="product-review__comment">
-                  {review.comment}
-                </p>
-              )}
             </article>
           ))}
         </div>
+      )}
+
+      {totalPages > 1 && (
+        <nav className="product-reviews__pagination" aria-label="Phân trang đánh giá">
+          <button type="button" aria-label="Trang đánh giá trước" disabled={page === 1} onClick={() => changePage(page - 1)}>‹</button>
+          {Array.from({ length: totalPages }, (_, index) => index + 1).map((number) => (
+            <button key={number} type="button" aria-label={`Trang đánh giá ${number}`} aria-current={page === number ? 'page' : undefined} onClick={() => changePage(number)}>{number}</button>
+          ))}
+          <button type="button" aria-label="Trang đánh giá tiếp theo" disabled={page === totalPages} onClick={() => changePage(page + 1)}>›</button>
+        </nav>
       )}
 
       {dialogOpen &&
