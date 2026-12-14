@@ -14,6 +14,7 @@ import { useFavorites } from '@/features/favorites/useFavorites'
 
 const ALL_CATEGORIES = 'Tất cả'
 const CATEGORY_LABELS: Record<string, string> = {
+  MonNuoc: 'Món nước',
   Com: 'Cơm',
   Bun: 'Bún',
   PhoHuTieu: 'Phở / Hủ tiếu',
@@ -111,14 +112,15 @@ function MenuPage() {
   const categories = useMemo(
     () => [
       ALL_CATEGORIES,
-      ...new Set(
-        categoriesStatus === 'ready'
+      ...new Set([
+        'MonNuoc',
+        ...(categoriesStatus === 'ready'
           ? catalogCategories.map((category) => category.name)
           : [
             ...products.map((product) => product.category),
             ...(rawCategory && rawCategory !== ALL_CATEGORIES ? [rawCategory] : []),
-          ],
-      ),
+          ]),
+      ]),
     ],
     [catalogCategories, categoriesStatus, products, rawCategory],
   )
@@ -137,7 +139,8 @@ function MenuPage() {
         p.ingredients.some((ing) => normalizeKeyword(ing).toLowerCase().includes(kw))
       const categoryName = categoryNamesById.get(p.categoryId ?? '') ?? p.category
       const matchesCategory =
-        selectedCategory === ALL_CATEGORIES || categoryName === selectedCategory
+        selectedCategory === ALL_CATEGORIES || categoryName === selectedCategory ||
+        (selectedCategory === 'MonNuoc' && ['Bun', 'PhoHuTieu', 'Mi'].includes(categoryName))
       return matchesKeyword && matchesCategory
     })
   }, [products, keyword, selectedCategory, categoryNamesById])
