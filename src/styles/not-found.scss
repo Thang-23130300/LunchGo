@@ -1,0 +1,124 @@
+@font-face {
+  font-family: 'Noto Serif';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('../assets/fonts/noto-serif-vietnamese-700.woff2') format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1,
+    U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329,
+    U+1EA0-1EF9, U+20AB;
+}
+
+@font-face {
+  font-family: 'Noto Serif';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('../assets/fonts/noto-serif-latin-700.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191,
+    U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+.not-found-page {
+  padding: 28px 0 48px;
+
+  &__breadcrumb {
+    margin-bottom: 24px;
+  }
+
+  &__card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 440px;
+    padding: 48px 28px;
+    border: 1px solid #d8ded7;
+    border-radius: 14px;
+    background: #ffffff;
+    text-align: center;
+  }
+
+  &__code {
+    margin: 0 0 18px;
+    font-family: 'Noto Serif', Georgia, serif;
+    font-size: 104px;
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -3px;
+    color: #54745b;
+  }
+
+  &__title {
+    margin: 0 0 14px;
+    font-family: 'Noto Serif', Georgia, serif;
+    font-size: 32px;
+    font-weight: 700;
+    line-height: 1.35;
+    color: #202820;
+  }
+
+  &__description {
+    max-width: 480px;
+    margin: 0 0 26px;
+    font-family: Arial, sans-serif;
+    font-size: 15px;
+    line-height: 1.7;
+    color: #526056;
+  }
+
+  &__actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  &__btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 44px;
+    padding: 0 22px;
+    border: none;
+    border-radius: 10px;
+    background: #54745b;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background 0.15s;
+
+    &:hover,
+    &:focus-visible {
+      background: #45664c;
+      color: #ffffff;
+    }
+  }
+
+  &__btn-outline {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 44px;
+    padding: 0 22px;
+    border: 1px solid #54745b;
+    border-radius: 10px;
+    background: #ffffff;
+    color: #54745b;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background 0.15s;
+
+    &:hover,
+    &:focus-visible {
+      background: #eaf0e8;
+      color: #54745b;
+    }
+  }
+}
