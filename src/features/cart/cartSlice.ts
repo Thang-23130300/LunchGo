@@ -2,6 +2,8 @@
 import { createSlice, nanoid, type PayloadAction } from '@reduxjs/toolkit'
 import type { CartItem } from '@/models/cart'
 
+import { getCartOptionGroups, validateCartOptions } from './cartOptions'
+
 export type { CartItem } from '@/models/cart'
 
 export type AddToCartPayload = {
@@ -80,6 +82,22 @@ const cartSlice = createSlice({
       }
     },
 
+    updateCartItemOptions(state, action: PayloadAction<{ itemId: string; selectedOptionIds: string[] }>) {
+      const index = state.items.findIndex(item => (item.itemId ?? item.productId) === action.payload.itemId)
+      if (index < 0) return
+      const item = state.items[index]
+      const ids = [...new Set(action.payload.selectedOptionIds)].sort()
+      const groups = getCartOptionGroups(item.productId)
+      if (validateCartOptions(groups, ids)) return
+      const match = state.items.find((other, i) => i !== index && other.productId === item.productId && JSON.stringify([...(other.selectedOptionIds ?? [])].sort()) === JSON.stringify(ids))
+      if (match) {
+        match.quantity += item.quantity
+        state.items.splice(index, 1)
+      } else {
+        item.selectedOptionIds = ids
+      }
+    },
+
     increaseQuantity(
       state,
       action: PayloadAction<string>
@@ -147,6 +165,7 @@ const cartSlice = createSlice({
 export const {
   replaceCart,
   addToCart,
+  updateCartItemOptions,
   increaseQuantity,
   decreaseQuantity,
   removeFromCart,

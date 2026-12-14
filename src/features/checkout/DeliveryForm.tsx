@@ -11,6 +11,7 @@ type Props = {
 export default function DeliveryForm({ info, visibleError, handleChange, handleBlur }: Props) {
   return (
     <>
+      <div className="checkout-recipient-grid">
       <FormField
                   id="checkout-name"
                   label="Họ và tên"
@@ -35,6 +36,7 @@ export default function DeliveryForm({ info, visibleError, handleChange, handleB
                   onChange={(v) => handleChange('phone', v)}
                   onBlur={() => handleBlur('phone')}
                 />
+      </div>
                 <FormField
                   id="checkout-address"
                   label="Địa chỉ giao hàng"
