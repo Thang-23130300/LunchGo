@@ -36,6 +36,8 @@ export function mapMealDbMeal(meal: MealDbMeal): LunchProduct {
     source: 'themealdb',
     ingredients: getMealDbIngredients(meal),
     isAvailable: true,
+    isHot: false,
+    isNew: false,
   }
 }
 
@@ -54,6 +56,8 @@ export function mapDummyRecipe(recipe: DummyRecipe): LunchProduct {
     source: 'dummyjson',
     ingredients: (recipe.ingredients ?? []).map((ingredient) => ingredient.trim()).filter(Boolean),
     isAvailable: true,
+    isHot: false,
+    isNew: false,
   }
 
   const calories = recipe.caloriesPerServing

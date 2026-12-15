@@ -1,3 +1,5 @@
+/** Mức giảm mặc định cho sản phẩm NEW; price luôn là giá gốc (VND). */
+export const NEW_DISCOUNT_PERCENT = 20
 
 export type ProductSource = 'themealdb' | 'dummyjson' | 'local'
 
@@ -24,6 +26,9 @@ export interface Product {
   calories?: number
   nutrition?: Nutrition
   isAvailable: boolean
+  /** HOT và NEW loại trừ nhau, chỉ áp dụng khi sản phẩm còn hàng. */
+  isHot: boolean
+  isNew: boolean
   type?: 'FOOD' | 'DRINK'
   categoryId?: string
   description?: string
