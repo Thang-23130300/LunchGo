@@ -79,8 +79,11 @@ function HomePage() {
 
   const featuredProducts = products.filter((product) => product.isFeatured && product.isAvailable).slice(0, 4)
 
+  const hotProducts = products.filter((product) => product.isHot && product.isAvailable).slice(0, 4)
+  const newProducts = products.filter((product) => product.isNew && product.isAvailable).slice(0, 4)
+
   useEffect(() => {
-    if (hash === '#cach-dat-mon' || hash === '#mon-goi-y') {
+    if (hash === '#cach-dat-mon' || hash === '#mon-goi-y' || hash === '#mon-de-xuat') {
       document.getElementById(hash.slice(1))?.scrollIntoView()
     }
   }, [hash, key])
@@ -171,28 +174,80 @@ function HomePage() {
           <p className="home-eyebrow">Gợi ý cho bữa trưa</p>
           <div className="home-featured__heading">
             <div>
-              <h2 id="home-featured-title">Sản phẩm nổi bật</h2>
-              <p className="home-section-description">Những món ăn nổi bật có sẵn trong thực đơn LunchGo.</p>
+              <h2 id="home-featured-title">Sản phẩm tiêu biểu</h2>
+              <p className="home-section-description">Những món bán chạy có sẵn trong thực đơn LunchGo.</p>
             </div>
             <Link className="home-text-link" to="/menu">Xem tất cả món <span aria-hidden="true">↗</span></Link>
           </div>
-          {status === 'idle' && <p role="status">Đang tải sản phẩm nổi bật...</p>}
+          {status === 'idle' && <p role="status">Đang tải sản phẩm tiêu biểu...</p>}
           {status === 'error' && (
             <div className="home-data-error">
-              <p role="alert">Không thể tải sản phẩm nổi bật.</p>
+              <p role="alert">Không thể tải sản phẩm tiêu biểu.</p>
               <button className="home-button" type="button" disabled={revalidationState === 'loading'} onClick={() => void revalidate()}>
                 {revalidationState === 'loading' ? 'Đang tải lại...' : 'Thử lại sản phẩm'}
               </button>
             </div>
           )}
-          {revalidationState === 'loading' && status === 'error' && <p role="status">Đang tải lại sản phẩm nổi bật...</p>}
-          {status === 'ready' && featuredProducts.length === 0 && (
-            <p role="status">{products.length === 0 ? 'Thực đơn hiện chưa có món ăn.' : 'Hiện chưa có sản phẩm nổi bật.'}</p>
+          {revalidationState === 'loading' && status === 'error' && <p role="status">Đang tải lại sản phẩm tiêu biểu...</p>}
+          {status === 'ready' && hotProducts.length === 0 && (
+            <p role="status">{products.length === 0 ? 'Thực đơn hiện chưa có món ăn.' : 'Hiện chưa có sản phẩm tiêu biểu.'}</p>
           )}
-          {status === 'ready' && featuredProducts.length > 0 && (
+          {status === 'ready' && hotProducts.length > 0 && (
             <div className="home-grid">
 
-              {featuredProducts.map((product) => (
+              {hotProducts.map((product) => (
+                <ProductCard
+                  key={product.id}
+                  product={product}
+                  categoryName={
+                    categoryNamesById.get(product.categoryId ?? '') ??
+                    product.category
+                  }
+                  menuHref={menuHref}
+                  onAddToCart={handleAddToCart}
+                  isFavorite={isFavorite(product.id)}
+                  onToggleFavorite={authLoading ? undefined : toggleFavorite}
+                  statusMessage={
+                    addedProduct?.id === product.id
+                      ? `Đã thêm · ${addedProduct.count} phần trong giỏ.`
+                      : undefined
+                  }
+                />
+              ))}
+
+            </div>
+          )}
+          <Link className="home-button home-featured__more" to="/menu">
+            Xem thêm trong thực đơn <span aria-hidden="true">→</span>
+          </Link>
+        </section>
+
+        <section className="home-featured" id="mon-de-xuat" aria-labelledby="home-recommended-title">
+          <p className="home-eyebrow">Ưu đãi món mới</p>
+          <div className="home-featured__heading">
+            <div>
+              <h2 id="home-recommended-title">Sản phẩm đề xuất</h2>
+              <p className="home-section-description">Khám phá món mới với ưu đãi giảm 20%.</p>
+            </div>
+            <Link className="home-text-link" to="/menu">Xem tất cả món <span aria-hidden="true">↗</span></Link>
+          </div>
+          {status === 'idle' && <p role="status">Đang tải sản phẩm đề xuất...</p>}
+          {status === 'error' && (
+            <div className="home-data-error">
+              <p role="alert">Không thể tải sản phẩm đề xuất.</p>
+              <button className="home-button" type="button" disabled={revalidationState === 'loading'} onClick={() => void revalidate()}>
+                {revalidationState === 'loading' ? 'Đang tải lại...' : 'Thử lại sản phẩm'}
+              </button>
+            </div>
+          )}
+          {revalidationState === 'loading' && status === 'error' && <p role="status">Đang tải lại sản phẩm đề xuất...</p>}
+          {status === 'ready' && newProducts.length === 0 && (
+            <p role="status">{products.length === 0 ? 'Thực đơn hiện chưa có món ăn.' : 'Hiện chưa có sản phẩm đề xuất.'}</p>
+          )}
+          {status === 'ready' && newProducts.length > 0 && (
+            <div className="home-grid">
+
+              {newProducts.map((product) => (
                 <ProductCard
                   key={product.id}
                   product={product}
