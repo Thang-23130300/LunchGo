@@ -30,6 +30,7 @@ export interface RegisterCredentials {
   email: string
   firstName: string
   lastName: string
+  phone?: string
 }
 
 export interface AuthTokens {

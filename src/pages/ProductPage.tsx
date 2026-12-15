@@ -1,5 +1,6 @@
 import { getCustomizationProductId } from '@/data/customizationProductMap'
 import { useState } from 'react'
+import { selectCartReady } from '@/features/auth/authSlice'
 import { useDispatch } from 'react-redux'
 import { useAppSelector } from '@/app/hooks'
 import type { AppDispatch } from '@/app/store'
@@ -42,6 +43,7 @@ function ProductPage() {
 }
 
 function ProductDetails({ id }: { id: string | undefined }) {
+  const cartReady = useAppSelector(selectCartReady)
   const dispatch = useDispatch<AppDispatch>()
   const { isFavorite, toggleFavorite, authLoading } = useFavorites()
   const [quantity, setQuantity] = useState(1)
@@ -139,7 +141,7 @@ function ProductDetails({ id }: { id: string | undefined }) {
   }
 
   function handleAddToCart() {
-    if (!product || !product.isAvailable) return
+    if (!product || !product.isAvailable || !cartReady) return
 
     for (const group of productGroups) {
       const selectedCount = group.choices.filter(
@@ -181,7 +183,7 @@ function ProductDetails({ id }: { id: string | undefined }) {
 
   function handleAddRelatedProduct(productId: string) {
     const related = relatedProducts.find((item) => item.id === productId)
-    if (!related?.isAvailable) return
+    if (!related?.isAvailable || !cartReady) return
     dispatch(addToCart({ productId, quantity: 1 }))
     const count = cartItems.reduce((sum, item) => item.productId === productId ? sum + item.quantity : sum, 0) + 1
     setAddedProduct({ id: productId, count })
@@ -509,10 +511,10 @@ function ProductDetails({ id }: { id: string | undefined }) {
             <button
               type="button"
               className="site-button site-button--primary product-detail__add-button"
-              disabled={!product.isAvailable}
+              disabled={!product.isAvailable || !cartReady}
               onClick={handleAddToCart}
             >
-              {!product.isAvailable
+              {!cartReady ? 'Đang xác thực tài khoản…' : !product.isAvailable
   ? 'Tạm hết món'
   : quantity > 1
     ? `Thêm ${quantity} phần vào giỏ hàng`

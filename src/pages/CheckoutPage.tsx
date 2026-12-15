@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type FormEvent, type KeyboardEvent } from 'react'
-import { Link, useOutletContext, useRevalidator } from 'react-router'
+import { Link, Navigate, useNavigate, useOutletContext, useRevalidator, useSearchParams } from 'react-router'
 import { useAppDispatch, useAppSelector } from '@/app/hooks'
 import { store } from '@/app/store'
 import { saveCart } from '@/features/cart/cartStorage'
@@ -20,6 +20,8 @@ import { buildLoginHref } from '@/features/auth/loginForm'
 import { createPickupOrder, createDeliveryOrder } from '@/api'
 import { useDeliveryEstimate } from '@/features/checkout/useDeliveryEstimate'
 import { addOrder } from '@/features/orders/orderStorage'
+import { useOrders } from '@/features/orders/useOrders'
+import { formatSlotRange, usePickupSlots } from '@/features/pickup/usePickupSlots'
 import { isUserBanned } from '@/features/reputation/reputationStorage'
 import { isCartItemTypesValid } from '@/features/reputation/reputationRules'
 import { getReputation } from '@/features/reputation/reputationStorage'
@@ -412,10 +414,56 @@ function OrderResult({ order, menuHref, pickupSlotLabel }: OrderResultProps) {
 
 function CheckoutPage() {
   const userId = useAppSelector(selectCurrentUserId)
+  const [searchParams] = useSearchParams()
+  const orderId = searchParams.get('orderId')
+  usePageTitle(orderId === null ? 'Thanh toán' : 'Kết quả đơn hàng')
+  if (orderId !== null) return <CheckoutConfirmation key={`${userId ?? 'guest'}:${orderId}`} orderId={orderId} />
   return <AccountCheckout key={userId ?? 'guest'} />
 }
 
+/** The URL identifies the receipt; the existing order sources supply its data. */
+function CheckoutConfirmation({ orderId }: { orderId: string }) {
+  const auth = useAppSelector(selectAuth)
+  const dispatch = useAppDispatch()
+  const menuHref = useOutletContext<string>()
+  const userId = auth.status === 'authenticated' ? auth.user?.id ?? null : null
+  const { orders, loading, apiError, refresh } = useOrders(userId)
+  const { slots } = usePickupSlots()
+  const loginHref = buildLoginHref(`/checkout?${new URLSearchParams({ orderId })}`)
+
+  if (auth.status === 'idle' || auth.status === 'loading') {
+    return <section className="page-note"><p role="status">Đang kiểm tra phiên đăng nhập…</p></section>
+  }
+  if (!auth.user && auth.tokens) {
+    return <section className="page-note">
+      <h1>Chưa thể xác nhận tài khoản</h1>
+      <p role="alert">{auth.error?.message ?? 'Vui lòng đăng nhập lại để xem kết quả đơn hàng.'}</p>
+      <button className="site-button" type="button" onClick={() => void dispatch(restoreSession())}>Thử lại</button>{' '}
+      <Link to={loginHref} state={{ fromMenu: menuHref }}>Đăng nhập lại</Link>
+    </section>
+  }
+  if (userId === null) return <Navigate to={loginHref} replace state={{ fromMenu: menuHref }} />
+  if (loading) return <section className="page-note"><p role="status">Đang tải kết quả đơn hàng…</p></section>
+
+  const order = orders.find((candidate) => candidate.orderId === orderId && candidate.userId === userId)
+  if (!order) return <section className="page-note">
+    <h1>{apiError ? 'Chưa tải được kết quả đơn hàng' : 'Không tìm thấy đơn hàng'}</h1>
+    <p role={apiError ? 'alert' : undefined}>{apiError ?? 'Mã đơn không tồn tại hoặc không thuộc tài khoản đang đăng nhập.'}</p>
+    {apiError && <button className="site-button" type="button" onClick={refresh}>Thử lại</button>}{' '}
+    <Link className="site-button" to="/orders" state={{ fromMenu: menuHref }}>Xem lịch sử mua hàng</Link>{' '}
+    <Link className="site-button" to="/checkout" state={{ fromMenu: menuHref }}>Quay lại thanh toán</Link>
+  </section>
+  // Do not show a stale success screen after an order has ended.
+  if (order.status !== 'placed') return <Navigate to={`/orders/${encodeURIComponent(order.orderId)}`} replace state={{ fromMenu: menuHref }} />
+
+  return <>
+    <OrderResult order={order} menuHref={menuHref} pickupSlotLabel={formatSlotRange(slots, order.pickupSlotId) ?? undefined} />
+    {apiError && <p role="status">{apiError}</p>}
+  </>
+}
+
 function AccountCheckout() {
+  const navigate = useNavigate()
   const { toast, notify, dismiss } = useActionToast()
   const [mode, setMode] = useState<'pickup' | 'delivery'>('pickup')
   const dispatch = useAppDispatch()
@@ -439,14 +487,17 @@ function AccountCheckout() {
   const [info, setInfo] = useState<CustomerInfo>(EMPTY_INFO)
   const [touched, setTouched] = useState<Partial<Record<keyof CustomerInfo, boolean>>>({})
   const [invalidAttempts, setInvalidAttempts] = useState(0)
-  const [confirmedOrder, setConfirmedOrder] = useState<ConfirmedOrder | null>(null)
   const [submitting, setSubmitting] = useState(false)
   const [submitError, setSubmitError] = useState<string | null>(null)
   const formRef = useRef<HTMLFormElement>(null)
   const hasConfirmed = useRef(false)
+  const mounted = useRef(false)
   const editedFields = useRef(new Set<keyof CustomerInfo>())
 
-  usePageTitle(confirmedOrder ? 'Kết quả đơn hàng' : 'Thanh toán')
+  useEffect(() => {
+    mounted.current = true
+    return () => { mounted.current = false }
+  }, [])
 
   useEffect(() => {
     if (auth.user && auth.profileStatus === 'idle') void dispatch(fetchUserProfile())
@@ -491,7 +542,6 @@ function AccountCheckout() {
   const schedule = usePickupSchedule(mode === 'pickup', orderItems, pickupProducts)
   const delivery = useDeliveryEstimate(mode === 'delivery')
   const submittingRef = useRef(false)
-  const [pickupSlotLabel, setPickupSlotLabel] = useState<string>()
   const formErrors = validateForm(info)
   if (mode === 'pickup') delete formErrors.address
 
@@ -597,12 +647,8 @@ function AccountCheckout() {
         }
       }
 
-      const slot = schedule.slots.find(s => s.id === schedule.slotId)
-      if (mode === 'pickup' && slot) setPickupSlotLabel(slot.startTime + ' – ' + slot.endTime)
       hasConfirmed.current = true
       try { addOrder(order) } catch (error) { console.warn('Order cache failed', error) }
-      setConfirmedOrder(order)
-      notify({ title: "Đặt hàng thành công!", description: "Đơn hàng đã được xác nhận." })
       // Clear only the cart belonging to the account that placed the order.
       if (order.userId === currentUserId) {
         if (selectCurrentUserId(store.getState()) === currentUserId) {
@@ -612,6 +658,11 @@ function AccountCheckout() {
         }
       }
       clearCheckoutAttempt(currentUserId, order.orderId)
+      if (mounted.current && selectCurrentUserId(store.getState()) === currentUserId) {
+        navigate(`/checkout?${new URLSearchParams({ orderId: order.orderId })}`, {
+          replace: true, state: { fromMenu: menuHref },
+        })
+      }
     } catch (error) {
       reportError(error instanceof Error ? error.message : 'Không thể gửi đơn. Giỏ hàng vẫn được giữ.')
       if (mode === 'pickup') schedule.retry()
@@ -619,11 +670,6 @@ function AccountCheckout() {
       submittingRef.current = false
       setSubmitting(false)
     }
-  }
-
-  // ── Kết quả đơn hàng ───────────────────────────────────────────────────────
-  if (confirmedOrder) {
-    return <><OrderResult order={confirmedOrder} menuHref={menuHref} pickupSlotLabel={pickupSlotLabel} /><ActionToast message={toast} onClose={dismiss} /></>
   }
 
   if (auth.status === 'idle' || auth.status === 'loading') {

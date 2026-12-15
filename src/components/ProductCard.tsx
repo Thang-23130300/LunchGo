@@ -1,6 +1,9 @@
 import { Link } from 'react-router'
 import DishImage from '@/components/DishImage'
 import type { LunchProduct } from '@/models/product'
+import { getCategoryLabel } from '@/models/product'
+import { useAppSelector } from '@/app/hooks'
+import { selectCartReady } from '@/features/auth/authSlice'
 import '@/styles/product-card.scss'
 import { useReviews } from '@/features/reviews/useReviews'
 import { useSoldCount } from '@/features/products/useSoldCount'
@@ -37,6 +40,7 @@ function ProductCard({
   statusMessage,
   showDetailLink = false,
 }: ProductCardProps) {
+  const cartReady = useAppSelector(selectCartReady)
   const reviewSummary = useReviews(
     product.id,
     product.baseRating ?? 0,
@@ -125,7 +129,7 @@ function ProductCard({
         </Link>
 
         <p className="product-card__category">
-          {categoryName ?? product.category}
+          {getCategoryLabel(categoryName ?? product.category)}
         </p>
 
         <p className="product-card__description">
@@ -166,10 +170,10 @@ function ProductCard({
             <button
               type="button"
               className="site-button site-button--primary product-card__add-btn"
-              disabled={!product.isAvailable}
+              disabled={!product.isAvailable || !cartReady}
               onClick={() => onAddToCart(product.id)}
             >
-              {product.isAvailable ? '+ Thêm vào giỏ' : 'Tạm hết món'}
+              {!cartReady ? 'Đang xác thực tài khoản…' : product.isAvailable ? '+ Thêm vào giỏ' : 'Tạm hết món'}
             </button>
 
             {showDetailLink && (

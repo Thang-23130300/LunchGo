@@ -11,6 +11,7 @@ function CustomerLayout({ loading = false }: { loading?: boolean }) {
   const isHome = useMatch('/') !== null
   const isMenu = useMatch('/menu') !== null
   const isProduct = useMatch('/product/:id') !== null
+  const isAccountUI = /^\/(login|register|account)(\/|$)/.test(location.pathname)
   const user = useAppSelector(selectCurrentUser)
   const authLoading = useAppSelector(selectAuthLoading)
   const cartQuantity = useAppSelector((state) =>
@@ -28,7 +29,7 @@ function CustomerLayout({ loading = false }: { loading?: boolean }) {
   const navigation = createSiteNavigation(menuHref, user || authLoading ? '/account' : loginHref)
 
   return (
-    <div className={`site-shell${isProduct ? ' site-shell--product' : ''}`}>
+    <div className={`site-shell${isProduct ? ' site-shell--product' : ''}${isAccountUI ? ' site-shell--account-ui' : ''}`}>
       <a className="site-skip-link" href="#noi-dung-chinh">Bỏ qua đến nội dung chính</a>
       <SiteHeader menuHref={menuHref} cartQuantity={cartQuantity} navigation={navigation} user={user} authLoading={authLoading} />
       <main id="noi-dung-chinh" tabIndex={-1} aria-busy={loading || undefined} className={isHome ? 'page-content' : 'page-content page-content--inner'}>

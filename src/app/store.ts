@@ -1,12 +1,16 @@
 
-import { configureStore, createSlice, type PayloadAction } from '@reduxjs/toolkit'
+import { configureStore, createSlice, type Middleware, type PayloadAction } from '@reduxjs/toolkit'
 import catalogReducer from '@/features/catalog/catalogSlice'
 import cartReducer, {
   replaceCart,
+  type CartState,
 } from '@/features/cart/cartSlice'
 import authReducer, {
   createInitialAuthState,
   selectCurrentUserId,
+  login,
+  selectCartReady,
+  type AuthState,
 } from '@/features/auth/authSlice'
 import {
   loadAuthTokens,
@@ -15,6 +19,7 @@ import {
 import {
   loadCart,
   saveCart,
+  mergeGuestCart,
 } from '@/features/cart/cartStorage'
 import { getBrowserStorage } from '@/utils/safeStorage'
 import type { KeyValueStorage } from '@/utils/safeStorage'
@@ -31,7 +36,31 @@ const persistence = createSlice({
 export function createAppStore(
   storage: KeyValueStorage | undefined = getBrowserStorage(),
 ) {
+  const cartSession: Middleware<{}, { auth: AuthState; cart: CartState }> = (api) => (next) => (action) => {
+    const before = api.getState()
+    if (typeof action === 'object' && action !== null && 'type' in action &&
+        typeof action.type === 'string' && action.type.startsWith('cart/') &&
+        !replaceCart.match(action) && !selectCartReady(before)) return action
+
+    const transferGuest = login.fulfilled.match(action) &&
+      before.auth.currentRequestId === action.meta.requestId && before.auth.user === null
+    const result = next(action)
+    if (transferGuest && login.fulfilled.match(action)) {
+      const after = api.getState()
+      if (after.auth.status === 'authenticated' && after.auth.user?.id === action.payload.user.id &&
+          before.cart.items.length > 0) {
+        const merged = mergeGuestCart(after.cart, before.cart)
+        api.dispatch(replaceCart(merged))
+        // Keep the original guest cart until the account copy is durable.
+        if (saveCart(merged, storage, after.auth.user.id)) {
+          saveCart({ items: [], voucherCode: null }, storage, null)
+        }
+      }
+    }
+    return result
+  }
   const appStore = configureStore({
+    middleware: (getDefaultMiddleware) => getDefaultMiddleware().concat(cartSession),
     reducer: {
       cart: cartReducer,
       cartPersistence: persistence.reducer,

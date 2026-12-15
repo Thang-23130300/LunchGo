@@ -1,5 +1,5 @@
 export const accountLinks = [
-  { to: '/account', label: 'Hồ sơ', end: true },
-  { to: '/account/orders', label: 'Đơn hàng', end: false },
+  { to: '/account', label: 'Hồ sơ của tôi', end: true },
   { to: '/account/favorites', label: 'Yêu thích', end: false },
+  { to: '/account/orders', label: 'Lịch sử đơn hàng', end: false },
 ]

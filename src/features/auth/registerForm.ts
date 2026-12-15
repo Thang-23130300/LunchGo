@@ -1,6 +1,11 @@
-import type { RegisterCredentials } from '@/models/auth'
-
-export type RegisterFields = RegisterCredentials & { confirmPassword: string }
+export interface RegisterFields {
+  fullName: string
+  username: string
+  email: string
+  phone: string
+  password: string
+  confirmPassword: string
+}
 export type RegisterFieldErrors = Partial<Record<keyof RegisterFields, string>>
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
@@ -8,15 +13,7 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 export function validateRegisterFields(fields: RegisterFields): RegisterFieldErrors {
   const errors: RegisterFieldErrors = {}
 
-  const firstName = fields.firstName.trim()
-  const lastName = fields.lastName.trim()
-  if (!firstName && !lastName) {
-    errors.firstName = 'Vui lòng nhập họ và tên.'
-  } else if (!firstName) {
-    errors.firstName = 'Vui lòng nhập họ.'
-  } else if (!lastName) {
-    errors.firstName = 'Vui lòng nhập tên.'
-  }
+  if (!fields.fullName.trim()) errors.fullName = 'Vui lòng nhập họ và tên.'
 
   if (!fields.email.trim()) {
     errors.email = 'Vui lòng nhập email.'
@@ -26,14 +23,19 @@ export function validateRegisterFields(fields: RegisterFields): RegisterFieldErr
 
   if (!fields.username.trim()) {
     errors.username = 'Vui lòng nhập tên đăng nhập.'
-  } else if (fields.username.trim().length < 3) {
-    errors.username = 'Tên đăng nhập phải có ít nhất 3 ký tự.'
+  } else if (!/^[A-Za-z0-9_]{3,30}$/.test(fields.username.trim())) {
+    errors.username = 'Dùng 3–30 ký tự chữ không dấu, số hoặc dấu gạch dưới.'
+  }
+
+  if (!fields.phone.trim()) errors.phone = 'Vui lòng nhập số điện thoại.'
+  else if (!/^(?:0\d{9}|\+84\d{9})$/.test(fields.phone.trim())) {
+    errors.phone = 'Nhập 10 chữ số bắt đầu bằng 0 hoặc +84 và 9 chữ số.'
   }
 
   if (!fields.password) {
     errors.password = 'Vui lòng nhập mật khẩu.'
-  } else if (fields.password.length < 6) {
-    errors.password = 'Mật khẩu phải có ít nhất 6 ký tự.'
+  } else if (fields.password.length < 8) {
+    errors.password = 'Mật khẩu phải có ít nhất 8 ký tự.'
   }
 
   if (!fields.confirmPassword) {
