@@ -7,6 +7,7 @@ import { selectCartReady } from '@/features/auth/authSlice'
 import '@/styles/product-card.scss'
 import { useReviews } from '@/features/reviews/useReviews'
 import { useSoldCount } from '@/features/products/useSoldCount'
+import { getProductPricing } from '@/utils/productPricing'
 
 interface ProductCardProps {
   product: LunchProduct
@@ -51,6 +52,17 @@ function ProductCard({
   const calculatedSoldCount = useSoldCount(product.id, product.baseSoldCount ?? 0)
   const soldCount = soldCountOverride ?? calculatedSoldCount
 
+  const { basePrice, effectivePrice, isDiscounted } = getProductPricing(product)
+
+  // Ưu tiên tag: HẾT HÀNG > NEW > HOT; món bình thường không có tag.
+  const tagKind: 'out' | 'new' | 'hot' | null = !product.isAvailable
+    ? 'out'
+    : product.isNew
+      ? 'new'
+      : product.isHot
+        ? 'hot'
+        : null
+
   return (
     <article className={`product-card${variant === 'related' ? ' product-card--related' : ''}`}>
       <div className="product-card__media">
@@ -62,10 +74,24 @@ function ProductCard({
           <DishImage
             src={product.image}
             name={product.name}
-            className="product-card__image"
+            className={`product-card__image${!product.isAvailable ? ' product-card__image--dimmed' : ''}`}
             loading="lazy"
           />
         </Link>
+
+        {/* Tag: góc trên trái */}
+        {tagKind === 'hot' && (
+          <span className="product-card__tag product-card__tag--hot" aria-label="Món bán chạy">HOT</span>
+        )}
+        {tagKind === 'new' && (
+          <span className="product-card__tag product-card__tag--new" aria-label="Giảm 20%">
+            <span className="product-card__tag-new-label">NEW</span>
+            <span className="product-card__tag-new-pct">−20%</span>
+          </span>
+        )}
+        {tagKind === 'out' && (
+          <span className="product-card__tag product-card__tag--out" aria-label="Hết hàng">HẾT HÀNG</span>
+        )}
 
         <button
           type="button"
@@ -129,9 +155,16 @@ function ProductCard({
         </div>
 
         <div className="product-card__order">
-          <p className="product-card__price">
-            {priceFormatter.format(product.price)} ₫
-          </p>
+          <div className="product-card__price-row">
+            <p className="product-card__price">
+              {priceFormatter.format(effectivePrice)} ₫
+            </p>
+            {isDiscounted && (
+              <p className="product-card__price-original">
+                {priceFormatter.format(basePrice)} ₫
+              </p>
+            )}
+          </div>
 
           <div className="product-card__actions">
             <button

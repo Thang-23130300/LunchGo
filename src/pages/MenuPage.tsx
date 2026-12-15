@@ -8,6 +8,7 @@ import ProductCard from '@/components/ProductCard'
 import { addToCart } from '@/features/cart/cartSlice'
 import { selectCatalog } from '@/features/catalog/catalogSlice'
 import { useLocation, useRevalidator, useSearchParams } from 'react-router'
+import { getProductPricing } from '@/utils/productPricing'
 import type { LunchProduct } from '@/models/product'
 import '@/styles/menu.scss'
 import { useFavorites } from '@/features/favorites/useFavorites'
@@ -50,8 +51,8 @@ const UI_CATEGORIES = [
 const PAGE_SIZE_OPTIONS = [12, 24, 48]
 const DEFAULT_PAGE_SIZE = 12
 
-type SortOption = 'default' | 'price_asc' | 'price_desc'
-const VALID_SORTS: SortOption[] = ['default', 'price_asc', 'price_desc']
+type SortOption = 'default' | 'price_asc' | 'price_desc' | 'hot' | 'new' | 'sale'
+const VALID_SORTS: SortOption[] = ['default', 'price_asc', 'price_desc', 'hot', 'new', 'sale']
 
 type MenuQuery = {
   q: string
@@ -65,6 +66,9 @@ const SORT_LABELS: Record<SortOption, string> = {
   default: 'Mặc định',
   price_asc: 'Giá tăng dần',
   price_desc: 'Giá giảm dần',
+  hot: 'Món bán chạy',
+  new: 'Món mới',
+  sale: 'Khuyến mãi',
 }
 
 // ─── SVG Icons (Set2 gốc từ LunchGo-Homepage-Assets/01-category-set2) ─────────
@@ -232,8 +236,9 @@ const CATEGORY_DISPLAY_LABELS: Record<string, string> = {
 // ─── Helpers ──────────────────────────────────────────────────────────────────
 
 function sortProducts(list: LunchProduct[], sort: SortOption): LunchProduct[] {
-  if (sort === 'price_asc') return [...list].sort((a, b) => a.price - b.price)
-  if (sort === 'price_desc') return [...list].sort((a, b) => b.price - a.price)
+  if (sort === 'price_asc') return [...list].sort((a, b) => getProductPricing(a).effectivePrice - getProductPricing(b).effectivePrice)
+  if (sort === 'price_desc') return [...list].sort((a, b) => getProductPricing(b).effectivePrice - getProductPricing(a).effectivePrice)
+  // hot / new / sale: thứ tự mặc định, filter đã xử lý ở filteredProducts
   return list
 }
 
@@ -349,9 +354,14 @@ function MenuPage() {
         searchKey(p.name).includes(kw) ||
         p.ingredients.some((ing) => searchKey(ing).includes(kw))
       const matchesCat = matchesUiCategory(p, selectedUiCategory, categoryNamesById)
-      return matchesKeyword && matchesCat
+      const matchesSort =
+        sort !== 'hot' && sort !== 'new' && sort !== 'sale' ? true :
+        sort === 'hot' ? (p.isHot && p.isAvailable) :
+        sort === 'new' ? (p.isNew && p.isAvailable) :
+        /* sale */        (p.isNew && p.isAvailable)
+      return matchesKeyword && matchesCat && matchesSort
     })
-  }, [products, keyword, selectedUiCategory, categoryNamesById])
+  }, [products, keyword, selectedUiCategory, categoryNamesById, sort])
 
   const sortedProducts = useMemo(
     () => sortProducts(filteredProducts, sort),
