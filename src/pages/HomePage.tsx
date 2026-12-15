@@ -1,11 +1,14 @@
 import { useEffect, useState } from 'react'
-import { Link, useLocation, useOutletContext, useRevalidator } from 'react-router'
+import { Link, useLocation, useNavigate, useOutletContext, useRevalidator } from 'react-router'
 import { useAppSelector } from '@/app/hooks'
 import { usePageTitle } from '@/app/usePageTitle'
 import ProductCard from '@/components/ProductCard'
 import { useDispatch } from 'react-redux'
 import type { AppDispatch } from '@/app/store'
 import { addToCart } from '@/features/cart/cartSlice'
+import { selectCartReady } from '@/features/auth/authSlice'
+import { optionGroups } from '@/data/optionGroups'
+import { getCustomizationProductId } from '@/data/customizationProductMap'
 import { selectCatalog } from '@/features/catalog/catalogSlice'
 import DishImage from '@/components/DishImage'
 import categoryIcon0 from '@/assets/categories/com.svg'
@@ -48,6 +51,8 @@ const orderSteps = [
 function HomePage() {
   usePageTitle()
   const dispatch = useDispatch<AppDispatch>()
+  const navigate = useNavigate()
+  const cartReady = useAppSelector(selectCartReady)
   const { isFavorite, toggleFavorite, authLoading } = useFavorites()
   const { products, status, categories, categoriesStatus } = useAppSelector(selectCatalog)
   const { state: revalidationState, revalidate } = useRevalidator()
@@ -65,6 +70,18 @@ function HomePage() {
   )
 
   function handleAddToCart(productId: string) {
+    const product = products.find((item) => item.id === productId)
+    if (!product?.isAvailable || !cartReady) return
+
+    const requiresOptions = optionGroups.some(
+      (group) => group.productId === getCustomizationProductId(productId) &&
+        (group.isRequired || group.minSelection > 0),
+    )
+    if (requiresOptions) {
+      navigate(`/product/${encodeURIComponent(productId)}`, { state: { fromMenu: menuHref } })
+      return
+    }
+
     const previousQuantity = cartItems
       .filter((item) => item.productId === productId)
       .reduce((total, item) => total + item.quantity, 0)
