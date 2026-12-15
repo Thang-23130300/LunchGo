@@ -1,11 +1,14 @@
 import { useEffect, useState } from 'react'
-import { Link, useLocation, useOutletContext, useRevalidator } from 'react-router'
+import { Link, useLocation, useNavigate, useOutletContext, useRevalidator } from 'react-router'
 import { useAppSelector } from '@/app/hooks'
 import { usePageTitle } from '@/app/usePageTitle'
 import ProductCard from '@/components/ProductCard'
 import { useDispatch } from 'react-redux'
 import type { AppDispatch } from '@/app/store'
 import { addToCart } from '@/features/cart/cartSlice'
+import { selectCartReady } from '@/features/auth/authSlice'
+import { optionGroups } from '@/data/optionGroups'
+import { getCustomizationProductId } from '@/data/customizationProductMap'
 import { selectCatalog } from '@/features/catalog/catalogSlice'
 import DishImage from '@/components/DishImage'
 import categoryIcon0 from '@/assets/categories/com.svg'
@@ -48,6 +51,8 @@ const orderSteps = [
 function HomePage() {
   usePageTitle()
   const dispatch = useDispatch<AppDispatch>()
+  const navigate = useNavigate()
+  const cartReady = useAppSelector(selectCartReady)
   const { isFavorite, toggleFavorite, authLoading } = useFavorites()
   const { products, status, categories, categoriesStatus } = useAppSelector(selectCatalog)
   const { state: revalidationState, revalidate } = useRevalidator()
@@ -65,6 +70,18 @@ function HomePage() {
   )
 
   function handleAddToCart(productId: string) {
+    const product = products.find((item) => item.id === productId)
+    if (!product?.isAvailable || !cartReady) return
+
+    const requiresOptions = optionGroups.some(
+      (group) => group.productId === getCustomizationProductId(productId) &&
+        (group.isRequired || group.minSelection > 0),
+    )
+    if (requiresOptions) {
+      navigate(`/product/${encodeURIComponent(productId)}`, { state: { fromMenu: menuHref } })
+      return
+    }
+
     const previousQuantity = cartItems
       .filter((item) => item.productId === productId)
       .reduce((total, item) => total + item.quantity, 0)
@@ -79,8 +96,30 @@ function HomePage() {
 
   const featuredProducts = products.filter((product) => product.isFeatured && product.isAvailable).slice(0, 4)
 
+  const hotProducts = products.filter((product) => product.isHot && product.isAvailable).slice(0, 4)
+  const newProducts = products.filter((product) => product.isNew && product.isAvailable).slice(0, 4)
+
+  const collections = [
+    {
+      id: 'mon-goi-y',
+      titleId: 'home-featured-title',
+      eyebrow: 'Gợi ý cho bữa trưa',
+      title: 'Sản phẩm tiêu biểu',
+      description: 'Những món bán chạy có sẵn trong thực đơn LunchGo.',
+      products: hotProducts,
+    },
+    {
+      id: 'mon-de-xuat',
+      titleId: 'home-recommended-title',
+      eyebrow: 'Ưu đãi món mới',
+      title: 'Sản phẩm đề xuất',
+      description: 'Khám phá món mới với ưu đãi giảm 20%.',
+      products: newProducts,
+    },
+  ]
+
   useEffect(() => {
-    if (hash === '#cach-dat-mon' || hash === '#mon-goi-y') {
+    if (hash === '#cach-dat-mon' || hash === '#mon-goi-y' || hash === '#mon-de-xuat') {
       document.getElementById(hash.slice(1))?.scrollIntoView()
     }
   }, [hash, key])
@@ -167,57 +206,60 @@ function HomePage() {
           )}
         </section>
 
-        <section className="home-featured" id="mon-goi-y" aria-labelledby="home-featured-title">
-          <p className="home-eyebrow">Gợi ý cho bữa trưa</p>
-          <div className="home-featured__heading">
-            <div>
-              <h2 id="home-featured-title">Sản phẩm nổi bật</h2>
-              <p className="home-section-description">Những món ăn nổi bật có sẵn trong thực đơn LunchGo.</p>
+        {collections.map((collection) => (
+          <section key={collection.id} className="home-featured" id={collection.id} aria-labelledby={collection.titleId}>
+            <p className="home-eyebrow">{collection.eyebrow}</p>
+            <div className="home-featured__heading">
+              <div>
+                <h2 id={collection.titleId}>{collection.title}</h2>
+                <p className="home-section-description">{collection.description}</p>
+              </div>
+              <Link className="home-text-link" to="/menu">Xem tất cả món <span aria-hidden="true">↗</span></Link>
             </div>
-            <Link className="home-text-link" to="/menu">Xem tất cả món <span aria-hidden="true">↗</span></Link>
-          </div>
-          {status === 'idle' && <p role="status">Đang tải sản phẩm nổi bật...</p>}
-          {status === 'error' && (
-            <div className="home-data-error">
-              <p role="alert">Không thể tải sản phẩm nổi bật.</p>
-              <button className="home-button" type="button" disabled={revalidationState === 'loading'} onClick={() => void revalidate()}>
-                {revalidationState === 'loading' ? 'Đang tải lại...' : 'Thử lại sản phẩm'}
-              </button>
-            </div>
-          )}
-          {revalidationState === 'loading' && status === 'error' && <p role="status">Đang tải lại sản phẩm nổi bật...</p>}
-          {status === 'ready' && featuredProducts.length === 0 && (
-            <p role="status">{products.length === 0 ? 'Thực đơn hiện chưa có món ăn.' : 'Hiện chưa có sản phẩm nổi bật.'}</p>
-          )}
-          {status === 'ready' && featuredProducts.length > 0 && (
-            <div className="home-grid">
+            {status === 'idle' && <p role="status">Đang tải {collection.title.toLowerCase()}...</p>}
+            {status === 'error' && (
+              <div className="home-data-error">
+                <p role="alert">Không thể tải {collection.title.toLowerCase()}.</p>
+                <button className="home-button" type="button" disabled={revalidationState === 'loading'} onClick={() => void revalidate()}>
+                  {revalidationState === 'loading' ? 'Đang tải lại...' : 'Thử lại sản phẩm'}
+                </button>
+              </div>
+            )}
+            {revalidationState === 'loading' && status === 'error' && <p role="status">Đang tải lại {collection.title.toLowerCase()}...</p>}
+            {status === 'ready' && collection.products.length === 0 && (
+              <p role="status">{products.length === 0 ? 'Thực đơn hiện chưa có món ăn.' : `Hiện chưa có ${collection.title.toLowerCase()}.`}</p>
+            )}
+            {status === 'ready' && collection.products.length > 0 && (
+              <div className="home-grid">
 
-              {featuredProducts.map((product) => (
-                <ProductCard
-                  key={product.id}
-                  product={product}
-                  categoryName={
-                    categoryNamesById.get(product.categoryId ?? '') ??
-                    product.category
-                  }
-                  menuHref={menuHref}
-                  onAddToCart={handleAddToCart}
-                  isFavorite={isFavorite(product.id)}
-                  onToggleFavorite={authLoading ? undefined : toggleFavorite}
-                  statusMessage={
-                    addedProduct?.id === product.id
-                      ? `Đã thêm · ${addedProduct.count} phần trong giỏ.`
-                      : undefined
-                  }
-                />
-              ))}
+                {collection.products.map((product) => (
+                  <ProductCard
+                    key={product.id}
+                    variant="related"
+                    product={product}
+                    categoryName={
+                      categoryNamesById.get(product.categoryId ?? '') ??
+                      product.category
+                    }
+                    menuHref={menuHref}
+                    onAddToCart={handleAddToCart}
+                    isFavorite={isFavorite(product.id)}
+                    onToggleFavorite={authLoading ? undefined : toggleFavorite}
+                    statusMessage={
+                      addedProduct?.id === product.id
+                        ? `Đã thêm · ${addedProduct.count} phần trong giỏ.`
+                        : undefined
+                    }
+                  />
+                ))}
 
-            </div>
-          )}
-          <Link className="home-button home-featured__more" to="/menu">
-            Xem thêm trong thực đơn <span aria-hidden="true">→</span>
-          </Link>
-        </section>
+              </div>
+            )}
+            <Link className="home-button home-featured__more" to="/menu">
+              Xem thêm trong thực đơn <span aria-hidden="true">→</span>
+            </Link>
+          </section>
+        ))}
 
         <section className="home-order" id="cach-dat-mon" aria-labelledby="home-order-title">
           <p className="home-eyebrow">Quy trình đặt món</p>

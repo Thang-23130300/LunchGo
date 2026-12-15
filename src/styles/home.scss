@@ -80,3 +80,20 @@
   .home-hero__copy h1 { font-size: clamp(28px, 8vw, 34px); overflow-wrap: anywhere; }
   .home-menu-cta .home-button { width: 100%; }
 }
+
+/* Homepage V1.2 collections: keep shared cards aligned without changing Menu. */
+.home-featured .product-card__stats { font-size: 13px; }
+.home-featured .product-card__price-row { min-width: 0; }
+.home-featured .product-card__price,
+.home-featured .product-card__price-original { overflow-wrap: anywhere; }
+@media (min-width: 1200px) {
+  .home-featured .product-card { min-height: 418px; }
+  .home-featured .product-card__price-row { min-height: 27.6px; }
+  /* Reserve feedback space on every card so adding a dish does not shift its button. */
+  .home-featured .product-card__status { min-height: 33.6px; }
+  .home-featured .product-card__order:not(:has(.product-card__status))::after {
+    content: "";
+    display: block;
+    height: 39.6px;
+  }
+}
