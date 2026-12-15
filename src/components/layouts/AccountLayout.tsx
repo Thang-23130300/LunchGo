@@ -32,6 +32,7 @@ function AccountLayout() {
   const dispatch = useAppDispatch()
   const menuHref = useOutletContext<string>()
   const isOrders = useMatch('/account/orders/*') !== null
+  const isOrderDetail = useMatch('/account/orders/:orderId') !== null
   const isFavorites = useMatch('/account/favorites') !== null
   const title = isOrders ? 'Đơn hàng của tôi' : isFavorites ? 'Món yêu thích' : 'Tài khoản của tôi'
   usePageTitle(title)
@@ -39,12 +40,12 @@ function AccountLayout() {
 
   const section = isOrders ? 'Đơn hàng' : isFavorites ? 'Yêu thích' : 'Hồ sơ'
   return (
-    <section className="account-page" aria-labelledby="account-title">
-      <Breadcrumb items={section ? [{ label: 'Tài khoản', to: '/account' }, { label: section }] : [{ label: 'Tài khoản' }]} />
-      <header className="account-page__heading">
+    <section className="account-page" aria-labelledby={isOrderDetail ? undefined : 'account-title'}>
+      {!isOrderDetail && <Breadcrumb items={section ? [{ label: 'Tài khoản', to: '/account' }, { label: section }] : [{ label: 'Tài khoản' }]} />}
+      {!isOrderDetail && <header className="account-page__heading">
         <h1 id="account-title">{title}</h1>
         <p>{isOrders ? 'Lịch sử đơn hàng của tài khoản của bạn.' : isFavorites ? 'Các món bạn đã lưu để đặt lại khi cần.' : 'Quản lý thông tin cá nhân và theo dõi các đơn hàng của bạn.'}</p>
-      </header>
+      </header>}
       <div className="account-page__grid">
         <aside className="account-sidebar">
           <div className="account-sidebar__identity">

@@ -1,6 +1,7 @@
 import { Link } from 'react-router'
 import DishImage from '@/components/DishImage'
 import type { LunchProduct } from '@/models/product'
+import { getCategoryLabel } from '@/models/product'
 import { useAppSelector } from '@/app/hooks'
 import { selectCartReady } from '@/features/auth/authSlice'
 import '@/styles/product-card.scss'
@@ -102,7 +103,7 @@ function ProductCard({
         </Link>
 
         <p className="product-card__category">
-          {categoryName ?? product.category}
+          {getCategoryLabel(categoryName ?? product.category)}
         </p>
 
         <p className="product-card__description">

@@ -241,6 +241,10 @@ function normalizeKeyword(value: string): string {
   return value.normalize('NFC').trim()
 }
 
+function searchKey(value: string): string {
+  return value.normalize('NFD').replace(/\p{M}/gu, '').replace(/[đĐ]/g, 'd').toLowerCase().trim()
+}
+
 function readPositiveInteger(value: string | null): number | undefined {
   if (!value || !/^\d+$/.test(value)) return undefined
   const number = Number(value)
@@ -338,12 +342,12 @@ function MenuPage() {
   }, [rawCategory])
 
   const filteredProducts = useMemo(() => {
-    const kw = keyword.toLowerCase()
+    const kw = searchKey(keyword)
     return products.filter((p) => {
       const matchesKeyword =
         !kw ||
-        normalizeKeyword(p.name).toLowerCase().includes(kw) ||
-        p.ingredients.some((ing) => normalizeKeyword(ing).toLowerCase().includes(kw))
+        searchKey(p.name).includes(kw) ||
+        p.ingredients.some((ing) => searchKey(ing).includes(kw))
       const matchesCat = matchesUiCategory(p, selectedUiCategory, categoryNamesById)
       return matchesKeyword && matchesCat
     })

@@ -36,3 +36,12 @@ export interface Product {
 }
 
 export type LunchProduct = Product
+
+const CATEGORY_LABELS: Record<string, string> = {
+  COM: 'Cơm', BUN: 'Bún', BANHMI: 'Bánh mì', BANH: 'Bánh', CHAO: 'Cháo',
+  CUON: 'Món cuốn', MI: 'Mì', SALAD: 'Salad', PHOHUTIEU: 'Phở / Hủ tiếu', DOUONG: 'Đồ uống',
+}
+
+export function getCategoryLabel(name: string): string {
+  return CATEGORY_LABELS[name.trim().toUpperCase()] ?? name
+}
