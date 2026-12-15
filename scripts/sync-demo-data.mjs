@@ -15,9 +15,20 @@ const checking = process.argv.includes('--check')
 const unique = (values) => new Set(values).size === values.length
 assert.ok(unique(db.products.map((product) => product.id)), 'ID sản phẩm bị trùng')
 assert.ok(unique(db.categories.map((category) => category.id)), 'ID danh mục bị trùng')
+assert.equal(db.products.length, 102, 'Product Tags V1.3: cần đủ 102 sản phẩm')
+const tagCounts = { hot: 0, new: 0, unavailable: 0, normal: 0 }
 for (const product of db.products) {
   assert.ok(db.categories.some((category) => category.id === product.categoryId && category.name === product.category), `${product.id}: sai danh mục`)
+  for (const flag of ['isAvailable', 'isHot', 'isNew']) {
+    assert.equal(typeof product[flag], 'boolean', `${product.id}: ${flag} phải là Boolean`)
+  }
+  assert.ok(!(product.isHot && product.isNew), `${product.id}: không được vừa HOT vừa NEW`)
+  assert.ok(product.isAvailable || (!product.isHot && !product.isNew), `${product.id}: HOT/NEW phải còn hàng`)
+  assert.ok(Number.isFinite(product.price) && product.price > 0, `${product.id}: giá gốc phải lớn hơn 0`)
+  const tag = !product.isAvailable ? 'unavailable' : product.isHot ? 'hot' : product.isNew ? 'new' : 'normal'
+  tagCounts[tag]++
 }
+assert.deepEqual(tagCounts, { hot: 12, new: 8, unavailable: 6, normal: 76 }, 'Product Tags V1.3: sai số lượng của một hoặc nhiều nhóm')
 for (const [collection, source] of [['optionGroups', groups], ['options', options]]) {
   assert.equal(source.size, read(`src/data/${collection}.json`).length, `${collection}: ID giao diện bị trùng`)
   const api = new Map(db[collection].map((item) => [item.id, item]))
@@ -162,6 +173,8 @@ const server = await createServer({
 let sharedReviews
 let legacyOrders
 try {
+  const productModel = await server.ssrLoadModule('/src/models/product.ts')
+  assert.equal(productModel.NEW_DISCOUNT_PERCENT, 20, 'NEW_DISCOUNT_PERCENT phải là 20; không lưu giá sau giảm vào dataset')
   const reviewModule = await server.ssrLoadModule('/src/data/sampleReviews.ts')
   const orderModule = await server.ssrLoadModule('/src/data/sampleOrders.ts')
   const pickupModule = await server.ssrLoadModule('/src/features/pickup/index.ts')
@@ -232,4 +245,5 @@ if (checking) {
   const newline = original.includes('\r\n') ? '\r\n' : '\n'
   writeFileSync(file, `${JSON.stringify(db, null, 2)}\n`.replace(/\n/g, newline))
 }
+console.log(`Đạt Product Tags V1.3: ${tagCounts.hot} HOT, ${tagCounts.new} NEW (giảm 20% theo cấu hình chung), ${tagCounts.unavailable} hết hàng, ${tagCounts.normal} thông thường; không trùng nhóm.`)
 console.log(`Đạt: ${products.size} sản phẩm, ${sharedReviews.length} nhận xét chi tiết, ${orders + legacyOrders.length} đơn/tài khoản; ${groups.size} nhóm và ${options.size} tùy chọn khớp API/giao diện. Người 3 tích hợp qua sampleReviews/sampleOrders.`)

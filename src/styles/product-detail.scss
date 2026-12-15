@@ -94,6 +94,72 @@
     text-transform: uppercase;
   }
 
+  /* ── Tags HOT / NEW / HẾT HÀNG (trang chi tiết) ── */
+  &__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 10px 0 0;
+  }
+
+  &__tag {
+    display: inline-flex;
+    align-items: center;
+    height: 26px;
+    padding: 0 10px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1;
+    white-space: nowrap;
+
+    &--hot { background: #B84D3E; color: #fff; }
+    &--out { background: #59625C; color: #fff; }
+    &--new {
+      height: 30px;
+      padding: 0;
+      border-radius: 6px;
+      overflow: hidden;
+      background: none;
+    }
+  }
+
+  &__tag-new-label {
+    display: inline-flex;
+    align-items: center;
+    height: 100%;
+    padding: 0 10px;
+    background: #B94B22;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  &__tag-new-pct {
+    display: inline-flex;
+    align-items: center;
+    height: 100%;
+    padding: 0 9px;
+    background: #F7C746;
+    color: #392B13;
+    font-size: 15px;
+    font-weight: 700;
+  }
+
+  /* ── Giá có giảm ── */
+  &__price-original {
+    display: inline-block;
+    margin-left: 10px;
+    color: #737D75;
+    font-size: 18px;
+    font-weight: 400;
+    text-decoration: line-through;
+    vertical-align: middle;
+  }
+
+  &__total-row--discount { opacity: 0.75; }
+  &__total-original { text-decoration: line-through; color: #737D75; }
+
   &__metrics { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin: 10px 0 12px; font-size: 14px; }
   &__rating { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 6px; color: var(--site-text); text-decoration: none; }
   &__rating:hover { text-decoration: underline; text-underline-offset: 3px; }

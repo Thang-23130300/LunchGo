@@ -15,7 +15,9 @@
       "ingredients": [],
       "isAvailable": true,
       "isFeatured": true,
-      "baseSoldCount": 1284
+      "baseSoldCount": 1284,
+      "isHot": true,
+      "isNew": false
     },
     {
       "id": "FOOD002",
@@ -32,7 +34,9 @@
       "ingredients": [],
       "isAvailable": true,
       "isFeatured": false,
-      "baseSoldCount": 946
+      "baseSoldCount": 946,
+      "isHot": false,
+      "isNew": false
     },
     {
       "id": "FOOD003",
@@ -49,7 +53,9 @@
       "ingredients": [],
       "isAvailable": true,
       "isFeatured": false,
-      "baseSoldCount": 718
+      "baseSoldCount": 718,
+      "isHot": false,
+      "isNew": false
     },
     {
       "id": "FOOD004",
@@ -66,7 +72,9 @@
       "ingredients": [],
       "isAvailable": true,
       "isFeatured": false,
-      "baseSoldCount": 562
+      "baseSoldCount": 562,
+      "isHot": false,
+      "isNew": false
     },
     {
       "id": "FOOD005",
@@ -81,9 +89,11 @@
       "imageSourceUrl": "https://hnm.vn/san-pham/com-ca-ba-sa-kho-to/",
       "source": "local",
       "ingredients": [],
-      "isAvailable": true,
+      "isAvailable": false,
       "isFeatured": false,
-      "baseSoldCount": 407
+      "baseSoldCount": 407,
+      "isHot": false,
+      "isNew": false
     },
     {
       "id": "FOOD006",
@@ -100,7 +110,9 @@
       "ingredients": [],
       "isAvailable": true,
       "isFeatured": true,
-      "baseSoldCount": 1562
+      "baseSoldCount": 1562,
+      "isHot": true,
+      "isNew": false
     },
     {
       "id": "FOOD007",
@@ -117,7 +129,9 @@
       "ingredients": [],
       "isAvailable": true,
       "isFeatured": false,
-      "baseSoldCount": 834
+      "baseSoldCount": 834,
+      "isHot": false,
+      "isNew": false
     },
     {
       "id": "FOOD008",
@@ -134,7 +148,9 @@
       "ingredients": [],
       "isAvailable": true,
       "isFeatured": false,
-      "baseSoldCount": 1097
+      "baseSoldCount": 1097,
+      "isHot": false,
+      "isNew": false
     },
     {
       "id": "FOOD009",
@@ -151,7 +167,9 @@
       "ingredients": [],
       "isAvailable": true,
       "isFeatured": false,
-      "baseSoldCount": 384
+      "baseSoldCount": 384,
+      "isHot": false,
+      "isNew": false
     },
     {
       "id": "FOOD010",
@@ -168,7 +186,9 @@
       "ingredients": [],
       "isAvailable": true,
       "isFeatured": true,
-      "baseSoldCount": 1426
+      "baseSoldCount": 1426,
+      "isHot": true,
+      "isNew": false
     },
     {
       "id": "FOOD011",
@@ -185,7 +205,9 @@
       "ingredients": [],
       "isAvailable": true,
       "isFeatured": false,
-      "baseSoldCount": 978
+      "baseSoldCount": 978,
+      "isHot": false,
+      "isNew": false
     },
     {
       "id": "FOOD012",
@@ -202,7 +224,9 @@
       "ingredients": [],
       "isAvailable": true,
       "isFeatured": false,
-      "baseSoldCount": 647
+      "baseSoldCount": 647,
+      "isHot": false,
+      "isNew": false
     },
     {
       "id": "DRINK001",
@@ -219,7 +243,9 @@
       "ingredients": [],
       "isAvailable": true,
       "isFeatured": false,
-      "baseSoldCount": 1520
+      "baseSoldCount": 1520,
+      "isHot": true,
+      "isNew": false
     },
     {
       "id": "DRINK002",
@@ -236,7 +262,9 @@
       "ingredients": [],
       "isAvailable": true,
       "isFeatured": false,
-      "baseSoldCount": 1380
+      "baseSoldCount": 1380,
+      "isHot": true,
+      "isNew": false
     },
     {
       "id": "DRINK003",
@@ -253,7 +281,9 @@
       "ingredients": [],
       "isAvailable": true,
       "isFeatured": false,
-      "baseSoldCount": 910
+      "baseSoldCount": 910,
+      "isHot": false,
+      "isNew": false
     },
     {
       "id": "DRINK004",
@@ -270,7 +300,9 @@
       "ingredients": [],
       "isAvailable": true,
       "isFeatured": false,
-      "baseSoldCount": 1150
+      "baseSoldCount": 1150,
+      "isHot": false,
+      "isNew": false
     },
     {
       "id": "FOOD013",
@@ -287,7 +319,9 @@
       "ingredients": [],
       "isAvailable": true,
       "isFeatured": true,
-      "baseSoldCount": 1420
+      "baseSoldCount": 1420,
+      "isHot": true,
+      "isNew": false
     },
     {
       "id": "FOOD014",
@@ -304,7 +338,9 @@
       "ingredients": [],
       "isAvailable": true,
       "isFeatured": false,
-      "baseSoldCount": 890
+      "baseSoldCount": 890,
+      "isHot": false,
+      "isNew": false
     },
     {
       "id": "FOOD015",
@@ -321,7 +357,9 @@
       "ingredients": [],
       "isAvailable": true,
       "isFeatured": false,
-      "baseSoldCount": 1120
+      "baseSoldCount": 1120,
+      "isHot": false,
+      "isNew": false
     },
     {
       "id": "FOOD016",
@@ -338,7 +376,9 @@
       "ingredients": [],
       "isAvailable": true,
       "isFeatured": false,
-      "baseSoldCount": 1250
+      "baseSoldCount": 1250,
+      "isHot": true,
+      "isNew": false
     },
     {
       "id": "FOOD017",
@@ -355,7 +395,9 @@
       "ingredients": [],
       "isAvailable": true,
       "isFeatured": false,
-      "baseSoldCount": 560
+      "baseSoldCount": 560,
+      "isHot": false,
+      "isNew": false
     },
     {
       "id": "FOOD018",
@@ -372,7 +414,9 @@
       "ingredients": [],
       "isAvailable": true,
       "isFeatured": false,
-      "baseSoldCount": 710
+      "baseSoldCount": 710,
+      "isHot": false,
+      "isNew": false
     },
     {
       "id": "FOOD019",
@@ -389,7 +433,9 @@
       "ingredients": [],
       "isAvailable": true,
       "isFeatured": false,
-      "baseSoldCount": 680
+      "baseSoldCount": 680,
+      "isHot": false,
+      "isNew": false
     },
     {
       "id": "FOOD020",
@@ -406,7 +452,9 @@
       "ingredients": [],
       "isAvailable": true,
       "isFeatured": false,
-      "baseSoldCount": 740
+      "baseSoldCount": 740,
+      "isHot": false,
+      "isNew": false
     },
     {
       "id": "FOOD021",
@@ -423,7 +471,9 @@
       "ingredients": [],
       "isAvailable": true,
       "isFeatured": false,
-      "baseSoldCount": 980
+      "baseSoldCount": 980,
+      "isHot": true,
+      "isNew": false
     },
     {
       "id": "FOOD022",
@@ -440,7 +490,9 @@
       "ingredients": [],
       "isAvailable": true,
       "isFeatured": false,
-      "baseSoldCount": 760
+      "baseSoldCount": 760,
+      "isHot": false,
+      "isNew": false
     },
     {
       "id": "FOOD023",
@@ -457,7 +509,9 @@
       "ingredients": [],
       "isAvailable": true,
       "isFeatured": false,
-      "baseSoldCount": 870
+      "baseSoldCount": 870,
+      "isHot": false,
+      "isNew": false
     },
     {
       "id": "FOOD024",
@@ -474,7 +528,9 @@
       "ingredients": [],
       "isAvailable": true,
       "isFeatured": false,
-      "baseSoldCount": 620
+      "baseSoldCount": 620,
+      "isHot": false,
+      "isNew": false
     },
     {
       "id": "DRINK005",
@@ -491,7 +547,9 @@
       "ingredients": [],
       "isAvailable": true,
       "isFeatured": false,
-      "baseSoldCount": 790
+      "baseSoldCount": 790,
+      "isHot": false,
+      "isNew": false
     },
     {
       "id": "DRINK006",
@@ -508,7 +566,9 @@
       "ingredients": [],
       "isAvailable": true,
       "isFeatured": false,
-      "baseSoldCount": 720
+      "baseSoldCount": 720,
+      "isHot": false,
+      "isNew": false
     },
     {
       "id": "DRINK007",
@@ -525,7 +585,9 @@
       "ingredients": [],
       "isAvailable": true,
       "isFeatured": false,
-      "baseSoldCount": 460
+      "baseSoldCount": 460,
+      "isHot": false,
+      "isNew": false
     },
     {
       "id": "DRINK008",
@@ -542,7 +604,9 @@
       "ingredients": [],
       "isAvailable": true,
       "isFeatured": false,
-      "baseSoldCount": 630
+      "baseSoldCount": 630,
+      "isHot": false,
+      "isNew": false
     },
     {
       "id": "FOOD025",
@@ -561,7 +625,9 @@
       "isFeatured": false,
       "baseSoldCount": 72,
       "baseRating": 4.6,
-      "baseReviewCount": 18
+      "baseReviewCount": 18,
+      "isHot": false,
+      "isNew": false
     },
     {
       "id": "FOOD026",
@@ -580,7 +646,9 @@
       "isFeatured": false,
       "baseSoldCount": 85,
       "baseRating": 4.5,
-      "baseReviewCount": 21
+      "baseReviewCount": 21,
+      "isHot": false,
+      "isNew": false
     },
     {
       "id": "FOOD027",
@@ -599,7 +667,9 @@
       "isFeatured": false,
       "baseSoldCount": 58,
       "baseRating": 4.4,
-      "baseReviewCount": 15
+      "baseReviewCount": 15,
+      "isHot": false,
+      "isNew": false
     },
     {
       "id": "FOOD028",
@@ -618,7 +688,9 @@
       "isFeatured": false,
       "baseSoldCount": 90,
       "baseRating": 4.7,
-      "baseReviewCount": 23
+      "baseReviewCount": 23,
+      "isHot": false,
+      "isNew": false
     },
     {
       "id": "FOOD029",
@@ -637,7 +709,9 @@
       "isFeatured": false,
       "baseSoldCount": 95,
       "baseRating": 4.8,
-      "baseReviewCount": 25
+      "baseReviewCount": 25,
+      "isHot": false,
+      "isNew": false
     },
     {
       "id": "FOOD030",
@@ -656,7 +730,9 @@
       "isFeatured": false,
       "baseSoldCount": 110,
       "baseRating": 4.5,
-      "baseReviewCount": 22
+      "baseReviewCount": 22,
+      "isHot": false,
+      "isNew": false
     },
     {
       "id": "FOOD031",
@@ -675,7 +751,9 @@
       "isFeatured": false,
       "baseSoldCount": 130,
       "baseRating": 4.4,
-      "baseReviewCount": 24
+      "baseReviewCount": 24,
+      "isHot": true,
+      "isNew": false
     },
     {
       "id": "FOOD032",
@@ -694,7 +772,9 @@
       "isFeatured": false,
       "baseSoldCount": 68,
       "baseRating": 4.6,
-      "baseReviewCount": 17
+      "baseReviewCount": 17,
+      "isHot": false,
+      "isNew": false
     },
     {
       "id": "FOOD033",
@@ -713,7 +793,9 @@
       "isFeatured": false,
       "baseSoldCount": 55,
       "baseRating": 4.3,
-      "baseReviewCount": 14
+      "baseReviewCount": 14,
+      "isHot": false,
+      "isNew": false
     },
     {
       "id": "FOOD034",
@@ -732,7 +814,9 @@
       "isFeatured": false,
       "baseSoldCount": 48,
       "baseRating": 4.5,
-      "baseReviewCount": 13
+      "baseReviewCount": 13,
+      "isHot": false,
+      "isNew": false
     },
     {
       "id": "FOOD035",
@@ -747,11 +831,13 @@
       "imageSourceUrl": "https://cookpad.com/vn/cong-thuc/15017751",
       "source": "local",
       "ingredients": [],
-      "isAvailable": true,
+      "isAvailable": false,
       "isFeatured": false,
       "baseSoldCount": 38,
       "baseRating": 4.2,
-      "baseReviewCount": 11
+      "baseReviewCount": 11,
+      "isHot": false,
+      "isNew": false
     },
     {
       "id": "FOOD036",
@@ -770,7 +856,9 @@
       "isFeatured": false,
       "baseSoldCount": 44,
       "baseRating": 4.6,
-      "baseReviewCount": 12
+      "baseReviewCount": 12,
+      "isHot": false,
+      "isNew": false
     },
     {
       "id": "DRINK009",
@@ -787,7 +875,9 @@
       "ingredients": [],
       "isAvailable": true,
       "isFeatured": false,
-      "baseSoldCount": 590
+      "baseSoldCount": 590,
+      "isHot": false,
+      "isNew": true
     },
     {
       "id": "DRINK010",
@@ -804,7 +894,9 @@
       "ingredients": [],
       "isAvailable": true,
       "isFeatured": false,
-      "baseSoldCount": 680
+      "baseSoldCount": 680,
+      "isHot": false,
+      "isNew": false
     },
     {
       "id": "DRINK011",
@@ -821,7 +913,9 @@
       "ingredients": [],
       "isAvailable": true,
       "isFeatured": false,
-      "baseSoldCount": 740
+      "baseSoldCount": 740,
+      "isHot": false,
+      "isNew": false
     },
     {
       "id": "DRINK012",
@@ -838,7 +932,9 @@
       "ingredients": [],
       "isAvailable": true,
       "isFeatured": false,
-      "baseSoldCount": 520
+      "baseSoldCount": 520,
+      "isHot": false,
+      "isNew": false
     },
     {
       "id": "FOOD037",
@@ -857,7 +953,9 @@
       "isFeatured": false,
       "baseSoldCount": 100,
       "baseRating": 4.7,
-      "baseReviewCount": 26
+      "baseReviewCount": 26,
+      "isHot": true,
+      "isNew": false
     },
     {
       "id": "FOOD038",
@@ -876,7 +974,9 @@
       "isFeatured": false,
       "baseSoldCount": 76,
       "baseRating": 4.5,
-      "baseReviewCount": 19
+      "baseReviewCount": 19,
+      "isHot": false,
+      "isNew": false
     },
     {
       "id": "FOOD039",
@@ -895,7 +995,9 @@
       "isFeatured": false,
       "baseSoldCount": 62,
       "baseRating": 4.4,
-      "baseReviewCount": 16
+      "baseReviewCount": 16,
+      "isHot": false,
+      "isNew": false
     },
     {
       "id": "FOOD040",
@@ -914,7 +1016,9 @@
       "isFeatured": false,
       "baseSoldCount": 54,
       "baseRating": 4.5,
-      "baseReviewCount": 14
+      "baseReviewCount": 14,
+      "isHot": false,
+      "isNew": false
     },
     {
       "id": "FOOD041",
@@ -933,7 +1037,9 @@
       "isFeatured": false,
       "baseSoldCount": 45,
       "baseRating": 4.6,
-      "baseReviewCount": 13
+      "baseReviewCount": 13,
+      "isHot": false,
+      "isNew": true
     },
     {
       "id": "FOOD042",
@@ -952,7 +1058,9 @@
       "isFeatured": false,
       "baseSoldCount": 50,
       "baseRating": 4.3,
-      "baseReviewCount": 12
+      "baseReviewCount": 12,
+      "isHot": false,
+      "isNew": false
     },
     {
       "id": "FOOD043",
@@ -971,7 +1079,9 @@
       "isFeatured": false,
       "baseSoldCount": 80,
       "baseRating": 4.5,
-      "baseReviewCount": 20
+      "baseReviewCount": 20,
+      "isHot": false,
+      "isNew": false
     },
     {
       "id": "FOOD044",
@@ -990,7 +1100,9 @@
       "isFeatured": false,
       "baseSoldCount": 92,
       "baseRating": 4.6,
-      "baseReviewCount": 22
+      "baseReviewCount": 22,
+      "isHot": false,
+      "isNew": false
     },
     {
       "id": "FOOD045",
@@ -1005,11 +1117,13 @@
       "imageSourceUrl": "https://mia.vn/cam-nang-du-lich/banh-truyen-thong-viet-nam-18892",
       "source": "local",
       "ingredients": [],
-      "isAvailable": true,
+      "isAvailable": false,
       "isFeatured": false,
       "baseSoldCount": 75,
       "baseRating": 4.7,
-      "baseReviewCount": 19
+      "baseReviewCount": 19,
+      "isHot": false,
+      "isNew": false
     },
     {
       "id": "FOOD046",
@@ -1028,7 +1142,9 @@
       "isFeatured": false,
       "baseSoldCount": 88,
       "baseRating": 4.8,
-      "baseReviewCount": 24
+      "baseReviewCount": 24,
+      "isHot": false,
+      "isNew": false
     },
     {
       "id": "FOOD047",
@@ -1047,7 +1163,9 @@
       "isFeatured": false,
       "baseSoldCount": 97,
       "baseRating": 4.6,
-      "baseReviewCount": 23
+      "baseReviewCount": 23,
+      "isHot": false,
+      "isNew": false
     },
     {
       "id": "FOOD048",
@@ -1066,7 +1184,9 @@
       "isFeatured": false,
       "baseSoldCount": 83,
       "baseRating": 4.5,
-      "baseReviewCount": 21
+      "baseReviewCount": 21,
+      "isHot": false,
+      "isNew": false
     },
     {
       "id": "FOOD049",
@@ -1085,7 +1205,9 @@
       "isFeatured": false,
       "baseSoldCount": 65,
       "baseRating": 4.6,
-      "baseReviewCount": 17
+      "baseReviewCount": 17,
+      "isHot": false,
+      "isNew": false
     },
     {
       "id": "FOOD050",
@@ -1104,7 +1226,9 @@
       "isFeatured": false,
       "baseSoldCount": 72,
       "baseRating": 4.5,
-      "baseReviewCount": 18
+      "baseReviewCount": 18,
+      "isHot": true,
+      "isNew": false
     },
     {
       "id": "FOOD051",
@@ -1123,7 +1247,9 @@
       "isFeatured": false,
       "baseSoldCount": 58,
       "baseRating": 4.4,
-      "baseReviewCount": 15
+      "baseReviewCount": 15,
+      "isHot": false,
+      "isNew": false
     },
     {
       "id": "FOOD052",
@@ -1142,7 +1268,9 @@
       "isFeatured": false,
       "baseSoldCount": 42,
       "baseRating": 4.4,
-      "baseReviewCount": 11
+      "baseReviewCount": 11,
+      "isHot": false,
+      "isNew": false
     },
     {
       "id": "FOOD053",
@@ -1161,7 +1289,9 @@
       "isFeatured": false,
       "baseSoldCount": 47,
       "baseRating": 4.5,
-      "baseReviewCount": 12
+      "baseReviewCount": 12,
+      "isHot": false,
+      "isNew": false
     },
     {
       "id": "FOOD054",
@@ -1180,7 +1310,9 @@
       "isFeatured": false,
       "baseSoldCount": 40,
       "baseRating": 4.4,
-      "baseReviewCount": 10
+      "baseReviewCount": 10,
+      "isHot": false,
+      "isNew": true
     },
     {
       "id": "FOOD055",
@@ -1202,7 +1334,9 @@
       ],
       "isAvailable": true,
       "isFeatured": false,
-      "baseSoldCount": 593
+      "baseSoldCount": 593,
+      "isHot": false,
+      "isNew": false
     },
     {
       "id": "FOOD056",
@@ -1223,7 +1357,9 @@
       ],
       "isAvailable": true,
       "isFeatured": false,
-      "baseSoldCount": 326
+      "baseSoldCount": 326,
+      "isHot": false,
+      "isNew": false
     },
     {
       "id": "FOOD057",
@@ -1244,7 +1380,9 @@
       ],
       "isAvailable": true,
       "isFeatured": false,
-      "baseSoldCount": 471
+      "baseSoldCount": 471,
+      "isHot": false,
+      "isNew": false
     },
     {
       "id": "FOOD058",
@@ -1265,7 +1403,9 @@
       ],
       "isAvailable": true,
       "isFeatured": false,
-      "baseSoldCount": 538
+      "baseSoldCount": 538,
+      "isHot": false,
+      "isNew": false
     },
     {
       "id": "FOOD059",
@@ -1287,7 +1427,9 @@
       ],
       "isAvailable": true,
       "isFeatured": false,
-      "baseSoldCount": 287
+      "baseSoldCount": 287,
+      "isHot": false,
+      "isNew": true
     },
     {
       "id": "FOOD060",
@@ -1309,7 +1451,9 @@
       ],
       "isAvailable": true,
       "isFeatured": false,
-      "baseSoldCount": 862
+      "baseSoldCount": 862,
+      "isHot": false,
+      "isNew": false
     },
     {
       "id": "FOOD061",
@@ -1332,7 +1476,9 @@
       ],
       "isAvailable": true,
       "isFeatured": false,
-      "baseSoldCount": 354
+      "baseSoldCount": 354,
+      "isHot": false,
+      "isNew": false
     },
     {
       "id": "FOOD062",
@@ -1353,7 +1499,9 @@
       ],
       "isAvailable": true,
       "isFeatured": false,
-      "baseSoldCount": 428
+      "baseSoldCount": 428,
+      "isHot": false,
+      "isNew": false
     },
     {
       "id": "FOOD063",
@@ -1375,7 +1523,9 @@
       ],
       "isAvailable": true,
       "isFeatured": false,
-      "baseSoldCount": 689
+      "baseSoldCount": 689,
+      "isHot": false,
+      "isNew": false
     },
     {
       "id": "FOOD064",
@@ -1397,7 +1547,9 @@
       ],
       "isAvailable": true,
       "isFeatured": false,
-      "baseSoldCount": 312
+      "baseSoldCount": 312,
+      "isHot": false,
+      "isNew": true
     },
     {
       "id": "FOOD065",
@@ -1416,9 +1568,11 @@
         "cà chua",
         "rau thơm"
       ],
-      "isAvailable": true,
+      "isAvailable": false,
       "isFeatured": false,
-      "baseSoldCount": 264
+      "baseSoldCount": 264,
+      "isHot": false,
+      "isNew": false
     },
     {
       "id": "FOOD066",
@@ -1439,7 +1593,9 @@
       ],
       "isAvailable": true,
       "isFeatured": false,
-      "baseSoldCount": 734
+      "baseSoldCount": 734,
+      "isHot": false,
+      "isNew": false
     },
     {
       "id": "FOOD067",
@@ -1460,7 +1616,9 @@
       ],
       "isAvailable": true,
       "isFeatured": false,
-      "baseSoldCount": 491
+      "baseSoldCount": 491,
+      "isHot": false,
+      "isNew": false
     },
     {
       "id": "FOOD068",
@@ -1482,7 +1640,9 @@
       ],
       "isAvailable": true,
       "isFeatured": false,
-      "baseSoldCount": 218
+      "baseSoldCount": 218,
+      "isHot": false,
+      "isNew": true
     },
     {
       "id": "FOOD069",
@@ -1503,7 +1663,9 @@
       ],
       "isAvailable": true,
       "isFeatured": false,
-      "baseSoldCount": 376
+      "baseSoldCount": 376,
+      "isHot": false,
+      "isNew": false
     },
     {
       "id": "FOOD070",
@@ -1524,7 +1686,9 @@
       ],
       "isAvailable": true,
       "isFeatured": false,
-      "baseSoldCount": 583
+      "baseSoldCount": 583,
+      "isHot": false,
+      "isNew": false
     },
     {
       "id": "FOOD071",
@@ -1545,7 +1709,9 @@
       ],
       "isAvailable": true,
       "isFeatured": false,
-      "baseSoldCount": 812
+      "baseSoldCount": 812,
+      "isHot": false,
+      "isNew": false
     },
     {
       "id": "FOOD072",
@@ -1566,7 +1732,9 @@
       ],
       "isAvailable": true,
       "isFeatured": false,
-      "baseSoldCount": 367
+      "baseSoldCount": 367,
+      "isHot": false,
+      "isNew": false
     },
     {
       "id": "FOOD073",
@@ -1589,7 +1757,9 @@
       ],
       "isAvailable": true,
       "isFeatured": false,
-      "baseSoldCount": 780
+      "baseSoldCount": 780,
+      "isHot": false,
+      "isNew": false
     },
     {
       "id": "FOOD074",
@@ -1612,7 +1782,9 @@
       ],
       "isAvailable": true,
       "isFeatured": false,
-      "baseSoldCount": 530
+      "baseSoldCount": 530,
+      "isHot": false,
+      "isNew": false
     },
     {
       "id": "FOOD075",
@@ -1635,7 +1807,9 @@
       ],
       "isAvailable": true,
       "isFeatured": false,
-      "baseSoldCount": 640
+      "baseSoldCount": 640,
+      "isHot": false,
+      "isNew": false
     },
     {
       "id": "FOOD076",
@@ -1658,7 +1832,9 @@
       ],
       "isAvailable": true,
       "isFeatured": false,
-      "baseSoldCount": 410
+      "baseSoldCount": 410,
+      "isHot": false,
+      "isNew": true
     },
     {
       "id": "FOOD077",
@@ -1681,7 +1857,9 @@
       ],
       "isAvailable": true,
       "isFeatured": false,
-      "baseSoldCount": 590
+      "baseSoldCount": 590,
+      "isHot": false,
+      "isNew": false
     },
     {
       "id": "FOOD078",
@@ -1703,9 +1881,11 @@
         "rau cải",
         "nước dùng rau củ"
       ],
-      "isAvailable": true,
+      "isAvailable": false,
       "isFeatured": false,
-      "baseSoldCount": 290
+      "baseSoldCount": 290,
+      "isHot": false,
+      "isNew": false
     },
     {
       "id": "FOOD079",
@@ -1728,7 +1908,9 @@
       ],
       "isAvailable": true,
       "isFeatured": false,
-      "baseSoldCount": 820
+      "baseSoldCount": 820,
+      "isHot": false,
+      "isNew": false
     },
     {
       "id": "FOOD080",
@@ -1751,7 +1933,9 @@
       ],
       "isAvailable": true,
       "isFeatured": false,
-      "baseSoldCount": 470
+      "baseSoldCount": 470,
+      "isHot": false,
+      "isNew": false
     },
     {
       "id": "FOOD081",
@@ -1774,7 +1958,9 @@
       ],
       "isAvailable": true,
       "isFeatured": false,
-      "baseSoldCount": 510
+      "baseSoldCount": 510,
+      "isHot": false,
+      "isNew": true
     },
     {
       "id": "FOOD082",
@@ -1798,7 +1984,9 @@
       ],
       "isAvailable": true,
       "isFeatured": false,
-      "baseSoldCount": 950
+      "baseSoldCount": 950,
+      "isHot": true,
+      "isNew": false
     },
     {
       "id": "FOOD083",
@@ -1822,7 +2010,9 @@
       ],
       "isAvailable": true,
       "isFeatured": false,
-      "baseSoldCount": 610
+      "baseSoldCount": 610,
+      "isHot": false,
+      "isNew": false
     },
     {
       "id": "FOOD084",
@@ -1846,7 +2036,9 @@
       ],
       "isAvailable": true,
       "isFeatured": false,
-      "baseSoldCount": 310
+      "baseSoldCount": 310,
+      "isHot": false,
+      "isNew": false
     },
     {
       "id": "FOOD085",
@@ -1869,7 +2061,9 @@
       ],
       "isAvailable": true,
       "isFeatured": false,
-      "baseSoldCount": 480
+      "baseSoldCount": 480,
+      "isHot": false,
+      "isNew": false
     },
     {
       "id": "FOOD086",
@@ -1892,7 +2086,9 @@
       ],
       "isAvailable": true,
       "isFeatured": false,
-      "baseSoldCount": 450
+      "baseSoldCount": 450,
+      "isHot": false,
+      "isNew": false
     },
     {
       "id": "FOOD087",
@@ -1915,7 +2111,9 @@
       ],
       "isAvailable": true,
       "isFeatured": false,
-      "baseSoldCount": 540
+      "baseSoldCount": 540,
+      "isHot": false,
+      "isNew": false
     },
     {
       "id": "FOOD088",
@@ -1936,9 +2134,11 @@
         "hành lá",
         "rau răm"
       ],
-      "isAvailable": true,
+      "isAvailable": false,
       "isFeatured": false,
-      "baseSoldCount": 330
+      "baseSoldCount": 330,
+      "isHot": false,
+      "isNew": false
     },
     {
       "id": "FOOD089",
@@ -1961,7 +2161,9 @@
       ],
       "isAvailable": true,
       "isFeatured": false,
-      "baseSoldCount": 260
+      "baseSoldCount": 260,
+      "isHot": false,
+      "isNew": false
     },
     {
       "id": "FOOD090",
@@ -1985,7 +2187,9 @@
       ],
       "isAvailable": true,
       "isFeatured": false,
-      "baseSoldCount": 580
+      "baseSoldCount": 580,
+      "isHot": false,
+      "isNew": false
     }
   ],
   "categories": [

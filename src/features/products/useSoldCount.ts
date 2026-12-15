@@ -5,6 +5,8 @@ import type { Order } from '@/models'
 import { getMergedOrders } from '@/features/orders/orderQueries'
 import { subscribeOrders } from '@/features/orders/orderStorage'
 import { filterValidApiOrders } from '@/features/orders/orderSync'
+import { activeDemoDataSets } from '@/data/demo'
+import { buildSampleOrders } from '@/data/sampleOrders'
 
 // Dữ liệu dùng chung cho tất cả ProductCard và ProductPage.
 let apiOrders: Order[] = []
@@ -20,12 +22,16 @@ function notify() {
   listeners.forEach((listener) => listener())
 }
 
-// Gộp hai nguồn trước khi lọc đơn hoàn thành.
-function rebuildSoldCounts() {
-  const orders = getMergedOrders(apiOrders)
-  const nextCounts = new Map<string, number>()
+// Public seed orders represent the same sample purchases for every account.
+// Count the templates once; account copies remain available in order history.
+const legacySamples = buildSampleOrders(1)
+const legacySampleIds = new Set(legacySamples.map((order) => order.orderId))
+const publicSamples = [...activeDemoDataSets.flatMap((data) => data.orders), ...legacySamples]
 
-  for (const order of orders) {
+export function calculateSoldCounts(orders: readonly Order[]): Map<string, number> {
+  const nextCounts = new Map<string, number>()
+  const purchases = [...publicSamples, ...orders.filter((order) => !order.demoSeed && !legacySampleIds.has(order.orderId))]
+  for (const order of purchases) {
     if (order.status !== 'completed') continue
 
     for (const item of order.items) {
@@ -37,8 +43,11 @@ function rebuildSoldCounts() {
       )
     }
   }
+  return nextCounts
+}
 
-  soldCounts = nextCounts
+function rebuildSoldCounts() {
+  soldCounts = calculateSoldCounts(getMergedOrders(apiOrders))
   notify()
 }
 

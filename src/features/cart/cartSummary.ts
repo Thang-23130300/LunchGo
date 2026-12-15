@@ -8,6 +8,7 @@ import type { AppliedVoucher } from '@/models/voucher'
 import { calculateDiscount, validateVoucher } from '@/features/cart/voucher'
 import { selectCurrentUserId } from '@/features/auth/authSlice'
 import { getPendingVoucherGrants } from '@/features/reputation/reputationStorage'
+import { getProductPricing } from '@/utils/productPricing'
 
 const selectCartSummaryMemoized = createSelector(
   [
@@ -48,8 +49,13 @@ const selectCartSummaryMemoized = createSelector(
         0
       )
 
+      // Giá bán thực tế của món (sau giảm giá NEW nếu có), cộng thêm phụ phí add-on.
+      const { effectivePrice: baseEffectivePrice } = product
+        ? getProductPricing(product)
+        : { effectivePrice: 0 }
+
       const unitPrice = product
-        ? product.price + optionsTotal
+        ? baseEffectivePrice + optionsTotal
         : 0
 
       const lineTotal =

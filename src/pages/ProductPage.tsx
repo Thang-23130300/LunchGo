@@ -17,6 +17,7 @@ import ProductReviews from '@/components/ProductReviews'
 import ProductCard from '@/components/ProductCard'
 import { useSoldCount } from '@/features/products/useSoldCount'
 import { useReviews } from '@/features/reviews/useReviews'
+import { getProductPricing } from '@/utils/productPricing'
 
 const CATEGORY_LABELS: Record<string, string> = {
   COM: 'Cơm',
@@ -99,7 +100,11 @@ function ProductDetails({ id }: { id: string | undefined }) {
     0
   )
 
-  const unitPrice = (product?.price ?? 0) + additionalPrice
+  const { basePrice, effectivePrice: productEffectivePrice, isDiscounted } = product
+    ? getProductPricing(product)
+    : { basePrice: 0, effectivePrice: 0, isDiscounted: false }
+
+  const unitPrice = productEffectivePrice + additionalPrice
   const totalPrice = unitPrice * quantity
 
   function handleOptionChange(
@@ -280,6 +285,24 @@ function ProductDetails({ id }: { id: string | undefined }) {
               {product.name}
             </h1>
             <span className="product-detail__category">{categoryName}</span>
+
+            {/* Tags HOT / NEW / HẾT HÀNG */}
+            {(!product.isAvailable || product.isNew || product.isHot) && (
+              <div className="product-detail__tags">
+                {!product.isAvailable && (
+                  <span className="product-detail__tag product-detail__tag--out">HẾT HÀNG</span>
+                )}
+                {product.isAvailable && product.isNew && (
+                  <span className="product-detail__tag product-detail__tag--new">
+                    <span className="product-detail__tag-new-label">NEW</span>
+                    <span className="product-detail__tag-new-pct">−20%</span>
+                  </span>
+                )}
+                {product.isAvailable && product.isHot && !product.isNew && (
+                  <span className="product-detail__tag product-detail__tag--hot">HOT</span>
+                )}
+              </div>
+            )}
             <div className="product-detail__metrics">
             <Link
               className="product-detail__rating"
@@ -304,7 +327,12 @@ function ProductDetails({ id }: { id: string | undefined }) {
 )}
 
             <p className="product-detail__price">
-              {formatPrice(product.price)}
+              {formatPrice(productEffectivePrice)}
+              {isDiscounted && (
+                <span className="product-detail__price-original">
+                  {formatPrice(basePrice)}
+                </span>
+              )}
             </p>
 
             <div
@@ -421,8 +449,14 @@ function ProductDetails({ id }: { id: string | undefined }) {
 <div className="product-detail__total">
   <div className="product-detail__total-row">
     <span>Giá món ăn</span>
-    <span>{formatPrice(product.price)}</span>
+    <span>{formatPrice(productEffectivePrice)}</span>
   </div>
+  {isDiscounted && (
+    <div className="product-detail__total-row product-detail__total-row--discount">
+      <span>Giá gốc</span>
+      <span className="product-detail__total-original">{formatPrice(basePrice)}</span>
+    </div>
+  )}
 
   <div className="product-detail__total-row">
     <span>Phụ phí tùy chọn</span>
@@ -481,8 +515,8 @@ function ProductDetails({ id }: { id: string | undefined }) {
               {!product.isAvailable
   ? 'Tạm hết món'
   : quantity > 1
-    ? `+ Thêm ${quantity} phần vào giỏ hàng`
-    : '+ Thêm vào giỏ hàng'}
+    ? `Thêm ${quantity} phần vào giỏ hàng`
+    : 'Thêm vào giỏ hàng'}
             </button>
 
             <p className="action-status" role="status">
