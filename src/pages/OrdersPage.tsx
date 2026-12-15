@@ -283,7 +283,6 @@ function OrdersPage() {
     setPage(1)
   }
 
-  const hasActiveFilter = statusFilter !== 'all' || fulfillmentFilter !== 'all'
 
   // ── Unauthenticated ──────────────────────────────────────────────────────
   if (!isAuthenticated || !userId) {

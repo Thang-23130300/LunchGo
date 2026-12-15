@@ -127,7 +127,29 @@ export function loadCart(
       ? saved.voucherCode
       : null
 
-  return { items, voucherCode }
+  const mergedGuestItemIds = 'mergedGuestItemIds' in saved && Array.isArray(saved.mergedGuestItemIds) &&
+    saved.mergedGuestItemIds.every((id) => typeof id === 'string') ? saved.mergedGuestItemIds : undefined
+  return { items, voucherCode, ...(mergedGuestItemIds ? { mergedGuestItemIds } : {}) }
+}
+
+/** Only called after an explicit successful login, never during session restore. */
+export function mergeGuestCart(account: CartState, guest: CartState): CartState {
+  const items = account.items.map((item) => ({ ...item, selectedOptionIds: [...(item.selectedOptionIds ?? [])] }))
+  const received = new Set(account.mergedGuestItemIds ?? [])
+  for (const item of guest.items) {
+    if (item.itemId && received.has(item.itemId)) continue
+    const optionIds = [...(item.selectedOptionIds ?? [])].sort()
+    const existing = items.find((candidate) => candidate.productId === item.productId &&
+      JSON.stringify([...(candidate.selectedOptionIds ?? [])].sort()) === JSON.stringify(optionIds))
+    if (existing && Number.isSafeInteger(existing.quantity + item.quantity)) existing.quantity += item.quantity
+    else items.push({ ...item, itemId: nanoid(), selectedOptionIds: optionIds })
+    if (item.itemId) received.add(item.itemId)
+  }
+  return {
+    items,
+    voucherCode: account.voucherCode ?? guest.voucherCode,
+    ...(received.size ? { mergedGuestItemIds: [...received] } : {}),
+  }
 }
 
 // Lưu giỏ hàng vào đúng khóa của tài khoản.
@@ -146,6 +168,7 @@ export function saveCart(
       version: CART_STORAGE_VERSION,
       items: state.items,
       voucherCode: state.voucherCode,
+      ...(state.mergedGuestItemIds ? { mergedGuestItemIds: state.mergedGuestItemIds } : {}),
     },
     storage,
   )

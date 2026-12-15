@@ -199,6 +199,7 @@ const authSlice = createSlice({
     selectCurrentUserId: (state) => state.user?.id ?? null,
     selectIsAuthenticated: (state) => state.status === 'authenticated' && state.user !== null,
     selectAuthLoading: (state) => state.status === 'loading',
+    selectCartReady: (state) => state.status !== 'loading' && !(state.tokens && !state.user),
     selectAuthError: (state) => state.error,
     selectIsRestoringSession: (state) => state.requestKind === 'restore',
     selectProfileStatus: (state) => state.profileStatus,
@@ -210,6 +211,6 @@ export const { logout, clearAuthError, updateAccountProfile } = authSlice.action
 export const {
   selectAuth, selectCurrentUser, selectCurrentUserId, selectIsAuthenticated,
   selectAuthLoading, selectAuthError, selectIsRestoringSession,
-  selectProfileStatus, selectProfileError,
+  selectProfileStatus, selectProfileError, selectCartReady,
 } = authSlice.selectors
 export default authSlice.reducer
