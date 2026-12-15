@@ -1,5 +1,5 @@
 
-import { configureStore } from '@reduxjs/toolkit'
+import { configureStore, createSlice, type PayloadAction } from '@reduxjs/toolkit'
 import catalogReducer from '@/features/catalog/catalogSlice'
 import cartReducer, {
   replaceCart,
@@ -22,12 +22,19 @@ import { seedDemoDataForUser } from '@/features/demo/seedDemoData'
 import { seedSampleOrders } from '@/data/sampleOrders'
 import { seedSampleReputation } from '@/data/sampleReputation'
 
+const persistence = createSlice({
+  name: "cartPersistence",
+  initialState: { saved: false },
+  reducers: { setSaved(state, action: PayloadAction<boolean>) { state.saved = action.payload } },
+})
+
 export function createAppStore(
   storage: KeyValueStorage | undefined = getBrowserStorage(),
 ) {
   const appStore = configureStore({
     reducer: {
       cart: cartReducer,
+      cartPersistence: persistence.reducer,
       catalog: catalogReducer,
       auth: authReducer,
     },
@@ -52,7 +59,7 @@ export function createAppStore(
   let seededUserId: number | null = null
 
   // Lưu giỏ hàng Guest khi khởi tạo.
-  saveCart(previousCart, storage, previousUserId)
+  appStore.dispatch(persistence.actions.setSaved(saveCart(previousCart, storage, previousUserId)))
   saveAuthTokens(previousAuthTokens, storage)
 
   appStore.subscribe(() => {
@@ -88,6 +95,7 @@ export function createAppStore(
       previousCart = nextCart
 
       appStore.dispatch(replaceCart(nextCart))
+      appStore.dispatch(persistence.actions.setSaved(saveCart(appStore.getState().cart, storage, currentUserId)))
 
       return
     }
@@ -98,11 +106,7 @@ export function createAppStore(
     if (currentCart !== previousCart) {
       previousCart = currentCart
 
-      saveCart(
-        currentCart,
-        storage,
-        currentUserId,
-      )
+      appStore.dispatch(persistence.actions.setSaved(saveCart(currentCart, storage, currentUserId)))
     }
 
     // Giữ nguyên cơ chế khởi tạo dữ liệu demo.

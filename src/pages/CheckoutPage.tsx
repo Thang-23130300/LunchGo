@@ -5,7 +5,12 @@ import { store } from '@/app/store'
 import { saveCart } from '@/features/cart/cartStorage'
 import { getBrowserStorage } from '@/utils/safeStorage'
 import { usePageTitle } from '@/app/usePageTitle'
+import ActionToast from '@/components/ActionToast'
+import { useActionToast } from '@/components/useActionToast'
+import DishImage from '@/components/DishImage'
+import { formatPickupCode } from '@/features/orders/pickupCode'
 import Breadcrumb from '@/components/Breadcrumb'
+import CartEmptyState from '@/components/CartEmptyState'
 import { clearCart, increaseQuantity, decreaseQuantity, removeFromCart, applyVoucher, removeVoucher } from '@/features/cart/cartSlice'
 import { selectCartSummary } from '@/features/cart/cartSummary'
 import { selectCatalog } from '@/features/catalog/catalogSlice'
@@ -80,6 +85,7 @@ const EMPTY_INFO: CustomerInfo = { customerName: '', phone: '', address: '', not
 
 type OrderSummaryProps = {
   items: OrderDraftItem[]
+  images: Record<string, string>
   total: number
   discount: number
   grandTotal: number
@@ -95,7 +101,7 @@ type OrderSummaryProps = {
 }
 
 function OrderSummary({
-  items, total, discount, grandTotal, appliedVoucher, voucherError, canCheckout, submitting,
+  items, images, total, discount, grandTotal, appliedVoucher, voucherError, canCheckout, submitting,
   onIncrease, onDecrease, onRemove, onApplyVoucher, onRemoveVoucher,
 }: OrderSummaryProps) {
   const [voucherInput, setVoucherInput] = useState('')
@@ -121,6 +127,7 @@ function OrderSummary({
   return (
     <aside className="checkout-summary" aria-labelledby="checkout-summary-title">
       <h2 id="checkout-summary-title" className="checkout-summary__title">Tóm tắt đơn hàng</h2>
+      <p className="checkout-summary__count">{items.reduce((sum, item) => sum + item.quantity, 0)} sản phẩm · {items.length} dòng món</p>
       <div className="checkout-summary__divider" />
 
       {items.length === 0 ? (
@@ -130,9 +137,10 @@ function OrderSummary({
           {items.map((item) => (
             <div key={item.itemId} className="checkout-summary__item">
               <div className="checkout-summary__item-header">
-                <div>
+                <DishImage src={images[item.productId] ?? ''} name={item.productName} className="checkout-summary__image" />
+                <div className="checkout-summary__item-info">
                   <p className="checkout-summary__item-name">{item.productName}</p>
-                  <p className="checkout-summary__item-price">{formatPrice(item.unitPrice)}</p>
+                  <p className="checkout-summary__item-price">{formatPrice(item.unitPrice - item.selectedOptions.reduce((sum, option) => sum + option.additionalPrice, 0))}</p>
                   {item.selectedOptions.length > 0 && (
                     <div className="checkout-summary__item-options">
                       {item.selectedOptions.map((option) => (
@@ -236,8 +244,11 @@ function OrderSummary({
             </div>
 
             <div className="checkout-summary__row">
-              <span>Tạm tính</span>
-              <span>{formatPrice(total)}</span>
+              <span>Tiền món</span>
+              <span>{formatPrice(total - items.reduce((sum, item) => sum + item.quantity * item.selectedOptions.reduce((n, option) => n + option.additionalPrice, 0), 0))}</span>
+            </div>
+            <div className="checkout-summary__row"><span>Phụ phí Add-on</span><span>{formatPrice(items.reduce((sum, item) => sum + item.quantity * item.selectedOptions.reduce((n, option) => n + option.additionalPrice, 0), 0))}</span></div>
+            <div className="checkout-summary__row"><span>Tạm tính</span><span>{formatPrice(total)}</span>
             </div>
             {discount > 0 && appliedVoucher && (
               <div className="checkout-summary__row checkout-summary__discount">
@@ -257,7 +268,7 @@ function OrderSummary({
               className="checkout-summary__confirm-btn"
               disabled={!canCheckout || submitting}
             >
-              {submitting ? 'Đang gửi đơn…' : 'Xác nhận đơn hàng'}
+              {submitting ? <><span className="checkout-spinner" aria-hidden="true" /> Đang xác nhận đơn hàng…</> : 'Xác nhận đơn hàng'}
             </button>
           </div>
         </>
@@ -322,6 +333,7 @@ function OrderResult({ order, menuHref, pickupSlotLabel }: OrderResultProps) {
                 <dd>{order.fulfillmentType === 'pickup' ? 'Quầy LunchGo' : order.customer.address}</dd>
               </div>
               {order.fulfillmentType === 'pickup' && <>
+                <div className="order-result__pickup-code"><span>Mã nhận món</span><strong>{formatPickupCode(order.orderId)}</strong><p>Xuất trình mã tại quầy và đến đúng giờ đã chọn.</p></div>
                 <div className="order-result__info-row"><dt>Ngày nhận món</dt><dd>{order.pickupDate}</dd></div>
                 <div className="order-result__info-row"><dt>Khung giờ</dt><dd>{pickupSlotLabel ?? order.pickupSlotId}</dd></div>
               </>}
@@ -334,7 +346,7 @@ function OrderResult({ order, menuHref, pickupSlotLabel }: OrderResultProps) {
               )}
               <div className="order-result__info-row">
                 <dt>Thanh toán</dt>
-                <dd>{order.fulfillmentType === 'pickup' ? 'Thanh toán tại quầy' : 'COD'}</dd>
+                <dd>{order.fulfillmentType === 'pickup' ? 'Thanh toán tại quầy' : 'COD'} · {order.paymentStatus === 'paid' ? 'Đã thanh toán' : 'Chưa thanh toán'}</dd>
               </div>
             </dl>
 
@@ -382,7 +394,7 @@ function OrderResult({ order, menuHref, pickupSlotLabel }: OrderResultProps) {
               Xem đơn hàng
             </Link>}
             <Link to={menuHref} className="order-result__menu-btn">
-              Về thực đơn →
+              Tiếp tục mua hàng →
             </Link>
           </div>
 
@@ -404,7 +416,8 @@ function CheckoutPage() {
 }
 
 function AccountCheckout() {
-  const [mode, setMode] = useState<'pickup' | 'delivery'>('delivery')
+  const { toast, notify, dismiss } = useActionToast()
+  const [mode, setMode] = useState<'pickup' | 'delivery'>('pickup')
   const dispatch = useAppDispatch()
   const menuHref = useOutletContext<string>()
   const { lines, total, discount, grandTotal, voucherCode, voucherError, appliedVoucher, canCheckout } = useAppSelector(selectCartSummary)
@@ -421,6 +434,7 @@ function AccountCheckout() {
   () => '',
 )
   const auth = useAppSelector(selectAuth)
+  const saved = useAppSelector(state => state.cartPersistence.saved)
 
   const [info, setInfo] = useState<CustomerInfo>(EMPTY_INFO)
   const [touched, setTouched] = useState<Partial<Record<keyof CustomerInfo, boolean>>>({})
@@ -519,6 +533,11 @@ function AccountCheckout() {
     setTouched((prev) => ({ ...prev, [field]: true }))
   }
 
+  function reportError(message: string) {
+    setSubmitError(message)
+    notify({ title: 'Đặt hàng thất bại', description: message, error: true })
+  }
+
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault()
     if (!currentUser || currentUserId === null || !canCheckout || hasConfirmed.current || submittingRef.current || submitting || auth.status === 'idle' || auth.status === 'loading' || (auth.tokens && !auth.user)) return
@@ -526,19 +545,20 @@ function AccountCheckout() {
 
     if (Object.keys(formErrors).length > 0) {
       setInvalidAttempts((attempts) => attempts + 1)
+      notify({ title: "Thông tin chưa hợp lệ", description: "Vui lòng kiểm tra các trường bắt buộc.", error: true })
       return
     }
 
     // Guard reputation: kiểm tra ngay trước khi submit (layer cuối)
     if (currentUserId !== null) {
       if (isUserBanned(currentUserId)) {
-        setSubmitError('Tài khoản của bạn đang bị tạm khóa mua hàng. Quyền mua hàng sẽ khôi phục vào đầu tháng tiếp theo.')
+        reportError('Tài khoản của bạn đang bị tạm khóa mua hàng. Quyền mua hàng sẽ khôi phục vào đầu tháng tiếp theo.')
         return
       }
       const rep = getReputation(currentUserId)
       const cartProductIds = lines.map((l) => l.productId)
       if (!isCartItemTypesValid(cartProductIds, rep.tier)) {
-        setSubmitError(`Hạng ${rep.tier === 'bronze' ? 'Đồng' : rep.tier === 'silver' ? 'Bạc' : 'Vàng'} chỉ được đặt tối đa ${rep.tier === 'bronze' ? 2 : rep.tier === 'silver' ? 4 : 6} loại món trong 1 đơn. Vui lòng quay lại giỏ hàng và bỏ bớt món.`)
+        reportError(`Hạng ${rep.tier === 'bronze' ? 'Đồng' : rep.tier === 'silver' ? 'Bạc' : 'Vàng'} chỉ được đặt tối đa ${rep.tier === 'bronze' ? 2 : rep.tier === 'silver' ? 4 : 6} loại món trong 1 đơn. Vui lòng quay lại giỏ hàng và bỏ bớt món.`)
         return
       }
     }
@@ -547,11 +567,11 @@ function AccountCheckout() {
     if (voucherCode === 'LUCKY50') {
       const validation = validateVoucher(voucherCode, total, currentUserId)
       if (!validation.valid) {
-        setSubmitError(validation.error.message)
+        reportError(validation.error.message)
         return
       }
       if (appliedVoucher?.code !== 'LUCKY50') {
-        setSubmitError('Voucher đã thay đổi. Vui lòng áp dụng lại voucher.')
+        reportError('Voucher đã thay đổi. Vui lòng áp dụng lại voucher.')
         return
       }
     }
@@ -582,6 +602,7 @@ function AccountCheckout() {
       hasConfirmed.current = true
       try { addOrder(order) } catch (error) { console.warn('Order cache failed', error) }
       setConfirmedOrder(order)
+      notify({ title: "Đặt hàng thành công!", description: "Đơn hàng đã được xác nhận." })
       // Clear only the cart belonging to the account that placed the order.
       if (order.userId === currentUserId) {
         if (selectCurrentUserId(store.getState()) === currentUserId) {
@@ -592,7 +613,7 @@ function AccountCheckout() {
       }
       clearCheckoutAttempt(currentUserId, order.orderId)
     } catch (error) {
-      setSubmitError(error instanceof Error ? error.message : 'Không thể gửi đơn. Giỏ hàng vẫn được giữ.')
+      reportError(error instanceof Error ? error.message : 'Không thể gửi đơn. Giỏ hàng vẫn được giữ.')
       if (mode === 'pickup') schedule.retry()
     } finally {
       submittingRef.current = false
@@ -602,7 +623,7 @@ function AccountCheckout() {
 
   // ── Kết quả đơn hàng ───────────────────────────────────────────────────────
   if (confirmedOrder) {
-    return <OrderResult order={confirmedOrder} menuHref={menuHref} pickupSlotLabel={pickupSlotLabel} />
+    return <><OrderResult order={confirmedOrder} menuHref={menuHref} pickupSlotLabel={pickupSlotLabel} /><ActionToast message={toast} onClose={dismiss} /></>
   }
 
   if (auth.status === 'idle' || auth.status === 'loading') {
@@ -628,17 +649,18 @@ function AccountCheckout() {
     )
   }
 
-  // ── Giỏ trống ──────────────────────────────────────────────────────────────
+  // ── Giỏ trống: kết quả đơn hàng luôn được ưu tiên ở trên ──
   if (lines.length === 0) {
     return (
-      <div className="checkout-page">
-        <div className="checkout-page__container checkout-page__status">
+      <div className="checkout-page empty-cart-page">
+        <div className="checkout-page__container">
+          <Breadcrumb items={[{ label: 'Giỏ hàng', to: '/cart' }, { label: 'Thanh toán' }]} />
           <h1 className="checkout-page__title">Thanh toán</h1>
-          <p style={{ color: '#64748b', marginBottom: 24 }}>Giỏ hàng của bạn đang trống.</p>
-          <Link to={menuHref} className="checkout-page__button checkout-page__button--primary">
-            Xem thực đơn
-          </Link>
+          <p className="checkout-page__subtitle">Chọn hình thức nhận món và điền thông tin đặt hàng.</p>
+          <CartEmptyState variant="checkout" menuHref={menuHref} />
+          {!saved && <p className="empty-cart-storage-error" role="alert">Chưa lưu được giỏ hàng. Dữ liệu có thể mất khi tải lại.</p>}
         </div>
+        <ActionToast message={toast} onClose={dismiss} />
       </div>
     )
   }
@@ -685,7 +707,7 @@ function AccountCheckout() {
 
         <h1 className="checkout-page__title">Thanh toán</h1>
         <p className="checkout-page__subtitle">Chọn hình thức nhận món và điền thông tin đặt hàng.</p>
-        {!currentUser && <p>
+        {!currentUser && <p className="checkout-login-banner">
           <Link to={buildLoginHref('/checkout')} state={{ fromMenu: menuHref }}>Đăng nhập</Link>{' '}
           để lưu đơn vào lịch sử tài khoản và đánh giá món sau khi nhận hàng. Bạn cần đăng nhập trước khi xác nhận đơn hàng.
         </p>}
@@ -695,24 +717,25 @@ function AccountCheckout() {
           <div>
             <form ref={formRef} id="checkout-form" onSubmit={handleSubmit} noValidate aria-label="Biểu mẫu thanh toán">
               <div className="checkout-form-card">
-                <h2 className="checkout-form-card__section-title">Thông tin người nhận</h2>
-                <div className="checkout-form-card__divider" />
+                <fieldset className="checkout-fields-lock" disabled={submitting}>
 
                 <fieldset className="checkout-fulfillment" disabled={submitting}>
-                  <legend>Hình thức nhận món</legend>
+                  <legend className="checkout-form-card__section-title">1. Hình thức nhận món</legend>
                   <div className="checkout-fulfillment__options">
-                    <label><input type="radio" name="fulfillment" checked={mode === 'pickup'} onChange={() => setMode('pickup')} /> Nhận tại quầy (Click & Collect)</label>
-                    <label><input type="radio" name="fulfillment" checked={mode === 'delivery'} onChange={() => setMode('delivery')} /> Giao tận nơi (Delivery)</label>
+                    <label><input type="radio" name="fulfillment" checked={mode === 'pickup'} onChange={() => setMode('pickup')} /> <span className="checkout-method-icon" aria-hidden="true">▣</span><span><strong>Nhận tại quầy</strong><small>Click & Collect</small></span></label>
+                    <label><input type="radio" name="fulfillment" checked={mode === 'delivery'} onChange={() => setMode('delivery')} /> <span className="checkout-method-icon" aria-hidden="true">↗</span><span><strong>Giao tận nơi</strong><small>Delivery</small></span></label>
                   </div>
                 </fieldset>
+                <h2 className="checkout-form-card__section-title">2. Thông tin người nhận</h2>
+                <div className="checkout-form-card__divider" />
                 {mode === 'pickup' ? <PickupForm {...{ info, visibleError, handleChange, handleBlur }} schedule={schedule} /> : <DeliveryForm {...{ info, visibleError, handleChange, handleBlur }} />}
                 {mode === 'delivery' && <section className="checkout-delivery-estimate" aria-label="Thời gian giao hàng">
-                  <strong>Thời gian giao hàng dự kiến</strong>
+                  <strong>3. Thời gian giao hàng dự kiến</strong>
                   {delivery.loading ? <p role="status">Đang tải thời gian giao hàng…</p> : delivery.error ? <><p role="alert">{delivery.error}</p><button type="button" onClick={delivery.retry}>Thử lại</button></> : <p>{delivery.settings?.minMinutes == null ? 'Chưa có thời gian dự kiến' : delivery.settings.minMinutes + '–' + delivery.settings.maxMinutes + ' phút'}</p>}
                 </section>}
 
                 <h2 className="checkout-form-card__section-title" style={{ marginTop: 8 }}>
-                  Phương thức thanh toán
+                  4. Phương thức thanh toán
                 </h2>
                 <div className="checkout-form-card__divider" />
 
@@ -728,6 +751,7 @@ function AccountCheckout() {
                   </div>
                 </div>
                 <label className="checkout-online-disabled"><input type="radio" disabled /> Thanh toán online – Đang phát triển</label>
+                </fieldset>
               </div>
             </form>
 
@@ -754,6 +778,7 @@ function AccountCheckout() {
           {/* Cột phải: tóm tắt đơn */}
           <OrderSummary
             items={orderItems}
+            images={Object.fromEntries(lines.map(line => [line.productId, line.product?.image ?? '']))}
             total={total}
             discount={discount}
             grandTotal={grandTotal}
@@ -763,12 +788,19 @@ function AccountCheckout() {
             submitting={submitting}
             onIncrease={(id) => dispatch(increaseQuantity(id))}
             onDecrease={(id) => dispatch(decreaseQuantity(id))}
-            onRemove={(id) => dispatch(removeFromCart(id))}
-            onApplyVoucher={(code) => dispatch(applyVoucher(code))}
-            onRemoveVoucher={() => dispatch(removeVoucher())}
+            onRemove={(id) => {
+              const line = lines.find(item => item.itemId === id)
+              if (!line) return
+              dispatch(removeFromCart(id))
+              const persisted = store.getState().cartPersistence.saved
+              notify({ title: 'Đã xóa món khỏi giỏ', description: persisted ? `${line.product?.name ?? 'Món ăn'} đã được xóa.` : 'Đã cập nhật giỏ nhưng chưa lưu được dữ liệu.', error: !persisted })
+            }}
+            onApplyVoucher={(code) => { dispatch(applyVoucher(code)); const result = selectCartSummary(store.getState()); notify(result.appliedVoucher ? { title: "Áp dụng voucher thành công", description: `Giảm ${formatPrice(result.discount)}` } : { title: "Voucher không hợp lệ", description: result.voucherError ?? "Vui lòng kiểm tra mã.", error: true }) }}
+            onRemoveVoucher={() => { dispatch(removeVoucher()); notify({ title: "Đã bỏ voucher", description: "Tổng đơn hàng đã được cập nhật." }) }}
           />
         </div>
       </div>
+      <ActionToast message={toast} onClose={dismiss} />
     </div>
   )
 }

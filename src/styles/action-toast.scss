@@ -1,0 +1,11 @@
+.action-toast { position: fixed; top: 88px; right: 24px; z-index: 1100; width: min(380px, calc(100vw - 32px)); display: flex; align-items: flex-start; gap: 12px; padding: 16px; background: white; color: #202820; border: 1px solid #d8ded7; border-left: 4px solid #54745b; border-radius: 12px; box-shadow: 0 8px 28px #20282026; }
+.action-toast--error { border-left-color: #b42318; }
+.action-toast__icon { color: #54745b; font-weight: 700; }
+.action-toast--error .action-toast__icon { color: #b42318; }
+.action-toast p { margin: 4px 0 0; font-size: 14px; overflow-wrap: anywhere; }
+.action-toast button { margin-left: auto; background: transparent; border: 0; font-size: 24px; line-height: 1; color: #526056; }
+@media (max-width: 576px) { .action-toast { right: 16px; } }
+
+/* Final review: long messages and close control on small screens. */
+.action-toast > div { min-width: 0; overflow-wrap: anywhere; }
+.action-toast button { flex-shrink: 0; min-width: 32px; min-height: 32px; }

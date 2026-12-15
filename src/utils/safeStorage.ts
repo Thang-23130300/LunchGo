@@ -25,8 +25,11 @@ export function readJson(key: string, storage: KeyValueStorage | undefined): unk
 
 export function writeJson(key: string, value: unknown, storage: KeyValueStorage | undefined) {
   try {
-    storage?.setItem(key, JSON.stringify(value))
+    if (!storage) return false
+    storage.setItem(key, JSON.stringify(value))
+    return true
   } catch {
     // A blocked or full storage must not interrupt the current session.
+    return false
   }
 }
