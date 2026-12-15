@@ -1,5 +1,5 @@
-import { useMemo, useState } from 'react'
-import { Link, useLocation } from 'react-router'
+import { useEffect, useMemo } from 'react'
+import { Link, useLocation, useSearchParams } from 'react-router'
 import { useAppSelector } from '@/app/hooks'
 import { usePageTitle } from '@/app/usePageTitle'
 import { useMenuHref } from '@/app/useMenuHref'
@@ -220,7 +220,9 @@ function OrderCard({
 function OrdersPage() {
   const menuHref = useMenuHref()
   const { pathname } = useLocation()
-  const baseUrl = pathname.startsWith('/account') ? '/account/orders' : '/orders'
+  const insideAccount = pathname.startsWith('/account')
+  const baseUrl = insideAccount ? '/account/orders' : '/orders'
+  const [searchParams, setSearchParams] = useSearchParams()
 
   usePageTitle('Lịch sử đơn hàng')
 
@@ -228,7 +230,7 @@ function OrdersPage() {
   const userId = useAppSelector(selectCurrentUserId)
   const { products } = useAppSelector(selectCatalog)
 
-  const { orders, apiError } = useOrders(isAuthenticated ? userId : null)
+  const { orders, apiError, loading } = useOrders(isAuthenticated ? userId : null)
   const { slots } = usePickupSlots()
 
   // Map productId → image src để hiển thị ảnh trong card
@@ -238,9 +240,10 @@ function OrdersPage() {
   )
 
   // ── Bộ lọc ──────────────────────────────────────────────────────────────
-  const [statusFilter, setStatusFilter] = useState<StatusFilter>('all')
-  const [fulfillmentFilter, setFulfillmentFilter] = useState<FulfillmentFilter>('all')
-  const [page, setPage] = useState(1)
+  const statusFilter = STATUS_OPTIONS.find((item) => item.value === searchParams.get('status'))?.value ?? 'all'
+  const fulfillmentFilter = FULFILLMENT_OPTIONS.find((item) => item.value === searchParams.get('fulfillment'))?.value ?? 'all'
+  const rawPage = searchParams.get('page') ?? '1'
+  const page = /^\d+$/.test(rawPage) && Number.isSafeInteger(Number(rawPage)) && Number(rawPage) > 0 ? Number(rawPage) : 1
 
   // Sắp xếp mới nhất trước
   const sortedOrders = useMemo(
@@ -267,23 +270,34 @@ function OrdersPage() {
     return filteredOrders.slice(start, start + PAGE_SIZE)
   }, [filteredOrders, safePage])
 
-  function changeStatusFilter(value: StatusFilter) {
-    setStatusFilter(value)
-    setPage(1)
+  function updateFilters(status: StatusFilter, fulfillment: FulfillmentFilter, nextPage: number) {
+    const next = new URLSearchParams(searchParams)
+    if (status === 'all') next.delete('status')
+    else next.set('status', status)
+    if (fulfillment === 'all') next.delete('fulfillment')
+    else next.set('fulfillment', fulfillment)
+    if (nextPage <= 1) next.delete('page')
+    else next.set('page', String(nextPage))
+    setSearchParams(next)
   }
 
+  function setPage(nextPage: number) { updateFilters(statusFilter, fulfillmentFilter, nextPage) }
+  function changeStatusFilter(value: StatusFilter) { updateFilters(value, fulfillmentFilter, 1) }
   function changeFulfillmentFilter(value: FulfillmentFilter) {
-    setFulfillmentFilter(value)
-    setPage(1)
+    updateFilters(statusFilter, value, 1)
   }
 
-  function clearFilters() {
-    setStatusFilter('all')
-    setFulfillmentFilter('all')
-    setPage(1)
-  }
+  function clearFilters() { updateFilters('all', 'all', 1) }
 
-  const hasActiveFilter = statusFilter !== 'all' || fulfillmentFilter !== 'all'
+  useEffect(() => {
+    if (loading) return
+    const next = new URLSearchParams(searchParams)
+    if (statusFilter === 'all') next.delete('status')
+    if (fulfillmentFilter === 'all') next.delete('fulfillment')
+    if (safePage === 1) next.delete('page')
+    else next.set('page', String(safePage))
+    if (next.toString() !== searchParams.toString()) setSearchParams(next, { replace: true })
+  }, [loading, statusFilter, fulfillmentFilter, safePage, searchParams, setSearchParams])
 
   // ── Unauthenticated ──────────────────────────────────────────────────────
   if (!isAuthenticated || !userId) {
@@ -313,12 +327,12 @@ function OrdersPage() {
   // ── Authenticated render ─────────────────────────────────────────────────
   return (
     <section className="orders-page">
-      <Breadcrumb items={[{ label: 'Lịch sử đơn hàng' }]} />
+      {!insideAccount && <Breadcrumb items={[{ label: 'Lịch sử đơn hàng' }]} />}
 
       {/* Page heading */}
       <div className="orders-page__heading">
         <div>
-          <h2 className="orders-page__section-title">Đơn hàng của tôi</h2>
+          {!insideAccount && <h1 className="orders-page__section-title">Đơn hàng của tôi</h1>}
           {orders.length > 0 && (
             <p className="orders-page__count">{orders.length} đơn hàng</p>
           )}
@@ -440,7 +454,7 @@ function OrdersPage() {
                 <button
                   type="button"
                   className="menu-pagination__btn"
-                  onClick={() => setPage((p) => p - 1)}
+                  onClick={() => setPage(safePage - 1)}
                   disabled={safePage === 1}
                   aria-label="Trang trước"
                 >
@@ -463,7 +477,7 @@ function OrdersPage() {
                 <button
                   type="button"
                   className="menu-pagination__btn"
-                  onClick={() => setPage((p) => p + 1)}
+                  onClick={() => setPage(safePage + 1)}
                   disabled={safePage === totalPages}
                   aria-label="Trang sau"
                 >

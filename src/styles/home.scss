@@ -1,4 +1,4 @@
-.home-page { padding: 24px 0 48px; background: #F8F8F5; color: #202820; font-family: 'Segoe UI', system-ui, sans-serif; }
+.home-page { padding: 24px 0 48px; background: #F8F8F5; color: #202820; font-family: inherit; }
 .home-page h2 { margin: 0; font: 700 clamp(26px, 3vw, 36px)/1.2 'Noto Serif', Georgia, 'Times New Roman', serif; }
 .home-page :focus-visible { outline: 2px solid #54745B; outline-offset: 3px; }
 .home-eyebrow { margin: 0 0 12px; color: #54745B; font-size: 12px; font-weight: 700; text-transform: uppercase; }
@@ -39,7 +39,7 @@
 .home-grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 20px; align-items: stretch; }
 .home-categories { display: flex; justify-content: space-between; gap: 12px; list-style: none; padding: 12px 6px 10px; margin: 18px 0 0; overflow-x: auto; }
 .home-categories li { flex: 1 0 112px; min-width: 0; }
-.home-category { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 12px 4px 16px; color: #354E3C; font: 600 15px/1.35 Arial, sans-serif; text-decoration: none; white-space: nowrap; border-radius: 10px; transition: transform 200ms ease, color 200ms ease; }
+.home-category { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 12px 4px 16px; color: #354E3C; font: 600 15px/1.35 var(--bs-body-font-family); text-decoration: none; white-space: nowrap; border-radius: 10px; transition: transform 200ms ease, color 200ms ease; }
 .home-category:hover, .home-category:focus-visible { transform: translateY(-6px); color: #54745B; }
 .home-category__icon { display: block; flex-shrink: 0; width: 56px; height: 56px; }
 .home-category:active { transform: translateY(-2px); }

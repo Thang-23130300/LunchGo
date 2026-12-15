@@ -1,21 +1,19 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
-import { useNavigate } from 'react-router'
 import { authService } from '@/services/authService'
 import { validateRegisterFields, type RegisterFieldErrors, type RegisterFields } from './registerForm'
 
 type RegisterStatus = 'idle' | 'loading' | 'success' | 'error'
 
 const INITIAL_FIELDS: RegisterFields = {
-  firstName: '',
-  lastName: '',
+  fullName: '',
   email: '',
   username: '',
+  phone: '',
   password: '',
   confirmPassword: '',
 }
 
 export function useRegisterForm() {
-  const navigate = useNavigate()
   const [fields, setFields] = useState<RegisterFields>(INITIAL_FIELDS)
   const [fieldErrors, setFieldErrors] = useState<RegisterFieldErrors>({})
   const [showPassword, setShowPassword] = useState(false)
@@ -23,7 +21,6 @@ export function useRegisterForm() {
   const [status, setStatus] = useState<RegisterStatus>('idle')
   const [apiError, setApiError] = useState<string | null>(null)
 
-  const firstNameRef = useRef<HTMLInputElement>(null)
   const errorRef = useRef<HTMLDivElement>(null)
   const submitted = useRef(false)
   const abortRef = useRef<AbortController | null>(null)
@@ -42,7 +39,10 @@ export function useRegisterForm() {
     const nextFields = { ...fields, [field]: value }
     setFields(nextFields)
     if (submitted.current || fieldErrors[field]) {
-      setFieldErrors((current) => ({ ...current, [field]: validateRegisterFields(nextFields)[field] }))
+      const validation = validateRegisterFields(nextFields)
+      setFieldErrors((current) => ({ ...current, [field]: validation[field],
+        ...(field === 'password' && (submitted.current || fields.confirmPassword) ? { confirmPassword: validation.confirmPassword } : {}),
+      }))
     }
     if (apiError) setApiError(null)
   }
@@ -53,15 +53,17 @@ export function useRegisterForm() {
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
-    if (loading) return
+    if (abortRef.current || status === 'success') return
     submitted.current = true
 
     const errors = validateRegisterFields(fields)
     setFieldErrors(errors)
 
-    const firstErrorKey = (Object.keys(errors) as (keyof RegisterFieldErrors)[]).find((k) => errors[k])
-    if (firstErrorKey) {
-      if (firstErrorKey === 'firstName' || firstErrorKey === 'lastName') firstNameRef.current?.focus()
+    const firstInvalid = Array.from(event.currentTarget.elements).find((input) =>
+      input instanceof HTMLInputElement && errors[input.name as keyof RegisterFieldErrors],
+    )
+    if (firstInvalid instanceof HTMLInputElement) {
+      firstInvalid.focus()
       return
     }
 
@@ -72,19 +74,20 @@ export function useRegisterForm() {
     abortRef.current = controller
 
     try {
+      const [firstName, ...lastName] = fields.fullName.trim().split(/\s+/)
       await authService.register(
         {
-          firstName: fields.firstName.trim(),
-          lastName: fields.lastName.trim(),
+          firstName: firstName!,
+          lastName: lastName.join(' '),
           email: fields.email.trim(),
           username: fields.username.trim(),
+          phone: fields.phone.trim(),
           password: fields.password,
         },
         controller.signal,
       )
       setStatus('success')
-      // Redirect to login with success state after a brief moment
-      setTimeout(() => navigate('/login', { state: { registered: true } }), 1200)
+      setFields((current) => ({ ...current, password: '', confirmPassword: '' }))
     } catch (error) {
       if (controller.signal.aborted) return
       setStatus('error')
@@ -106,7 +109,6 @@ export function useRegisterForm() {
     setShowPassword,
     showConfirmPassword,
     setShowConfirmPassword,
-    firstNameRef,
     errorRef,
     changeField,
     blurField,

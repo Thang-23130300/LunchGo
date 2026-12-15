@@ -15,6 +15,8 @@ export type AddToCartPayload = {
 export type CartState = {
   items: CartItem[]
   voucherCode: string | null
+  /** Protect a guest transfer from being added twice if clearing its storage fails. */
+  mergedGuestItemIds?: string[]
 }
 
 const initialState: CartState = {

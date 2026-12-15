@@ -88,5 +88,6 @@ export function useOrders(userId: number | null) {
     syncReputationWithOrders(userId, orders)
   }, [userId, orders])
 
-  return { orders, apiError: apiSnapshot?.userId === userId ? apiSnapshot.error : null, refresh }
+  return { orders, apiError: apiSnapshot?.userId === userId ? apiSnapshot.error : null,
+    loading: userId !== null && apiSnapshot?.userId !== userId, refresh }
 }

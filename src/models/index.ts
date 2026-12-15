@@ -1,4 +1,5 @@
 export type { Product, Category, Nutrition, ProductSource, LunchProduct } from './product'
+export { NEW_DISCOUNT_PERCENT } from './product'
 export type { OptionGroup, Option, SelectedOption, SelectionType, CustomizationOption } from './customization'
 export type { CartItem } from './cart'
 export type { Order, OrderItem, OrderDraft, OrderStatus, FulfillmentType, PaymentMethod, PaymentStatus, PickupOrder, DeliveryOrder, DeliveryOrderInput, ApiOrder, PickupSlot, PickupRules, PickupCapacity, DeliverySettings, DeliveryEstimate } from './order'

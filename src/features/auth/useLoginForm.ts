@@ -40,15 +40,6 @@ export function useLoginForm() {
     setFieldErrors((current) => ({ ...current, [field]: validateLoginFields(fields)[field] }))
   }
 
-  function fillDemoCredentials() {
-    setFields({ username: 'emilys', password: 'emilyspass' })
-    setFieldErrors({})
-    setShowPassword(false)
-    submitted.current = false
-    dispatch(clearAuthError())
-    usernameRef.current?.focus()
-  }
-
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     if (loading || request.current) return
@@ -69,6 +60,6 @@ export function useLoginForm() {
 
   return {
     fields, fieldErrors, loading, error, showPassword, setShowPassword,
-    usernameRef, passwordRef, errorRef, changeField, blurField, fillDemoCredentials, submit,
+    usernameRef, passwordRef, errorRef, changeField, blurField, submit,
   }
 }

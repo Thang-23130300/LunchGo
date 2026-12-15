@@ -10,6 +10,8 @@ export const fallbackCatalog: LunchProduct[] = [
     source: 'local',
     ingredients: ['Bánh phở', 'Thịt bò', 'Hành', 'Nước dùng'],
     isAvailable: true,
+    isHot: false,
+    isNew: false,
   },
   {
     id: 'local:550e8400-e29b-41d4-a716-446655440002',
@@ -20,6 +22,8 @@ export const fallbackCatalog: LunchProduct[] = [
     source: 'local',
     ingredients: ['Bánh phở', 'Thịt gà', 'Hành', 'Nước dùng'],
     isAvailable: true,
+    isHot: false,
+    isNew: false,
   },
   {
     id: 'local:550e8400-e29b-41d4-a716-446655440003',
@@ -30,6 +34,8 @@ export const fallbackCatalog: LunchProduct[] = [
     source: 'local',
     ingredients: ['Bún', 'Thịt bò', 'Chả', 'Nước dùng'],
     isAvailable: true,
+    isHot: false,
+    isNew: false,
   },
   {
     id: 'local:550e8400-e29b-41d4-a716-446655440004',
@@ -40,6 +46,8 @@ export const fallbackCatalog: LunchProduct[] = [
     source: 'local',
     ingredients: ['Bún', 'Thịt nướng', 'Rau sống', 'Nước mắm'],
     isAvailable: true,
+    isHot: false,
+    isNew: false,
   },
   {
     id: 'local:550e8400-e29b-41d4-a716-446655440005',
@@ -50,6 +58,8 @@ export const fallbackCatalog: LunchProduct[] = [
     source: 'local',
     ingredients: ['Cơm tấm', 'Sườn nướng', 'Dưa chua', 'Nước mắm'],
     isAvailable: true,
+    isHot: false,
+    isNew: false,
   },
   {
     id: 'local:550e8400-e29b-41d4-a716-446655440006',
@@ -60,6 +70,8 @@ export const fallbackCatalog: LunchProduct[] = [
     source: 'local',
     ingredients: ['Cơm', 'Thịt gà', 'Dưa leo', 'Rau'],
     isAvailable: true,
+    isHot: false,
+    isNew: false,
   },
   {
     id: 'local:550e8400-e29b-41d4-a716-446655440007',
@@ -70,6 +82,8 @@ export const fallbackCatalog: LunchProduct[] = [
     source: 'local',
     ingredients: ['Cơm', 'Trứng', 'Hành lá', 'Gia vị'],
     isAvailable: true,
+    isHot: false,
+    isNew: false,
   },
   {
     id: 'local:550e8400-e29b-41d4-a716-446655440008',
@@ -80,6 +94,8 @@ export const fallbackCatalog: LunchProduct[] = [
     source: 'local',
     ingredients: ['Cơm', 'Tôm', 'Mực', 'Trứng'],
     isAvailable: true,
+    isHot: false,
+    isNew: false,
   },
   {
     id: 'local:550e8400-e29b-41d4-a716-446655440009',
@@ -90,6 +106,8 @@ export const fallbackCatalog: LunchProduct[] = [
     source: 'local',
     ingredients: ['Bánh mì', 'Thịt', 'Dưa leo', 'Rau thơm'],
     isAvailable: true,
+    isHot: false,
+    isNew: false,
   },
   {
     id: 'local:550e8400-e29b-41d4-a716-446655440010',
@@ -100,6 +118,8 @@ export const fallbackCatalog: LunchProduct[] = [
     source: 'local',
     ingredients: ['Bánh mì', 'Thịt gà', 'Rau', 'Nước sốt'],
     isAvailable: true,
+    isHot: false,
+    isNew: false,
   },
   {
     id: 'local:550e8400-e29b-41d4-a716-446655440011',
@@ -110,6 +130,8 @@ export const fallbackCatalog: LunchProduct[] = [
     source: 'local',
     ingredients: ['Mì', 'Thịt bò', 'Rau cải', 'Gia vị'],
     isAvailable: true,
+    isHot: false,
+    isNew: false,
   },
   {
     id: 'local:550e8400-e29b-41d4-a716-446655440012',
@@ -120,6 +142,8 @@ export const fallbackCatalog: LunchProduct[] = [
     source: 'local',
     ingredients: ['Mì', 'Tôm', 'Mực', 'Rau cải'],
     isAvailable: true,
+    isHot: false,
+    isNew: false,
   },
   {
     id: 'local:550e8400-e29b-41d4-a716-446655440013',
@@ -130,6 +154,8 @@ export const fallbackCatalog: LunchProduct[] = [
     source: 'local',
     ingredients: ['Hủ tiếu', 'Tôm', 'Thịt', 'Trứng cút'],
     isAvailable: true,
+    isHot: false,
+    isNew: false,
   },
   {
     id: 'local:550e8400-e29b-41d4-a716-446655440014',
@@ -140,6 +166,8 @@ export const fallbackCatalog: LunchProduct[] = [
     source: 'local',
     ingredients: ['Bún', 'Cà chua', 'Riêu cua', 'Rau'],
     isAvailable: true,
+    isHot: false,
+    isNew: false,
   },
   {
     id: 'local:550e8400-e29b-41d4-a716-446655440015',
@@ -150,6 +178,8 @@ export const fallbackCatalog: LunchProduct[] = [
     source: 'local',
     ingredients: ['Bánh tráng', 'Tôm', 'Thịt', 'Rau sống'],
     isAvailable: true,
+    isHot: false,
+    isNew: false,
   },
   {
     id: 'local:550e8400-e29b-41d4-a716-446655440016',
@@ -160,6 +190,8 @@ export const fallbackCatalog: LunchProduct[] = [
     source: 'local',
     ingredients: ['Bột gạo', 'Tôm', 'Thịt', 'Giá đỗ'],
     isAvailable: true,
+    isHot: false,
+    isNew: false,
   },
   {
     id: 'local:550e8400-e29b-41d4-a716-446655440017',
@@ -170,6 +202,8 @@ export const fallbackCatalog: LunchProduct[] = [
     source: 'local',
     ingredients: ['Gạo', 'Thịt gà', 'Hành', 'Gừng'],
     isAvailable: true,
+    isHot: false,
+    isNew: false,
   },
   {
     id: 'local:550e8400-e29b-41d4-a716-446655440018',
@@ -180,6 +214,8 @@ export const fallbackCatalog: LunchProduct[] = [
     source: 'local',
     ingredients: ['Trứng', 'Hành lá', 'Gia vị'],
     isAvailable: true,
+    isHot: false,
+    isNew: false,
   },
   {
     id: 'local:550e8400-e29b-41d4-a716-446655440019',
@@ -190,6 +226,8 @@ export const fallbackCatalog: LunchProduct[] = [
     source: 'local',
     ingredients: ['Thịt gà', 'Bột chiên', 'Gia vị'],
     isAvailable: true,
+    isHot: false,
+    isNew: false,
   },
   {
     id: 'local:550e8400-e29b-41d4-a716-446655440020',
@@ -200,5 +238,7 @@ export const fallbackCatalog: LunchProduct[] = [
     source: 'local',
     ingredients: ['Xà lách', 'Cà chua', 'Dưa leo', 'Sốt salad'],
     isAvailable: true,
+    isHot: false,
+    isNew: false,
   },
 ]

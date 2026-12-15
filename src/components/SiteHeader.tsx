@@ -30,6 +30,7 @@ function SiteHeader({ menuHref, cartQuantity, navigation, user, authLoading }: S
   const productRoute = useMatch('/product/:id')
   const accountRoute = useMatch('/account/*')
   const ordersRoute = useMatch('/orders/*')
+  const authRoute = /^\/(login|register)\/?$/.test(useLocation().pathname)
   const accountMenu = useRef<HTMLDetailsElement>(null)
   const navigationState = { fromMenu: menuHref }
   const primaryLinks = [navigation.home, navigation.menu, navigation.cart, { id: 'checkout', to: '/checkout', label: 'Thanh toán' }]
@@ -89,11 +90,13 @@ function SiteHeader({ menuHref, cartQuantity, navigation, user, authLoading }: S
                 <nav className="site-account-menu__links" aria-label="Lối tắt tài khoản">
                   {accountLinks.map(({ to, label }) => <Link key={to} to={to} state={navigationState} onClick={closeAccountMenu}>{label}</Link>)}
                 </nav>
-                <button className="site-button" type="button" onClick={() => { closeAccountMenu(); dispatch(logout()) }}>Đăng xuất</button>
+                <button className="site-button" type="button" onClick={() => {
+                  if (window.confirm('Bạn có muốn đăng xuất tài khoản?')) { closeAccountMenu(); dispatch(logout()) }
+                }}>Đăng xuất</button>
               </div>
             </details>
           ) : (
-            <NavLink className="site-account-link" to={navigation.account.to} state={navigationState} aria-label="Tài khoản" title="Đăng nhập tài khoản">
+            <NavLink className="site-account-link" data-active={authRoute || undefined} to={navigation.account.to} state={navigationState} aria-label="Tài khoản" title="Đăng nhập tài khoản">
               <HeaderIcon name="account" /><span className="site-action-label">Tài khoản</span>
             </NavLink>
           )}

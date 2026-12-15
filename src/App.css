@@ -43,7 +43,7 @@
 .site-footer {
   background: #fff;
   color: var(--site-text);
-  font-family: 'Segoe UI', system-ui, sans-serif;
+  font-family: inherit;
 }
 
 .site-header {
@@ -188,6 +188,19 @@
   margin-inline: auto;
   padding-block: clamp(28px, 4.2vw, 60px) clamp(44px, 7vw, 100px);
 }
+
+.site-shell--account-ui {
+  --site-primary: #54745b;
+  --site-background: #f8f8f5;
+  --site-border: #d8ded7;
+  --site-muted: #526056;
+  background: #f8f8f5;
+  font-family: inherit;
+}
+.site-shell--account-ui .page-content--inner { padding-block: 28px 48px; }
+.site-shell--account-ui .page-breadcrumb { margin-bottom: 26px; text-transform: none; font-weight: 400; font-size: 13px; }
+.site-shell--account-ui .site-account-link[data-active='true'] { background: #54745b; color: #fff; }
+.site-shell--account-ui .site-button { min-height: 44px; border-radius: 10px; font-size: 14px; font-weight: 600; }
 
 .page-breadcrumb {
   margin-bottom: clamp(22px, 3vw, 38px);

@@ -57,12 +57,12 @@ const router = createBrowserRouter(
           <Route index element={<AccountProfilePage />} />
           {/* AccountSectionOutlet bridge: chuyển AccountContext → string cho các trang con */}
           <Route element={<AccountSectionOutlet />}>
-            <Route path="orders" element={<OrdersPage />} />
+            <Route path="orders" element={<OrdersPage />} loader={accountCatalogLoader} />
             <Route path="orders/:orderId" element={<OrderDetailPage />} />
             <Route path="favorites" element={<FavoritesPage />} loader={accountCatalogLoader} />
           </Route>
         </Route>
-        <Route path="orders" element={<OrdersPage />} />
+        <Route path="orders" element={<OrdersPage />} loader={accountCatalogLoader} />
         <Route path="orders/:orderId" element={<OrderDetailPage />} />
         <Route path="favorites" element={<FavoritesPage />} loader={accountCatalogLoader} />
       </Route>

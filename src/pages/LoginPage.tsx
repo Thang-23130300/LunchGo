@@ -17,7 +17,7 @@ function LoginPage() {
   const restoring = useAppSelector(selectIsRestoringSession)
   const {
     fields, fieldErrors, loading, error, showPassword, setShowPassword,
-    usernameRef, passwordRef, errorRef, changeField, blurField, fillDemoCredentials, submit,
+    usernameRef, passwordRef, errorRef, changeField, blurField, submit,
   } = useLoginForm()
   const legacyReturnTo: unknown = (state as { returnTo?: unknown } | null)?.returnTo
   const destination = getLoginDestination(searchParams.has('returnTo') ? searchParams.get('returnTo') : legacyReturnTo)
@@ -30,6 +30,7 @@ function LoginPage() {
       <Breadcrumb items={[{ label: 'Đăng nhập' }]} />
       <div className="login-page__content">
         <h1 id="login-title">Đăng nhập</h1>
+        <p className="login-page__intro">Chào mừng bạn trở lại với LunchGo.</p>
         {loading && <p className="visually-hidden" role="status">{restoring ? 'Đang khôi phục phiên đăng nhập…' : 'Đang đăng nhập…'}</p>}
         <form className="login-form" aria-label="Đăng nhập LunchGo" aria-busy={loading} noValidate onSubmit={submit}>
           <div className="login-form__field">
@@ -39,6 +40,7 @@ function LoginPage() {
               id="login-username"
               name="username"
               type="text"
+              placeholder="Nhập tên đăng nhập"
               autoComplete="username"
               autoCapitalize="none"
               spellCheck={false}
@@ -60,6 +62,7 @@ function LoginPage() {
                 id="login-password"
                 name="password"
                 type={showPassword ? 'text' : 'password'}
+                placeholder="Nhập mật khẩu"
                 autoComplete="current-password"
                 required
                 value={fields.password}
@@ -90,28 +93,15 @@ function LoginPage() {
           <button className="site-button site-button--primary login-form__submit" type="submit" disabled={loading}>
             {restoring ? 'Đang khôi phục phiên…' : loading ? 'Đang đăng nhập…' : 'Đăng nhập'}
           </button>
-          {error ? (
+          {error && (
             <div ref={errorRef} className="login-form__error" id="login-api-error" role="alert" tabIndex={-1}>
-              <p>{error.message}</p>
+              <p>{invalidCredentials ? 'Tên đăng nhập hoặc mật khẩu không đúng.' : error.message}</p>
               <button className="site-button" type="submit" disabled={loading}>Thử lại</button>
             </div>
-          ) : (
-            <>
-              <p className="login-form__demo">Tài khoản: <strong>emilys</strong><br />Mật khẩu: <strong>emilyspass</strong></p>
-              <button className="site-button login-form__demo-button" type="button" disabled={loading} onClick={fillDemoCredentials}>
-                Điền nhanh thông tin
-              </button>
-            </>
           )}
-          <div style={{ marginTop: 14 }}>
-            <Link
-              to="/register"
-              className="site-button"
-              style={{ display: 'flex', justifyContent: 'center', width: '100%', minHeight: 42, borderRadius: 0, fontSize: 13, alignItems: 'center', boxSizing: 'border-box' }}
-            >
-              Chưa có tài khoản?&nbsp;<span style={{ color: 'var(--site-primary)', textDecoration: 'underline' }}>Đăng ký</span>
-            </Link>
-          </div>
+          <p className="login-form__switch">Chưa có tài khoản? <Link
+            to={`/register?${new URLSearchParams({ returnTo: destination })}`}
+            state={{ fromMenu: menuHref }}>Đăng ký</Link></p>
         </form>
       </div>
     </section>
