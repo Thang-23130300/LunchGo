@@ -43,7 +43,7 @@
 .site-footer {
   background: #fff;
   color: var(--site-text);
-  font-family: 'Segoe UI', system-ui, sans-serif;
+  font-family: inherit;
 }
 
 .site-header {
@@ -195,7 +195,7 @@
   --site-border: #d8ded7;
   --site-muted: #526056;
   background: #f8f8f5;
-  font-family: Arial, sans-serif;
+  font-family: inherit;
 }
 .site-shell--account-ui .page-content--inner { padding-block: 28px 48px; }
 .site-shell--account-ui .page-breadcrumb { margin-bottom: 26px; text-transform: none; font-weight: 400; font-size: 13px; }
