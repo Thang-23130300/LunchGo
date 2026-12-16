@@ -1,5 +1,6 @@
 
 import { configureStore, createSlice, type Middleware, type PayloadAction } from '@reduxjs/toolkit'
+import onlinePaymentReducer, { loadOnlinePayment, replaceOnlinePayment, saveOnlinePayment } from '@/features/checkout/onlinePaymentSlice'
 import catalogReducer from '@/features/catalog/catalogSlice'
 import cartReducer, {
   replaceCart,
@@ -63,6 +64,7 @@ export function createAppStore(
     middleware: (getDefaultMiddleware) => getDefaultMiddleware().concat(cartSession),
     reducer: {
       cart: cartReducer,
+      onlinePayment: onlinePaymentReducer,
       cartPersistence: persistence.reducer,
       catalog: catalogReducer,
       auth: authReducer,
@@ -79,6 +81,7 @@ export function createAppStore(
   })
 
   let previousCart = appStore.getState().cart
+  let previousPayment = appStore.getState().onlinePayment.draft
   let previousAuthTokens = appStore.getState().auth.tokens
 
   // Chủ sở hữu giỏ hàng hiện tại.
@@ -124,9 +127,17 @@ export function createAppStore(
       previousCart = nextCart
 
       appStore.dispatch(replaceCart(nextCart))
+      const nextPayment = currentUserId === null ? null : loadOnlinePayment(currentUserId, storage)
+      previousPayment = nextPayment
+      appStore.dispatch(replaceOnlinePayment(nextPayment))
       appStore.dispatch(persistence.actions.setSaved(saveCart(appStore.getState().cart, storage, currentUserId)))
 
       return
+    }
+
+    if (state.onlinePayment.draft !== previousPayment) {
+      previousPayment = state.onlinePayment.draft
+      if (currentUserId !== null) saveOnlinePayment(currentUserId, previousPayment, storage)
     }
 
     // Lưu giỏ hàng khi thêm, xóa hoặc sửa món.

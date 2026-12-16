@@ -23,7 +23,7 @@ export function calculateDeliveryEstimate(createdAt: string, settings: DeliveryS
 
 export function validateDeliveryOrder(order: Order, products: readonly Product[]): asserts order is DeliveryOrder {
   if (!isValidOrder(order) || order.fulfillmentType !== 'delivery' || order.demoSeed ||
-      order.status !== 'placed' || order.paymentStatus !== 'unpaid') throw new PickupError('INVALID_ORDER', 'Đơn giao tận nơi mới phải có thông tin giao hàng, ETA và ở trạng thái đã đặt, chưa thanh toán.')
+      order.status !== 'placed' || (order.paymentMethod === 'online' ? order.paymentStatus !== 'paid' : order.paymentStatus !== 'unpaid')) throw new PickupError('INVALID_ORDER', 'Đơn giao tận nơi mới phải có thông tin giao hàng, ETA và ở trạng thái đã đặt, đúng trạng thái thanh toán.')
   const byId = new Map(products.map((product) => [product.id, product]))
   for (const item of order.items) {
     if (!byId.get(item.productId)?.isAvailable) throw new PickupError('INVALID_ORDER', `Sản phẩm ${item.productId} hiện không khả dụng.`)

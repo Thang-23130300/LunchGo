@@ -63,7 +63,8 @@ async function submitPickupOrder(order: PickupOrder, signal?: AbortSignal): Prom
 async function findMatchingOrder(order: Order, signal?: AbortSignal): Promise<ApiOrder | null> {
   const existing = await getOrderByOrderId(order.orderId, signal)
   if (!existing) return null
-  if (!isValidOrder(existing) || existing.demoSeed || getOrderRequestKey(existing) !== getOrderRequestKey(order)) {
+  if (!isValidOrder(existing) || existing.demoSeed || getOrderRequestKey(existing) !== getOrderRequestKey(order) ||
+      (order.paymentMethod === 'online' && existing.paidAt !== order.paidAt)) {
     throw new PickupError('ORDER_EXISTS', 'Mã đơn này đã được dùng cho nội dung khác. Vui lòng kiểm tra lịch sử đơn hàng.')
   }
   return existing

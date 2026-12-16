@@ -12,6 +12,7 @@ export function getOrderRequestKey(order: Omit<Order, 'orderId' | 'createdAt'>):
     subtotal: order.subtotal, discount: order.discount, voucherCode: order.voucherCode, total: order.total,
     fulfillmentType: getOrderFulfillmentType(order),
     paymentMethod: order.paymentMethod === 'counter' ? 'pay_at_counter' : order.paymentMethod,
+    paymentReference: order.paymentReference,
     pickupDate: order.pickupDate, pickupSlotId: order.pickupSlotId, mealCount: order.mealCount,
   }))
 }
@@ -60,13 +61,26 @@ export function isValidOrder(value: unknown): value is Order {
     Array.isArray(order.items) && order.items.length > 0 && order.items.every(isOrderItem) &&
     isMoney(order.subtotal) && isMoney(order.discount) && isMoney(order.total) &&
     (order.voucherCode === null || typeof order.voucherCode === 'string') &&
-    (order.paymentMethod === 'cod' || order.paymentMethod === 'counter' || order.paymentMethod === 'pay_at_counter') &&
-    hasValidPickupFields(order) && hasValidDeliveryFields(order) &&
+    (order.paymentMethod === 'cod' || order.paymentMethod === 'counter' || order.paymentMethod === 'pay_at_counter' || order.paymentMethod === 'online') &&
+    hasValidPaymentFields(order) && hasValidPickupFields(order) && hasValidDeliveryFields(order) &&
     ['placed', 'completed', 'cancelled'].includes(order.status as string) &&
     typeof order.createdAt === 'string' && Number.isFinite(Date.parse(order.createdAt)) &&
     (order.completedAt === undefined || (typeof order.completedAt === 'string' && Number.isFinite(Date.parse(order.completedAt)))) &&
     (order.cancelledAt === undefined || (typeof order.cancelledAt === 'string' && Number.isFinite(Date.parse(order.cancelledAt)))) &&
     ((order.fulfillmentType === undefined && order.paymentMethod === 'cod') || hasValidOrderTotals(order as unknown as Order))
+}
+
+/** Online chỉ xuất hiện trong Order chính thức sau xác nhận demo. */
+function hasValidPaymentFields(order: Record<string, unknown>): boolean {
+  if (order.paymentMethod !== 'online') return true
+  return isUserId(order.userId) && (order.fulfillmentType === 'pickup' || order.fulfillmentType === 'delivery') &&
+    order.paymentStatus === 'paid' && typeof order.paidAt === 'string' && Number.isFinite(Date.parse(order.paidAt)) &&
+    typeof order.paymentReference === 'string' && order.paymentReference.trim().length > 0 &&
+    Array.isArray(order.items) && order.items.every((item: unknown) => {
+      if (!isOrderItem(item)) return false
+      return isMoney(item.basePrice) && isMoney(item.newDiscountAmount) && item.newDiscountAmount <= item.basePrice &&
+        item.unitPrice === item.basePrice - item.newDiscountAmount + item.selectedOptions.reduce((sum, option) => sum + option.additionalPrice, 0)
+    })
 }
 
 function hasValidOrderTotals(order: Order): boolean {
@@ -104,12 +118,12 @@ export function hasValidPickupFields(order: Record<string, unknown>): boolean {
   if (order.paymentStatus !== undefined && order.paymentStatus !== 'unpaid' && order.paymentStatus !== 'paid') return false
   if (order.fulfillmentType !== undefined && order.fulfillmentType !== 'pickup' && order.fulfillmentType !== 'delivery') return false
   if (order.fulfillmentType === 'delivery') {
-    return order.paymentMethod === 'cod' && order.pickupDate === undefined && order.pickupSlotId === undefined &&
+    return (order.paymentMethod === 'cod' || order.paymentMethod === 'online') && order.pickupDate === undefined && order.pickupSlotId === undefined &&
       (order.mealCount === undefined || (typeof order.mealCount === 'number' && Number.isSafeInteger(order.mealCount) && order.mealCount >= 0))
   }
   const hasPickup = order.fulfillmentType === 'pickup' || order.pickupDate !== undefined || order.pickupSlotId !== undefined || order.mealCount !== undefined || order.paymentMethod === 'counter' || order.paymentMethod === 'pay_at_counter'
   if (!hasPickup) return true
-  return (order.paymentMethod === 'counter' || (order.fulfillmentType === 'pickup' && order.paymentMethod === 'pay_at_counter')) &&
+  return (order.paymentMethod === 'counter' || (order.fulfillmentType === 'pickup' && (order.paymentMethod === 'pay_at_counter' || order.paymentMethod === 'online'))) &&
     order.estimatedDelivery === undefined && isPickupDate(order.pickupDate) &&
     typeof order.pickupSlotId === 'string' && order.pickupSlotId.trim().length > 0 &&
     typeof order.mealCount === 'number' && Number.isSafeInteger(order.mealCount) && order.mealCount >= 0 &&
@@ -123,7 +137,7 @@ export function hasValidDeliveryFields(order: Record<string, unknown>): boolean 
   const customer = order.customer as Record<string, unknown>
   const eta = order.estimatedDelivery
   const estimate = typeof eta === 'object' && eta !== null ? eta as Record<string, unknown> : undefined
-  return order.paymentMethod === 'cod' && (order.paymentStatus === 'unpaid' || order.paymentStatus === 'paid') &&
+  return (order.paymentMethod === 'cod' || order.paymentMethod === 'online') && (order.paymentStatus === 'unpaid' || order.paymentStatus === 'paid') &&
     typeof customer.customerName === 'string' && customer.customerName.trim().length > 0 &&
     typeof customer.phone === 'string' && customer.phone.trim().length > 0 &&
     typeof customer.address === 'string' && customer.address.trim().length > 0 &&

@@ -6,6 +6,7 @@ import { createCatalogLoader } from '@/features/catalog/catalogLoader'
 import { MenuPage, ProductPage } from '@/features/discovery'
 import CartPage from '@/pages/CartPage'
 import CheckoutPage from '@/pages/CheckoutPage'
+import OnlinePaymentPage from '@/pages/OnlinePaymentPage'
 import HomePage from '@/pages/HomePage'
 import NotFoundPage from '@/pages/NotFoundPage'
 import LoginPage from '@/pages/LoginPage'
@@ -50,6 +51,7 @@ const router = createBrowserRouter(
       <Route path="product/:id" element={<ProductPage />} loader={catalogLoader} />
       <Route path="cart" element={<CartPage />} loader={catalogLoader} />
       <Route path="checkout" element={<CheckoutPage />} loader={catalogLoader} />
+      <Route path="checkout/payment" element={<OnlinePaymentPage />} loader={initializeAuthSession} />
       <Route path="login" element={<LoginPage />} />
       <Route path="register" element={<RegisterPage />} />
       <Route element={<RequireAuth />} loader={initializeAuthSession}>

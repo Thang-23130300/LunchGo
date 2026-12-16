@@ -28,7 +28,12 @@ import { getReputation } from '@/features/reputation/reputationStorage'
 import { validateVoucher } from '@/features/cart/voucher'
 import type { AppliedVoucher } from '@/models/voucher'
 import type { ConfirmedOrder, CustomerInfo, OrderDraftItem } from '@/features/checkout/orderTypes'
-import { getCheckoutAttempt, findCheckoutAttempt, clearCheckoutAttempt } from '@/features/checkout/orderTypes'
+import { getCheckoutAttempt, findCheckoutAttempt, clearCheckoutAttempt, generateOrderId } from '@/features/checkout/orderTypes'
+import { validateForm } from '@/features/checkout/checkoutValidation'
+import { buildPaymentItems } from '@/features/checkout/onlinePayment'
+import { getPaymentCartKey, replaceOnlinePayment } from '@/features/checkout/onlinePaymentSlice'
+import { getOrderRequestKey } from '@/features/orders/orderValidation'
+import { getCartOptionGroups, validateCartOptions } from '@/features/cart/cartOptions'
 import PickupForm from '@/features/checkout/PickupForm'
 import { usePickupSchedule } from '@/features/checkout/usePickupSchedule'
 import DeliveryForm from '@/features/checkout/DeliveryForm'
@@ -46,41 +51,6 @@ function formatPrice(price: number): string {
   return new Intl.NumberFormat('vi-VN').format(price) + 'đ'
 }
 
-function isValidPhone(value: string): boolean {
-  const digits = value.replace(/\D/g, '')
-  return /^\+?[\d\s().-]+$/.test(value.trim()) && digits.length >= 7 && digits.length <= 15
-}
-
-/**
- * Kiểm tra địa chỉ giao hàng hợp lệ.
- * Yêu cầu: ít nhất 10 ký tự, có cả chữ lẫn số (số nhà + tên đường/phường).
- */
-function isValidAddress(value: string): boolean {
-  const trimmed = value.trim()
-  if (trimmed.length < 10) return false
-  const hasLetter = /[a-zA-ZÀ-ỹ]/.test(trimmed)
-  const hasDigit = /\d/.test(trimmed)
-  return hasLetter && hasDigit
-}
-
-type FormErrors = Partial<Record<keyof CustomerInfo, string>>
-
-function validateForm(info: CustomerInfo): FormErrors {
-  const errors: FormErrors = {}
-  if (!info.customerName.trim()) errors.customerName = 'Vui lòng nhập họ và tên.'
-  if (!info.phone.trim()) {
-    errors.phone = 'Vui lòng nhập số điện thoại.'
-  } else if (!isValidPhone(info.phone)) {
-    errors.phone = 'Số điện thoại không hợp lệ (cần 7–15 chữ số, có thể có mã quốc gia).'
-  }
-  if (!info.address.trim()) {
-    errors.address = 'Vui lòng nhập địa chỉ giao hàng.'
-  } else if (!isValidAddress(info.address)) {
-    errors.address = 'Địa chỉ chưa hợp lệ. Vui lòng nhập đầy đủ số nhà, tên đường, phường/xã, quận/huyện.'
-  }
-  return errors
-}
-
 const EMPTY_INFO: CustomerInfo = { customerName: '', phone: '', address: '', note: '' }
 
 // ─── OrderSummary ─────────────────────────────────────────────────────────────
@@ -95,6 +65,7 @@ type OrderSummaryProps = {
   voucherError: string | undefined
   canCheckout: boolean
   submitting: boolean
+  online: boolean
   onIncrease: (productId: string) => void
   onDecrease: (productId: string) => void
   onRemove: (productId: string) => void
@@ -103,7 +74,7 @@ type OrderSummaryProps = {
 }
 
 function OrderSummary({
-  items, images, total, discount, grandTotal, appliedVoucher, voucherError, canCheckout, submitting,
+  items, images, total, discount, grandTotal, appliedVoucher, voucherError, canCheckout, submitting, online,
   onIncrease, onDecrease, onRemove, onApplyVoucher, onRemoveVoucher,
 }: OrderSummaryProps) {
   const [voucherInput, setVoucherInput] = useState('')
@@ -270,7 +241,7 @@ function OrderSummary({
               className="checkout-summary__confirm-btn"
               disabled={!canCheckout || submitting}
             >
-              {submitting ? <><span className="checkout-spinner" aria-hidden="true" /> Đang xác nhận đơn hàng…</> : 'Xác nhận đơn hàng'}
+              {submitting ? <><span className="checkout-spinner" aria-hidden="true" /> Đang xác nhận đơn hàng…</> : online ? 'Tiếp tục thanh toán' : 'Xác nhận đơn hàng'}
             </button>
           </div>
         </>
@@ -308,7 +279,7 @@ function OrderResult({ order, menuHref, pickupSlotLabel }: OrderResultProps) {
             </svg>
           </div>
 
-          <h1 ref={headingRef} tabIndex={-1} className="order-result__heading">Đặt hàng thành công!</h1>
+          <h1 ref={headingRef} tabIndex={-1} className="order-result__heading">{order.paymentMethod === 'online' ? 'Thanh toán thành công!' : 'Đặt hàng thành công!'}</h1>
           <p className="order-result__thank-you">Cảm ơn bạn đã lựa chọn LunchGo.</p>
 
           <div className="order-result__notice">
@@ -348,9 +319,14 @@ function OrderResult({ order, menuHref, pickupSlotLabel }: OrderResultProps) {
               )}
               <div className="order-result__info-row">
                 <dt>Thanh toán</dt>
-                <dd>{order.fulfillmentType === 'pickup' ? 'Thanh toán tại quầy' : 'COD'} · {order.paymentStatus === 'paid' ? 'Đã thanh toán' : 'Chưa thanh toán'}</dd>
+                <dd>{order.paymentMethod === 'online' ? 'Online (QR demo)' : order.fulfillmentType === 'pickup' ? 'Thanh toán tại quầy' : 'COD'} · {order.paymentStatus === 'paid' ? (order.paymentMethod === 'online' ? 'Đã thanh toán (mô phỏng)' : 'Đã thanh toán') : 'Chưa thanh toán'}</dd>
               </div>
+              {order.paymentMethod === 'online' && <>
+                <div className="order-result__info-row"><dt>Mã tham chiếu</dt><dd>{order.paymentReference}</dd></div>
+                <div className="order-result__info-row"><dt>Thời gian thanh toán</dt><dd>{order.paidAt && new Date(order.paidAt).toLocaleString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh' })}</dd></div>
+              </>}
             </dl>
+            {order.paymentMethod === 'online' && <p className="order-result__notice">Đã thanh toán mô phỏng. Không cần thanh toán lại khi nhận món.</p>}
 
             <div className="order-result__items-divider" />
 
@@ -358,6 +334,9 @@ function OrderResult({ order, menuHref, pickupSlotLabel }: OrderResultProps) {
               <div key={item.itemId} className="order-result__item-row">
                 <div>
                   <span>{item.productName} × {item.quantity}</span>
+                  {order.paymentMethod === 'online' && item.basePrice !== undefined && <p className="order-result__item-options">
+                    Đơn giá {formatPrice(item.unitPrice)}{(item.newDiscountAmount ?? 0) > 0 && ` · Giá gốc món ${formatPrice(item.basePrice)} · Giảm NEW ${formatPrice(item.newDiscountAmount ?? 0)}`}
+                  </p>}
                   {item.selectedOptions.length > 0 && (
                     <div className="order-result__item-options">
                       {item.selectedOptions.map((option) => (
@@ -386,14 +365,14 @@ function OrderResult({ order, menuHref, pickupSlotLabel }: OrderResultProps) {
               </div>
             )}
             <div className="order-result__total-row order-result__final">
-              <span>{order.fulfillmentType === 'pickup' ? 'Số tiền tại quầy' : 'Số tiền COD'}</span>
+              <span>{order.paymentMethod === 'online' ? 'Tổng đã thanh toán' : order.fulfillmentType === 'pickup' ? 'Số tiền tại quầy' : 'Số tiền COD'}</span>
               <strong>{formatPrice(order.total)}</strong>
             </div>
           </div>
 
           <div className="order-result__actions">
-            {order.userId !== null && <Link to={`/orders/${encodeURIComponent(order.orderId)}`} state={{ fromMenu: menuHref }} className="order-result__view-btn">
-              Xem đơn hàng
+            {order.userId !== null && <Link to={order.paymentMethod === 'online' ? '/orders' : `/orders/${encodeURIComponent(order.orderId)}`} state={{ fromMenu: menuHref }} className="order-result__view-btn">
+              {order.paymentMethod === 'online' ? 'Xem lịch sử đơn hàng' : 'Xem đơn hàng'}
             </Link>}
             <Link to={menuHref} className="order-result__menu-btn">
               Tiếp tục mua hàng →
@@ -465,7 +444,9 @@ function CheckoutConfirmation({ orderId }: { orderId: string }) {
 function AccountCheckout() {
   const navigate = useNavigate()
   const { toast, notify, dismiss } = useActionToast()
-  const [mode, setMode] = useState<'pickup' | 'delivery'>('pickup')
+  const paymentDraft = useAppSelector(state => state.onlinePayment.draft)
+  const [mode, setMode] = useState<'pickup' | 'delivery'>(paymentDraft?.order.fulfillmentType ?? 'pickup')
+  const [online, setOnline] = useState(!!paymentDraft)
   const dispatch = useAppDispatch()
   const menuHref = useOutletContext<string>()
   const { lines, total, discount, grandTotal, voucherCode, voucherError, appliedVoucher, canCheckout } = useAppSelector(selectCartSummary)
@@ -484,7 +465,7 @@ function AccountCheckout() {
   const auth = useAppSelector(selectAuth)
   const saved = useAppSelector(state => state.cartPersistence.saved)
 
-  const [info, setInfo] = useState<CustomerInfo>(EMPTY_INFO)
+  const [info, setInfo] = useState<CustomerInfo>(paymentDraft?.info ?? EMPTY_INFO)
   const [touched, setTouched] = useState<Partial<Record<keyof CustomerInfo, boolean>>>({})
   const [invalidAttempts, setInvalidAttempts] = useState(0)
   const [submitting, setSubmitting] = useState(false)
@@ -492,7 +473,7 @@ function AccountCheckout() {
   const formRef = useRef<HTMLFormElement>(null)
   const hasConfirmed = useRef(false)
   const mounted = useRef(false)
-  const editedFields = useRef(new Set<keyof CustomerInfo>())
+  const editedFields = useRef(new Set<keyof CustomerInfo>(paymentDraft ? ['customerName', 'phone', 'address', 'note'] : []))
 
   useEffect(() => {
     mounted.current = true
@@ -539,11 +520,10 @@ function AccountCheckout() {
   }, [lines])
 
   const pickupProducts = useMemo(() => lines.flatMap(line => line.product ? [line.product] : []), [lines])
-  const schedule = usePickupSchedule(mode === 'pickup', orderItems, pickupProducts)
+  const schedule = usePickupSchedule(mode === 'pickup', orderItems, pickupProducts, paymentDraft?.order.pickupDate ? { date: paymentDraft.order.pickupDate, slotId: paymentDraft.order.pickupSlotId ?? '' } : undefined)
   const delivery = useDeliveryEstimate(mode === 'delivery')
   const submittingRef = useRef(false)
-  const formErrors = validateForm(info)
-  if (mode === 'pickup') delete formErrors.address
+  const formErrors = validateForm(info, mode)
 
   const base = {
     userId: currentUserId,
@@ -568,13 +548,21 @@ function AccountCheckout() {
   // Lần gửi trước có thể đã chiếm chỗ trên API dù client chưa nhận phản hồi.
   // Cho phép đối soát cùng mã; Service vẫn kiểm tra sức chứa nếu đơn chưa tồn tại.
   const pendingAttempt = findCheckoutAttempt(draft)
-  const fulfillmentReady = (mode === 'pickup' ? schedule.mealCount !== null && (schedule.valid || !!pendingAttempt) : delivery.ready || !!pendingAttempt)
+  const fulfillmentReady = (mode === 'pickup' ? schedule.mealCount !== null && (schedule.valid || (!online && !!pendingAttempt)) : delivery.ready || (!online && !!pendingAttempt))
 
   function visibleError(field: keyof CustomerInfo) {
     return invalidAttempts > 0 || touched[field] ? formErrors[field] : undefined
   }
 
+  function invalidateUnsentPayment() {
+    const pending = store.getState().onlinePayment.draft
+    if (pending && !pending.submittedAt && !pending.reviewRequired) {
+      dispatch(replaceOnlinePayment({ ...pending, reviewRequired: true }))
+    }
+  }
+
   function handleChange(field: keyof CustomerInfo, value: string) {
+    invalidateUnsentPayment()
     editedFields.current.add(field)
     setInfo((prev) => ({ ...prev, [field]: value }))
   }
@@ -626,6 +614,42 @@ function AccountCheckout() {
       }
     }
 
+    if (online) {
+      if (paymentDraft?.submittedAt && !paymentDraft.reviewRequired) {
+        navigate('/checkout/payment', { state: { fromMenu: menuHref } })
+        return
+      }
+      if (voucherError) { reportError(voucherError); return }
+      for (const line of lines) {
+        const ids = line.selectedOptionIds ?? []
+        const error = validateCartOptions(getCartOptionGroups(line.productId), ids)
+        if (error || !Number.isSafeInteger(line.quantity) || line.quantity <= 0 || new Set(ids).size !== ids.length) {
+          reportError(error || 'Số lượng hoặc tùy chọn món không hợp lệ.')
+          return
+        }
+      }
+      const currentState = store.getState()
+      const cartKey = getPaymentCartKey(currentState.cart)
+      const orderId = paymentDraft?.order.orderId ?? generateOrderId()
+      const snapshot: ConfirmedOrder = { ...draft, orderId, createdAt: new Date().toISOString(), paymentReference: orderId, paymentMethod: 'online',
+        items: buildPaymentItems(selectCartSummary(currentState)),
+        ...(mode === 'delivery' ? { estimatedDelivery: null } : {}) }
+      const unchanged = paymentDraft && !paymentDraft.reviewRequired && paymentDraft.cartKey === cartKey &&
+        getOrderRequestKey(paymentDraft.order) === getOrderRequestKey(snapshot)
+      const nextId = unchanged || !paymentDraft ? orderId : generateOrderId()
+      dispatch(replaceOnlinePayment({
+        order: { ...snapshot, orderId: nextId, paymentReference: nextId },
+        info: { ...info }, cartKey,
+      }))
+      navigate('/checkout/payment', { state: { fromMenu: menuHref } })
+      return
+    }
+    // Không bắt đầu một đơn offline khác nếu lần POST online cũ còn chưa được đối soát.
+    if (paymentDraft?.submittedAt && !paymentDraft.reviewRequired) {
+      reportError('Vui lòng đối soát lần thanh toán online trước khi tạo đơn mới.')
+      return
+    }
+    if (paymentDraft) dispatch(replaceOnlinePayment(null))
     const attempt = getCheckoutAttempt(draft)
 
     submittingRef.current = true
@@ -704,6 +728,7 @@ function AccountCheckout() {
           <h1 className="checkout-page__title">Thanh toán</h1>
           <p className="checkout-page__subtitle">Chọn hình thức nhận món và điền thông tin đặt hàng.</p>
           <CartEmptyState variant="checkout" menuHref={menuHref} />
+          {paymentDraft?.submittedAt && !paymentDraft.reviewRequired && <p><Link to="/checkout/payment" state={{ fromMenu: menuHref }}>Đối soát lượt thanh toán online chưa xác nhận</Link></p>}
           {!saved && <p className="empty-cart-storage-error" role="alert">Chưa lưu được giỏ hàng. Dữ liệu có thể mất khi tải lại.</p>}
         </div>
         <ActionToast message={toast} onClose={dismiss} />
@@ -768,13 +793,13 @@ function AccountCheckout() {
                 <fieldset className="checkout-fulfillment" disabled={submitting}>
                   <legend className="checkout-form-card__section-title">1. Hình thức nhận món</legend>
                   <div className="checkout-fulfillment__options">
-                    <label><input type="radio" name="fulfillment" checked={mode === 'pickup'} onChange={() => setMode('pickup')} /> <span className="checkout-method-icon" aria-hidden="true">▣</span><span><strong>Nhận tại quầy</strong><small>Click & Collect</small></span></label>
-                    <label><input type="radio" name="fulfillment" checked={mode === 'delivery'} onChange={() => setMode('delivery')} /> <span className="checkout-method-icon" aria-hidden="true">↗</span><span><strong>Giao tận nơi</strong><small>Delivery</small></span></label>
+                    <label><input type="radio" name="fulfillment" checked={mode === 'pickup'} onChange={() => { invalidateUnsentPayment(); setMode('pickup'); setOnline(false) }} /> <span className="checkout-method-icon" aria-hidden="true">▣</span><span><strong>Nhận tại quầy</strong><small>Click & Collect</small></span></label>
+                    <label><input type="radio" name="fulfillment" checked={mode === 'delivery'} onChange={() => { invalidateUnsentPayment(); setMode('delivery'); setOnline(false) }} /> <span className="checkout-method-icon" aria-hidden="true">↗</span><span><strong>Giao tận nơi</strong><small>Delivery</small></span></label>
                   </div>
                 </fieldset>
                 <h2 className="checkout-form-card__section-title">2. Thông tin người nhận</h2>
                 <div className="checkout-form-card__divider" />
-                {mode === 'pickup' ? <PickupForm {...{ info, visibleError, handleChange, handleBlur }} schedule={schedule} /> : <DeliveryForm {...{ info, visibleError, handleChange, handleBlur }} />}
+                {mode === 'pickup' ? <PickupForm {...{ info, visibleError, handleChange, handleBlur }} schedule={{ ...schedule, setDate: value => { invalidateUnsentPayment(); schedule.setDate(value) }, setSlotId: value => { invalidateUnsentPayment(); schedule.setSlotId(value) } }} /> : <DeliveryForm {...{ info, visibleError, handleChange, handleBlur }} />}
                 {mode === 'delivery' && <section className="checkout-delivery-estimate" aria-label="Thời gian giao hàng">
                   <strong>3. Thời gian giao hàng dự kiến</strong>
                   {delivery.loading ? <p role="status">Đang tải thời gian giao hàng…</p> : delivery.error ? <><p role="alert">{delivery.error}</p><button type="button" onClick={delivery.retry}>Thử lại</button></> : <p>{delivery.settings?.minMinutes == null ? 'Chưa có thời gian dự kiến' : delivery.settings.minMinutes + '–' + delivery.settings.maxMinutes + ' phút'}</p>}
@@ -785,18 +810,22 @@ function AccountCheckout() {
                 </h2>
                 <div className="checkout-form-card__divider" />
 
-                <div className="checkout-form-card__cod-card">
-                  <div className="checkout-form-card__cod-card-icon" aria-hidden="true">▣</div>
-                  <div>
-                    <span className="checkout-form-card__cod-card-label">
-                      {mode === 'pickup' ? 'Thanh toán tại quầy' : 'Thanh toán khi nhận hàng (COD)'}
-                    </span>
-                    <span className="checkout-form-card__cod-card-sublabel">
-                      Không thu tiền thật
-                    </span>
-                  </div>
-                </div>
-                <label className="checkout-online-disabled"><input type="radio" disabled /> Thanh toán online – Đang phát triển</label>
+                <label className="checkout-form-card__cod-card checkout-payment-option">
+                  <input type="radio" name="payment" checked={!online} onChange={() => { invalidateUnsentPayment(); setOnline(false) }} />
+                  <span className="checkout-form-card__cod-card-icon" aria-hidden="true">▣</span>
+                  <span>
+                    <span className="checkout-form-card__cod-card-label">{mode === 'pickup' ? 'Thanh toán tại quầy' : 'Thanh toán khi nhận hàng (COD)'}</span>
+                    <span className="checkout-form-card__cod-card-sublabel">Không thu tiền thật</span>
+                  </span>
+                </label>
+                <label className="checkout-form-card__cod-card checkout-payment-option">
+                  <input type="radio" name="payment" checked={online} onChange={() => setOnline(true)} />
+                  <span className="checkout-form-card__cod-card-icon" aria-hidden="true">▦</span>
+                  <span><strong>Thanh toán online</strong><small className="checkout-form-card__cod-card-sublabel">Quét mã QR · Mô phỏng</small></span>
+                </label>
+                {paymentDraft?.submittedAt && !paymentDraft.reviewRequired && <p role="status">
+                  Có lượt thanh toán chưa xác định kết quả. <Link to="/checkout/payment" state={{ fromMenu: menuHref }}>Đối soát thanh toán</Link> trước khi đặt đơn mới.
+                </p>}
                 </fieldset>
               </div>
             </form>
@@ -832,6 +861,7 @@ function AccountCheckout() {
             voucherError={voucherError}
             canCheckout={canCheckout && !!currentUser && currentUserId !== null && fulfillmentReady}
             submitting={submitting}
+            online={online}
             onIncrease={(id) => dispatch(increaseQuantity(id))}
             onDecrease={(id) => dispatch(decreaseQuantity(id))}
             onRemove={(id) => {
