@@ -3,9 +3,9 @@ import { getPickupSlots, getPickupRules, getPickupCapacity } from '@/api'
 import { calculateMealCount, isPickupDate, MAX_MEALS_PER_SLOT } from '@/features/pickup'
 import type { OrderItem, Product, PickupSlot, PickupCapacity } from '@/models'
 
-export function usePickupSchedule(enabled: boolean, items: readonly OrderItem[], products: readonly Product[]) {
-  const [date, updateDate] = useState(() => new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Ho_Chi_Minh', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date()))
-  const [slotId, setSlotId] = useState('')
+export function usePickupSchedule(enabled: boolean, items: readonly OrderItem[], products: readonly Product[], initial?: { date: string; slotId: string }) {
+  const [date, updateDate] = useState(() => initial?.date ?? new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Ho_Chi_Minh', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date()))
+  const [slotId, setSlotId] = useState(initial?.slotId ?? '')
   const [revision, setRevision] = useState(0)
   const count = useMemo(() => {
     try { return { value: calculateMealCount(items, products), error: '' } }

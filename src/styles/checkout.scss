@@ -763,7 +763,6 @@
 }
 .checkout-delivery-estimate { padding: 16px; margin: 16px 0; background: var(--site-tint); }
 .checkout-delivery-estimate p { margin: 8px 0 0; }
-.checkout-online-disabled { display: flex; align-items: center; gap: 10px; padding: 14px; margin-top: 10px; border: 1px solid var(--site-border); opacity: .65; cursor: not-allowed; }
 
 // Checkout Final V1.1 – scoped design refinements
 .checkout-page {
@@ -792,7 +791,6 @@
 .checkout-schedule__slot:has(input:checked):not(:has(input:disabled)) { background: #54745B; color: white; }
 .checkout-schedule__slot:has(input:disabled) { background: #F5F5F5; color: #818982; }
 .checkout-schedule__slot span { font-size: 11px; }
-.checkout-online-disabled { border-radius: 10px; background: #F5F5F5; }
 .checkout-summary__image { width: 58px; height: 58px; flex: 0 0 58px; object-fit: cover; border-radius: 8px; }
 .checkout-summary__item-info { flex: 1; min-width: 0; overflow-wrap: anywhere; }
 .checkout-summary__item-name, .checkout-summary__item-price, .checkout-summary__item-options p { margin: 0 0 4px; }
@@ -838,4 +836,13 @@
   .checkout-summary__voucher-row { flex-direction: column; }
   .checkout-summary__voucher-row input { width: 100%; }
   .checkout-schedule__slots { grid-template-columns: minmax(0, 1fr); }
+}
+
+.checkout-payment-option {
+  padding: 14px;
+  background: #fff;
+  cursor: pointer;
+  margin-top: 10px;
+  &:has(input:checked) { background: #eaf0e8; border-color: #b9c9bc; }
+  input { accent-color: #54745b; width: 18px; height: 18px; flex-shrink: 0; }
 }

@@ -3,7 +3,7 @@ import type { DemoSeedMetadata } from './demo'
 
 export type FulfillmentType = 'pickup' | 'delivery'
 /** counter là tên cũ, tiếp tục đọc/nhận để không làm hỏng module Pickup đã tích hợp. */
-export type PaymentMethod = 'cod' | 'pay_at_counter' | 'counter'
+export type PaymentMethod = 'cod' | 'pay_at_counter' | 'counter' | 'online'
 export type PaymentStatus = 'unpaid' | 'paid'
 
 export type OrderDraft = {
@@ -22,6 +22,9 @@ export interface OrderItem {
   unitPrice: number
   selectedOptions: SelectedOption[]
   lineTotal: number
+  /** Snapshot giá món trước giảm và mức giảm NEW trên mỗi phần (đơn mới online). */
+  basePrice?: number
+  newDiscountAmount?: number
 }
 
 /** Ba trạng thái duy nhất cho đơn hàng demo */
@@ -47,6 +50,8 @@ export interface Order {
   /** Tổng quantity của món FOOD; đồ uống không tính vào số phần ăn. */
   mealCount?: number
   paymentStatus?: PaymentStatus
+  paidAt?: string
+  paymentReference?: string
   /** Snapshot ETA mô phỏng từ cấu hình Delivery, không tính từ địa chỉ. */
   estimatedDelivery?: DeliveryEstimate | null
   status: OrderStatus
@@ -62,13 +67,13 @@ export interface PickupOrder extends Order {
   pickupDate: string
   pickupSlotId: string
   mealCount: number
-  paymentMethod: 'pay_at_counter' | 'counter'
+  paymentMethod: 'pay_at_counter' | 'counter' | 'online'
   paymentStatus: PaymentStatus
 }
 
 export interface DeliveryOrder extends Order {
   fulfillmentType: 'delivery'
-  paymentMethod: 'cod'
+  paymentMethod: 'cod' | 'online'
   paymentStatus: PaymentStatus
   estimatedDelivery: DeliveryEstimate | null
 }

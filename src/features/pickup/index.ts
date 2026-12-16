@@ -65,7 +65,7 @@ export function checkPickupCapacity(
 
 export function validatePickupOrder(order: Order, products: readonly Product[]): asserts order is PickupOrder {
   if (!isValidOrder(order) || getOrderFulfillmentType(order) !== 'pickup' || order.demoSeed ||
-      order.status !== 'placed' || order.paymentStatus !== 'unpaid') throw new PickupError('INVALID_ORDER', 'Đơn nhận tại quầy mới phải ở trạng thái đã đặt, chưa thanh toán và có đủ lịch nhận.')
+      order.status !== 'placed' || (order.paymentMethod === 'online' ? order.paymentStatus !== 'paid' : order.paymentStatus !== 'unpaid')) throw new PickupError('INVALID_ORDER', 'Đơn nhận tại quầy mới phải ở trạng thái đã đặt, đúng trạng thái thanh toán và có đủ lịch nhận.')
   const count = calculateMealCount(order.items, products)
   if (count > MAX_MEALS_PER_SLOT || order.mealCount !== count) throw new PickupError('INVALID_ORDER', 'Số phần ăn phải khớp món FOOD và không vượt quá 20.')
   const byId = new Map(products.map((product) => [product.id, product]))
