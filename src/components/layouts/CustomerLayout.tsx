@@ -1,4 +1,4 @@
-import { Outlet, useLocation, useMatch } from 'react-router'
+import { Outlet, ScrollRestoration, useLocation, useMatch } from 'react-router'
 import { useAppSelector } from '@/app/hooks'
 import SiteFooter from '@/components/SiteFooter'
 import SiteHeader from '@/components/SiteHeader'
@@ -30,6 +30,7 @@ function CustomerLayout({ loading = false }: { loading?: boolean }) {
 
   return (
     <div className={`site-shell${isProduct ? ' site-shell--product' : ''}${isAccountUI ? ' site-shell--account-ui' : ''}`}>
+      <ScrollRestoration />
       <a className="site-skip-link" href="#noi-dung-chinh">Bỏ qua đến nội dung chính</a>
       <SiteHeader menuHref={menuHref} cartQuantity={cartQuantity} navigation={navigation} user={user} authLoading={authLoading} />
       <main id="noi-dung-chinh" tabIndex={-1} aria-busy={loading || undefined} className={isHome ? 'page-content' : 'page-content page-content--inner'}>

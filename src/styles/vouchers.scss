@@ -1,0 +1,320 @@
+@use 'variables' as *;
+
+// ─── Layout ───────────────────────────────────────────────────────────────────
+
+.vouchers-page {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+// ─── Info banner ──────────────────────────────────────────────────────────────
+
+.vouchers-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid #c8dbc9;
+  border-radius: 10px;
+  background: #eaf3ea;
+  color: #39523f;
+
+  &__icon {
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    background: #d2ebd3;
+    color: $primary;
+  }
+
+  p {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.6;
+    color: #3d5940;
+
+    strong {
+      color: #2e4a32;
+    }
+  }
+}
+
+// ─── Filter tabs ──────────────────────────────────────────────────────────────
+
+.vouchers-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+
+  &__btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 38px;
+    padding: 0 14px;
+    border: 1px solid #d8ded7;
+    border-radius: 10px;
+    background: #fff;
+    color: #354e3c;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 150ms, border-color 150ms, color 150ms;
+
+    &:hover:not(.vouchers-filter__btn--active) {
+      background: #eaf0e8;
+      border-color: #b9c9bc;
+    }
+
+    &--active {
+      background: #54745b;
+      border-color: #54745b;
+      color: #fff;
+      font-weight: 600;
+
+      .vouchers-filter__count {
+        background: rgba(255 255 255 / 0.25);
+        color: #fff;
+      }
+    }
+  }
+
+  &__count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 4px;
+    border-radius: 9px;
+    background: #d2ebd3;
+    color: #2e6b35;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1;
+
+    &--used {
+      background: #f0e8e8;
+      color: #9b4444;
+    }
+  }
+}
+
+// ─── Voucher list ─────────────────────────────────────────────────────────────
+
+.vouchers-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+// ─── Voucher card ─────────────────────────────────────────────────────────────
+
+.voucher-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 20px;
+  border: 1px solid #c8dbc9;
+  border-radius: 12px;
+  background: #fff;
+  position: relative;
+  overflow: hidden;
+
+  // Viền trái màu xanh như voucher thật
+  &::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 4px;
+    background: $primary;
+    border-radius: 12px 0 0 12px;
+  }
+
+  // Phân cách giữa (hình dấu gạch)
+  &::after {
+    content: '';
+    position: absolute;
+    left: 56px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 1px;
+    height: 70%;
+    border-left: 1px dashed #c8dbc9;
+  }
+
+  &--used {
+    opacity: 0.6;
+    background: #f9f9f9;
+    border-color: $border;
+
+    &::before {
+      background: #aab8ab;
+    }
+  }
+
+  &__left {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-width: 0;
+    padding-left: 4px;
+  }
+
+  &__icon {
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    background: #eaf3ea;
+    color: $primary;
+  }
+
+  &__code {
+    display: block;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    color: #2e4a32;
+    font-family: ui-monospace, 'Cascadia Mono', Consolas, monospace;
+  }
+
+  &__desc {
+    margin: 4px 0 0;
+    font-size: 13px;
+    color: #526056;
+    line-height: 1.4;
+  }
+
+  &__right {
+    flex-shrink: 0;
+    text-align: right;
+  }
+
+  &__badge {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+
+    &--available {
+      background: #d2ebd3;
+      color: #2e6b35;
+    }
+
+    &--used {
+      background: #ece8e8;
+      color: #8a5050;
+    }
+  }
+
+  &__used-count {
+    margin: 6px 0 0;
+    font-size: 12px;
+    color: #8a5050;
+  }
+
+  &__granted {
+    margin: 6px 0 0;
+    font-size: 12px;
+    color: #868e84;
+  }
+
+  &__orders {
+    margin: 8px 0 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 4px;
+  }
+
+  &__order-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 12px;
+    font-weight: 500;
+    color: #54745b;
+    text-decoration: none;
+    padding: 2px 0;
+    border-bottom: 1px dashed #a0bca5;
+    transition: color 0.15s, border-color 0.15s;
+
+    &:hover {
+      color: #2e4a32;
+      border-bottom-color: #2e4a32;
+    }
+
+    svg {
+      flex-shrink: 0;
+    }
+  }
+}
+
+// ─── Empty state ──────────────────────────────────────────────────────────────
+
+.vouchers-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 48px 24px;
+  border: 1px dashed $border;
+  border-radius: 12px;
+  text-align: center;
+  color: #526056;
+
+  svg {
+    color: #aab8ab;
+  }
+
+  h3 {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 700;
+    color: #39523f;
+  }
+
+  p {
+    margin: 0;
+    max-width: 360px;
+    font-size: 13px;
+    line-height: 1.6;
+  }
+}
+
+// ─── Responsive ───────────────────────────────────────────────────────────────
+
+@media (max-width: 520px) {
+  .voucher-card {
+    flex-direction: column;
+    align-items: flex-start;
+
+    &__right {
+      text-align: left;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    &__granted {
+      margin-left: auto;
+    }
+  }
+}

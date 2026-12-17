@@ -16,6 +16,7 @@ import AccountProfilePage from '@/pages/AccountProfilePage'
 import OrdersPage from '@/pages/OrdersPage'
 import OrderDetailPage from '@/pages/OrderDetailPage'
 import FavoritesPage from '@/pages/FavoritesPage'
+import VouchersPage from '@/pages/VouchersPage'
 import RequireAuth from '@/components/layouts/RequireAuth'
 import { initializeAuthSession } from './authInitialization'
 import { selectIsAuthenticated } from '@/features/auth/authSlice'
@@ -62,6 +63,7 @@ const router = createBrowserRouter(
             <Route path="orders" element={<OrdersPage />} loader={accountCatalogLoader} />
             <Route path="orders/:orderId" element={<OrderDetailPage />} />
             <Route path="favorites" element={<FavoritesPage />} loader={accountCatalogLoader} />
+            <Route path="vouchers" element={<VouchersPage />} />
           </Route>
         </Route>
         <Route path="orders" element={<OrdersPage />} loader={accountCatalogLoader} />
