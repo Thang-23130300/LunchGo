@@ -5408,6 +5408,1750 @@
       "status": "placed",
       "createdAt": "2026-12-10T06:45:56.148Z",
       "id": "v12ut6nWaH0"
+    },
+    {
+      "userId": 2,
+      "customer": {
+        "customerName": "Michael Williams",
+        "phone": "+49 258-627-6644",
+        "address": "",
+        "note": ""
+      },
+      "items": [
+        {
+          "itemId": "htwF3fpCj8LoQlfNzV3kk",
+          "productId": "FOOD006",
+          "productName": "Bún bò Huế",
+          "quantity": 1,
+          "unitPrice": 55000,
+          "selectedOptions": [],
+          "lineTotal": 55000
+        },
+        {
+          "itemId": "luiHokKlxSqXJ-m9XYVPa",
+          "productId": "FOOD010",
+          "productName": "Bánh mì thịt nguội",
+          "quantity": 1,
+          "unitPrice": 30000,
+          "selectedOptions": [],
+          "lineTotal": 30000
+        },
+        {
+          "itemId": "RoWJ1o9geKnM4GxLcLH7g",
+          "productId": "FOOD054",
+          "productName": "Salad cơm gạo lứt",
+          "quantity": 1,
+          "unitPrice": 87200,
+          "selectedOptions": [
+            {
+              "id": "OPT-FOOD054-02",
+              "name": "Thêm đậu hũ",
+              "additionalPrice": 8000
+            }
+          ],
+          "lineTotal": 87200
+        }
+      ],
+      "subtotal": 172200,
+      "discount": 0,
+      "voucherCode": null,
+      "total": 172200,
+      "paymentStatus": "unpaid",
+      "status": "cancelled",
+      "fulfillmentType": "pickup",
+      "paymentMethod": "pay_at_counter",
+      "pickupDate": "2026-12-18",
+      "pickupSlotId": "PICKUP002",
+      "mealCount": 3,
+      "orderId": "ORD-a80385db-fd1f-4351-927b-435e846bcffa",
+      "createdAt": "2026-12-17T07:13:24.482Z",
+      "id": "ZaMBN0c91ac",
+      "cancelledAt": "2026-12-17T07:14:40.104Z"
+    },
+    {
+      "userId": 2,
+      "customer": {
+        "customerName": "Michael Williams",
+        "phone": "+49 258-627-6644",
+        "address": "385 Fifth Street, Houston, Alabama, 38807, United States",
+        "note": ""
+      },
+      "items": [
+        {
+          "itemId": "HphoQmEndj3IQd3XcKNqs",
+          "productId": "FOOD050",
+          "productName": "Salad ức gà",
+          "quantity": 1,
+          "unitPrice": 119000,
+          "lineTotal": 119000,
+          "basePrice": 99000,
+          "newDiscountAmount": 0,
+          "selectedOptions": [
+            {
+              "id": "OPT-FOOD050-01",
+              "name": "Thêm gà xé",
+              "additionalPrice": 15000
+            },
+            {
+              "id": "OPT-FOOD050-02",
+              "name": "Thêm bắp",
+              "additionalPrice": 5000
+            }
+          ]
+        }
+      ],
+      "subtotal": 119000,
+      "discount": 0,
+      "voucherCode": null,
+      "total": 119000,
+      "paymentStatus": "paid",
+      "status": "completed",
+      "fulfillmentType": "delivery",
+      "paymentMethod": "online",
+      "orderId": "ORD-50bfc7e0-58ed-4db9-b10d-a8e47fef7240",
+      "createdAt": "2026-12-17T07:17:06.020Z",
+      "paymentReference": "ORD-50bfc7e0-58ed-4db9-b10d-a8e47fef7240",
+      "estimatedDelivery": {
+        "earliestAt": "2026-12-17T07:47:06.020Z",
+        "latestAt": "2026-12-17T08:02:06.020Z"
+      },
+      "paidAt": "2026-12-17T07:17:06.020Z",
+      "id": "9ejjeaCabsw",
+      "completedAt": "2026-12-17T07:17:20.606Z"
+    },
+    {
+      "id": "T57OCoPmfeg",
+      "orderId": "ORD-LG-20261206-4-C1",
+      "userId": 4,
+      "customer": {
+        "customerName": "James Davis",
+        "phone": "+49 614-958-9364",
+        "address": "Tầng 5, tòa nhà văn phòng, 123 Nguyễn Huệ, TP. Hồ Chí Minh",
+        "note": ""
+      },
+      "items": [
+        {
+          "itemId": "ORD-LG-20261206-4-C1-L1",
+          "productId": "FOOD001",
+          "productName": "Cơm tấm sườn bì chả",
+          "quantity": 1,
+          "unitPrice": 59000,
+          "selectedOptions": [],
+          "lineTotal": 59000
+        }
+      ],
+      "subtotal": 59000,
+      "discount": 0,
+      "voucherCode": null,
+      "total": 59000,
+      "paymentMethod": "cod",
+      "paymentStatus": "unpaid",
+      "fulfillmentType": "delivery",
+      "estimatedDelivery": {
+        "earliestAt": "2026-12-06T04:05:00.000Z",
+        "latestAt": "2026-12-06T04:20:00.000Z"
+      },
+      "status": "cancelled",
+      "createdAt": "2026-12-06T03:35:00.000Z",
+      "cancelledAt": "2026-12-06T03:42:00.000Z"
+    },
+    {
+      "id": "UhsHcHxV9q0",
+      "orderId": "ORD-LG-20261209-4-C2",
+      "userId": 4,
+      "customer": {
+        "customerName": "James Davis",
+        "phone": "+49 614-958-9364",
+        "address": "Tầng 5, tòa nhà văn phòng, 123 Nguyễn Huệ, TP. Hồ Chí Minh",
+        "note": ""
+      },
+      "items": [
+        {
+          "itemId": "ORD-LG-20261209-4-C2-L1",
+          "productId": "FOOD006",
+          "productName": "Bún bò Huế",
+          "quantity": 1,
+          "unitPrice": 55000,
+          "selectedOptions": [],
+          "lineTotal": 55000
+        }
+      ],
+      "subtotal": 55000,
+      "discount": 0,
+      "voucherCode": null,
+      "total": 55000,
+      "paymentMethod": "cod",
+      "paymentStatus": "unpaid",
+      "fulfillmentType": "delivery",
+      "estimatedDelivery": {
+        "earliestAt": "2026-12-09T04:05:00.000Z",
+        "latestAt": "2026-12-09T04:20:00.000Z"
+      },
+      "status": "cancelled",
+      "createdAt": "2026-12-09T03:35:00.000Z",
+      "cancelledAt": "2026-12-09T03:42:00.000Z"
+    },
+    {
+      "id": "qQeiM8Gg2cY",
+      "orderId": "ORD-LG-20261212-4-C3",
+      "userId": 4,
+      "customer": {
+        "customerName": "James Davis",
+        "phone": "+49 614-958-9364",
+        "address": "Tầng 5, tòa nhà văn phòng, 123 Nguyễn Huệ, TP. Hồ Chí Minh",
+        "note": ""
+      },
+      "items": [
+        {
+          "itemId": "ORD-LG-20261212-4-C3-L1",
+          "productId": "FOOD010",
+          "productName": "Bánh mì thịt nguội",
+          "quantity": 1,
+          "unitPrice": 30000,
+          "selectedOptions": [],
+          "lineTotal": 30000
+        }
+      ],
+      "subtotal": 30000,
+      "discount": 0,
+      "voucherCode": null,
+      "total": 30000,
+      "paymentMethod": "cod",
+      "paymentStatus": "unpaid",
+      "fulfillmentType": "delivery",
+      "estimatedDelivery": {
+        "earliestAt": "2026-12-12T04:05:00.000Z",
+        "latestAt": "2026-12-12T04:20:00.000Z"
+      },
+      "status": "cancelled",
+      "createdAt": "2026-12-12T03:35:00.000Z",
+      "cancelledAt": "2026-12-12T03:42:00.000Z"
+    },
+    {
+      "id": "xeRVsDbzBlI",
+      "orderId": "ORD-LG-20261215-4-C4",
+      "userId": 4,
+      "customer": {
+        "customerName": "James Davis",
+        "phone": "+49 614-958-9364",
+        "address": "Tầng 5, tòa nhà văn phòng, 123 Nguyễn Huệ, TP. Hồ Chí Minh",
+        "note": ""
+      },
+      "items": [
+        {
+          "itemId": "ORD-LG-20261215-4-C4-L1",
+          "productId": "FOOD003",
+          "productName": "Cơm chiên Dương Châu",
+          "quantity": 1,
+          "unitPrice": 59000,
+          "selectedOptions": [],
+          "lineTotal": 59000
+        }
+      ],
+      "subtotal": 59000,
+      "discount": 0,
+      "voucherCode": null,
+      "total": 59000,
+      "paymentMethod": "cod",
+      "paymentStatus": "unpaid",
+      "fulfillmentType": "delivery",
+      "estimatedDelivery": {
+        "earliestAt": "2026-12-15T04:05:00.000Z",
+        "latestAt": "2026-12-15T04:20:00.000Z"
+      },
+      "status": "cancelled",
+      "createdAt": "2026-12-15T03:35:00.000Z",
+      "cancelledAt": "2026-12-15T03:42:00.000Z"
+    },
+    {
+      "id": "R8vvOIUBaMI",
+      "orderId": "ORD-LG-20261207-5-C1",
+      "userId": 5,
+      "customer": {
+        "customerName": "Emma Miller",
+        "phone": "+91 759-776-1614",
+        "address": "Tầng 5, tòa nhà văn phòng, 123 Nguyễn Huệ, TP. Hồ Chí Minh",
+        "note": ""
+      },
+      "items": [
+        {
+          "itemId": "ORD-LG-20261207-5-C1-L1",
+          "productId": "FOOD002",
+          "productName": "Cơm gà xối mỡ",
+          "quantity": 1,
+          "unitPrice": 55000,
+          "selectedOptions": [],
+          "lineTotal": 55000
+        }
+      ],
+      "subtotal": 55000,
+      "discount": 0,
+      "voucherCode": null,
+      "total": 55000,
+      "paymentMethod": "cod",
+      "paymentStatus": "unpaid",
+      "fulfillmentType": "delivery",
+      "estimatedDelivery": {
+        "earliestAt": "2026-12-07T04:05:00.000Z",
+        "latestAt": "2026-12-07T04:20:00.000Z"
+      },
+      "status": "cancelled",
+      "createdAt": "2026-12-07T03:35:00.000Z",
+      "cancelledAt": "2026-12-07T03:42:00.000Z"
+    },
+    {
+      "id": "aJbBpbX0P-U",
+      "orderId": "ORD-LG-20261211-5-C2",
+      "userId": 5,
+      "customer": {
+        "customerName": "Emma Miller",
+        "phone": "+91 759-776-1614",
+        "address": "Tầng 5, tòa nhà văn phòng, 123 Nguyễn Huệ, TP. Hồ Chí Minh",
+        "note": ""
+      },
+      "items": [
+        {
+          "itemId": "ORD-LG-20261211-5-C2-L1",
+          "productId": "FOOD004",
+          "productName": "Cơm bò xào rau củ",
+          "quantity": 1,
+          "unitPrice": 55000,
+          "selectedOptions": [],
+          "lineTotal": 55000
+        }
+      ],
+      "subtotal": 55000,
+      "discount": 0,
+      "voucherCode": null,
+      "total": 55000,
+      "paymentMethod": "cod",
+      "paymentStatus": "unpaid",
+      "fulfillmentType": "delivery",
+      "estimatedDelivery": {
+        "earliestAt": "2026-12-11T04:05:00.000Z",
+        "latestAt": "2026-12-11T04:20:00.000Z"
+      },
+      "status": "cancelled",
+      "createdAt": "2026-12-11T03:35:00.000Z",
+      "cancelledAt": "2026-12-11T03:42:00.000Z"
+    },
+    {
+      "id": "jJ-ORS073tU",
+      "orderId": "ORD-LG-20261214-5-C3",
+      "userId": 5,
+      "customer": {
+        "customerName": "Emma Miller",
+        "phone": "+91 759-776-1614",
+        "address": "Tầng 5, tòa nhà văn phòng, 123 Nguyễn Huệ, TP. Hồ Chí Minh",
+        "note": ""
+      },
+      "items": [
+        {
+          "itemId": "ORD-LG-20261214-5-C3-L1",
+          "productId": "FOOD006",
+          "productName": "Bún bò Huế",
+          "quantity": 1,
+          "unitPrice": 55000,
+          "selectedOptions": [],
+          "lineTotal": 55000
+        }
+      ],
+      "subtotal": 55000,
+      "discount": 0,
+      "voucherCode": null,
+      "total": 55000,
+      "paymentMethod": "cod",
+      "paymentStatus": "unpaid",
+      "fulfillmentType": "delivery",
+      "estimatedDelivery": {
+        "earliestAt": "2026-12-14T04:05:00.000Z",
+        "latestAt": "2026-12-14T04:20:00.000Z"
+      },
+      "status": "cancelled",
+      "createdAt": "2026-12-14T03:35:00.000Z",
+      "cancelledAt": "2026-12-14T03:42:00.000Z"
+    },
+    {
+      "id": "sGo2hj0cwVk",
+      "orderId": "ORD-LG-20261216-5-WAIT1",
+      "userId": 5,
+      "customer": {
+        "customerName": "Emma Miller",
+        "phone": "+91 759-776-1614",
+        "address": "Tầng 5, tòa nhà văn phòng, 123 Nguyễn Huệ, TP. Hồ Chí Minh",
+        "note": ""
+      },
+      "items": [
+        {
+          "itemId": "ORD-LG-20261216-5-WAIT1-L1",
+          "productId": "FOOD001",
+          "productName": "Cơm tấm sườn bì chả",
+          "quantity": 1,
+          "unitPrice": 59000,
+          "selectedOptions": [],
+          "lineTotal": 59000
+        }
+      ],
+      "subtotal": 59000,
+      "discount": 0,
+      "voucherCode": null,
+      "total": 59000,
+      "paymentMethod": "cod",
+      "paymentStatus": "unpaid",
+      "fulfillmentType": "delivery",
+      "estimatedDelivery": {
+        "earliestAt": "2026-12-16T04:05:00.000Z",
+        "latestAt": "2026-12-16T04:20:00.000Z"
+      },
+      "status": "placed",
+      "createdAt": "2026-12-16T03:35:00.000Z"
+    },
+    {
+      "id": "Ra15nxrGROM",
+      "orderId": "ORD-LG-20261217-5-WAIT2",
+      "userId": 5,
+      "customer": {
+        "customerName": "Emma Miller",
+        "phone": "+91 759-776-1614",
+        "address": "Tầng 5, tòa nhà văn phòng, 123 Nguyễn Huệ, TP. Hồ Chí Minh",
+        "note": ""
+      },
+      "items": [
+        {
+          "itemId": "ORD-LG-20261217-5-WAIT2-L1",
+          "productId": "FOOD002",
+          "productName": "Cơm gà xối mỡ",
+          "quantity": 1,
+          "unitPrice": 55000,
+          "selectedOptions": [],
+          "lineTotal": 55000
+        }
+      ],
+      "subtotal": 55000,
+      "discount": 0,
+      "voucherCode": null,
+      "total": 55000,
+      "paymentMethod": "cod",
+      "paymentStatus": "unpaid",
+      "fulfillmentType": "delivery",
+      "estimatedDelivery": {
+        "earliestAt": "2026-12-17T04:05:00.000Z",
+        "latestAt": "2026-12-17T04:20:00.000Z"
+      },
+      "status": "placed",
+      "createdAt": "2026-12-17T03:35:00.000Z"
+    },
+    {
+      "id": "F0nLHWXFizg",
+      "orderId": "ORD-LG-20261101-6-H01",
+      "userId": 6,
+      "customer": {
+        "customerName": "Olivia Wilson",
+        "phone": "+91 607-295-6448",
+        "address": "Tầng 5, tòa nhà văn phòng, 123 Nguyễn Huệ, TP. Hồ Chí Minh",
+        "note": ""
+      },
+      "items": [
+        {
+          "itemId": "ORD-LG-20261101-6-H01-L1",
+          "productId": "FOOD001",
+          "productName": "Cơm tấm sườn bì chả",
+          "quantity": 1,
+          "unitPrice": 59000,
+          "selectedOptions": [],
+          "lineTotal": 59000
+        }
+      ],
+      "subtotal": 59000,
+      "discount": 0,
+      "voucherCode": null,
+      "total": 59000,
+      "paymentMethod": "cod",
+      "paymentStatus": "paid",
+      "fulfillmentType": "delivery",
+      "estimatedDelivery": {
+        "earliestAt": "2026-11-01T04:05:00.000Z",
+        "latestAt": "2026-11-01T04:20:00.000Z"
+      },
+      "status": "completed",
+      "createdAt": "2026-11-01T03:35:00.000Z",
+      "completedAt": "2026-11-01T04:20:00.000Z"
+    },
+    {
+      "id": "-Jp1TlRp21M",
+      "orderId": "ORD-LG-20261102-6-H02",
+      "userId": 6,
+      "customer": {
+        "customerName": "Olivia Wilson",
+        "phone": "+91 607-295-6448",
+        "address": "Tầng 5, tòa nhà văn phòng, 123 Nguyễn Huệ, TP. Hồ Chí Minh",
+        "note": ""
+      },
+      "items": [
+        {
+          "itemId": "ORD-LG-20261102-6-H02-L1",
+          "productId": "FOOD002",
+          "productName": "Cơm gà xối mỡ",
+          "quantity": 1,
+          "unitPrice": 55000,
+          "selectedOptions": [],
+          "lineTotal": 55000
+        }
+      ],
+      "subtotal": 55000,
+      "discount": 0,
+      "voucherCode": null,
+      "total": 55000,
+      "paymentMethod": "cod",
+      "paymentStatus": "paid",
+      "fulfillmentType": "delivery",
+      "estimatedDelivery": {
+        "earliestAt": "2026-11-02T04:05:00.000Z",
+        "latestAt": "2026-11-02T04:20:00.000Z"
+      },
+      "status": "completed",
+      "createdAt": "2026-11-02T03:35:00.000Z",
+      "completedAt": "2026-11-02T04:20:00.000Z"
+    },
+    {
+      "id": "zvB0c1OBk2A",
+      "orderId": "ORD-LG-20261103-6-H03",
+      "userId": 6,
+      "customer": {
+        "customerName": "Olivia Wilson",
+        "phone": "+91 607-295-6448",
+        "address": "Tầng 5, tòa nhà văn phòng, 123 Nguyễn Huệ, TP. Hồ Chí Minh",
+        "note": ""
+      },
+      "items": [
+        {
+          "itemId": "ORD-LG-20261103-6-H03-L1",
+          "productId": "FOOD003",
+          "productName": "Cơm chiên Dương Châu",
+          "quantity": 1,
+          "unitPrice": 59000,
+          "selectedOptions": [],
+          "lineTotal": 59000
+        },
+        {
+          "itemId": "ORD-LG-20261103-6-H03-L2",
+          "productId": "DRINK001",
+          "productName": "Trà tắc",
+          "quantity": 1,
+          "unitPrice": 18000,
+          "selectedOptions": [],
+          "lineTotal": 18000
+        }
+      ],
+      "subtotal": 77000,
+      "discount": 0,
+      "voucherCode": null,
+      "total": 77000,
+      "paymentMethod": "cod",
+      "paymentStatus": "paid",
+      "fulfillmentType": "delivery",
+      "estimatedDelivery": {
+        "earliestAt": "2026-11-03T04:05:00.000Z",
+        "latestAt": "2026-11-03T04:20:00.000Z"
+      },
+      "status": "completed",
+      "createdAt": "2026-11-03T03:35:00.000Z",
+      "completedAt": "2026-11-03T04:20:00.000Z"
+    },
+    {
+      "id": "8cAc9FuoX4I",
+      "orderId": "ORD-LG-20261104-6-H04",
+      "userId": 6,
+      "customer": {
+        "customerName": "Olivia Wilson",
+        "phone": "+91 607-295-6448",
+        "address": "Tầng 5, tòa nhà văn phòng, 123 Nguyễn Huệ, TP. Hồ Chí Minh",
+        "note": ""
+      },
+      "items": [
+        {
+          "itemId": "ORD-LG-20261104-6-H04-L1",
+          "productId": "FOOD004",
+          "productName": "Cơm bò xào rau củ",
+          "quantity": 1,
+          "unitPrice": 55000,
+          "selectedOptions": [],
+          "lineTotal": 55000
+        }
+      ],
+      "subtotal": 55000,
+      "discount": 0,
+      "voucherCode": null,
+      "total": 55000,
+      "paymentMethod": "cod",
+      "paymentStatus": "paid",
+      "fulfillmentType": "delivery",
+      "estimatedDelivery": {
+        "earliestAt": "2026-11-04T04:05:00.000Z",
+        "latestAt": "2026-11-04T04:20:00.000Z"
+      },
+      "status": "completed",
+      "createdAt": "2026-11-04T03:35:00.000Z",
+      "completedAt": "2026-11-04T04:20:00.000Z"
+    },
+    {
+      "id": "gTnKD7qz_kI",
+      "orderId": "ORD-LG-20261105-6-H05",
+      "userId": 6,
+      "customer": {
+        "customerName": "Olivia Wilson",
+        "phone": "+91 607-295-6448",
+        "address": "Tầng 5, tòa nhà văn phòng, 123 Nguyễn Huệ, TP. Hồ Chí Minh",
+        "note": ""
+      },
+      "items": [
+        {
+          "itemId": "ORD-LG-20261105-6-H05-L1",
+          "productId": "FOOD006",
+          "productName": "Bún bò Huế",
+          "quantity": 1,
+          "unitPrice": 55000,
+          "selectedOptions": [],
+          "lineTotal": 55000
+        }
+      ],
+      "subtotal": 55000,
+      "discount": 0,
+      "voucherCode": null,
+      "total": 55000,
+      "paymentMethod": "cod",
+      "paymentStatus": "paid",
+      "fulfillmentType": "delivery",
+      "estimatedDelivery": {
+        "earliestAt": "2026-11-05T04:05:00.000Z",
+        "latestAt": "2026-11-05T04:20:00.000Z"
+      },
+      "status": "completed",
+      "createdAt": "2026-11-05T03:35:00.000Z",
+      "completedAt": "2026-11-05T04:20:00.000Z"
+    },
+    {
+      "id": "wyVEpPL5jtE",
+      "orderId": "ORD-LG-20261106-6-H06",
+      "userId": 6,
+      "customer": {
+        "customerName": "Olivia Wilson",
+        "phone": "+91 607-295-6448",
+        "address": "Tầng 5, tòa nhà văn phòng, 123 Nguyễn Huệ, TP. Hồ Chí Minh",
+        "note": ""
+      },
+      "items": [
+        {
+          "itemId": "ORD-LG-20261106-6-H06-L1",
+          "productId": "FOOD010",
+          "productName": "Bánh mì thịt nguội",
+          "quantity": 1,
+          "unitPrice": 30000,
+          "selectedOptions": [],
+          "lineTotal": 30000
+        },
+        {
+          "itemId": "ORD-LG-20261106-6-H06-L2",
+          "productId": "DRINK001",
+          "productName": "Trà tắc",
+          "quantity": 1,
+          "unitPrice": 18000,
+          "selectedOptions": [],
+          "lineTotal": 18000
+        }
+      ],
+      "subtotal": 48000,
+      "discount": 0,
+      "voucherCode": null,
+      "total": 48000,
+      "paymentMethod": "cod",
+      "paymentStatus": "paid",
+      "fulfillmentType": "delivery",
+      "estimatedDelivery": {
+        "earliestAt": "2026-11-06T04:05:00.000Z",
+        "latestAt": "2026-11-06T04:20:00.000Z"
+      },
+      "status": "completed",
+      "createdAt": "2026-11-06T03:35:00.000Z",
+      "completedAt": "2026-11-06T04:20:00.000Z"
+    },
+    {
+      "id": "XTAa_hsuJKo",
+      "orderId": "ORD-LG-20261107-6-H07",
+      "userId": 6,
+      "customer": {
+        "customerName": "Olivia Wilson",
+        "phone": "+91 607-295-6448",
+        "address": "Tầng 5, tòa nhà văn phòng, 123 Nguyễn Huệ, TP. Hồ Chí Minh",
+        "note": ""
+      },
+      "items": [
+        {
+          "itemId": "ORD-LG-20261107-6-H07-L1",
+          "productId": "FOOD001",
+          "productName": "Cơm tấm sườn bì chả",
+          "quantity": 1,
+          "unitPrice": 59000,
+          "selectedOptions": [],
+          "lineTotal": 59000
+        }
+      ],
+      "subtotal": 59000,
+      "discount": 0,
+      "voucherCode": null,
+      "total": 59000,
+      "paymentMethod": "cod",
+      "paymentStatus": "paid",
+      "fulfillmentType": "delivery",
+      "estimatedDelivery": {
+        "earliestAt": "2026-11-07T04:05:00.000Z",
+        "latestAt": "2026-11-07T04:20:00.000Z"
+      },
+      "status": "completed",
+      "createdAt": "2026-11-07T03:35:00.000Z",
+      "completedAt": "2026-11-07T04:20:00.000Z"
+    },
+    {
+      "id": "Zq-52b0U_Jo",
+      "orderId": "ORD-LG-20261109-6-H09",
+      "userId": 6,
+      "customer": {
+        "customerName": "Olivia Wilson",
+        "phone": "+91 607-295-6448",
+        "address": "Tầng 5, tòa nhà văn phòng, 123 Nguyễn Huệ, TP. Hồ Chí Minh",
+        "note": ""
+      },
+      "items": [
+        {
+          "itemId": "ORD-LG-20261109-6-H09-L1",
+          "productId": "FOOD003",
+          "productName": "Cơm chiên Dương Châu",
+          "quantity": 1,
+          "unitPrice": 59000,
+          "selectedOptions": [],
+          "lineTotal": 59000
+        },
+        {
+          "itemId": "ORD-LG-20261109-6-H09-L2",
+          "productId": "DRINK001",
+          "productName": "Trà tắc",
+          "quantity": 1,
+          "unitPrice": 18000,
+          "selectedOptions": [],
+          "lineTotal": 18000
+        }
+      ],
+      "subtotal": 77000,
+      "discount": 0,
+      "voucherCode": null,
+      "total": 77000,
+      "paymentMethod": "cod",
+      "paymentStatus": "paid",
+      "fulfillmentType": "delivery",
+      "estimatedDelivery": {
+        "earliestAt": "2026-11-09T04:05:00.000Z",
+        "latestAt": "2026-11-09T04:20:00.000Z"
+      },
+      "status": "completed",
+      "createdAt": "2026-11-09T03:35:00.000Z",
+      "completedAt": "2026-11-09T04:20:00.000Z"
+    },
+    {
+      "id": "TWUB3XlUGBo",
+      "orderId": "ORD-LG-20261110-6-H10",
+      "userId": 6,
+      "customer": {
+        "customerName": "Olivia Wilson",
+        "phone": "+91 607-295-6448",
+        "address": "Tầng 5, tòa nhà văn phòng, 123 Nguyễn Huệ, TP. Hồ Chí Minh",
+        "note": ""
+      },
+      "items": [
+        {
+          "itemId": "ORD-LG-20261110-6-H10-L1",
+          "productId": "FOOD004",
+          "productName": "Cơm bò xào rau củ",
+          "quantity": 1,
+          "unitPrice": 55000,
+          "selectedOptions": [],
+          "lineTotal": 55000
+        }
+      ],
+      "subtotal": 55000,
+      "discount": 0,
+      "voucherCode": null,
+      "total": 55000,
+      "paymentMethod": "cod",
+      "paymentStatus": "paid",
+      "fulfillmentType": "delivery",
+      "estimatedDelivery": {
+        "earliestAt": "2026-11-10T04:05:00.000Z",
+        "latestAt": "2026-11-10T04:20:00.000Z"
+      },
+      "status": "completed",
+      "createdAt": "2026-11-10T03:35:00.000Z",
+      "completedAt": "2026-11-10T04:20:00.000Z"
+    },
+    {
+      "id": "dItkkYNjzI0",
+      "orderId": "ORD-LG-20261111-6-H11",
+      "userId": 6,
+      "customer": {
+        "customerName": "Olivia Wilson",
+        "phone": "+91 607-295-6448",
+        "address": "Tầng 5, tòa nhà văn phòng, 123 Nguyễn Huệ, TP. Hồ Chí Minh",
+        "note": ""
+      },
+      "items": [
+        {
+          "itemId": "ORD-LG-20261111-6-H11-L1",
+          "productId": "FOOD006",
+          "productName": "Bún bò Huế",
+          "quantity": 1,
+          "unitPrice": 55000,
+          "selectedOptions": [],
+          "lineTotal": 55000
+        }
+      ],
+      "subtotal": 55000,
+      "discount": 0,
+      "voucherCode": null,
+      "total": 55000,
+      "paymentMethod": "cod",
+      "paymentStatus": "paid",
+      "fulfillmentType": "delivery",
+      "estimatedDelivery": {
+        "earliestAt": "2026-11-11T04:05:00.000Z",
+        "latestAt": "2026-11-11T04:20:00.000Z"
+      },
+      "status": "completed",
+      "createdAt": "2026-11-11T03:35:00.000Z",
+      "completedAt": "2026-11-11T04:20:00.000Z"
+    },
+    {
+      "id": "nqypS8l3cpE",
+      "orderId": "ORD-LG-20261112-6-H12",
+      "userId": 6,
+      "customer": {
+        "customerName": "Olivia Wilson",
+        "phone": "+91 607-295-6448",
+        "address": "Tầng 5, tòa nhà văn phòng, 123 Nguyễn Huệ, TP. Hồ Chí Minh",
+        "note": ""
+      },
+      "items": [
+        {
+          "itemId": "ORD-LG-20261112-6-H12-L1",
+          "productId": "FOOD010",
+          "productName": "Bánh mì thịt nguội",
+          "quantity": 1,
+          "unitPrice": 30000,
+          "selectedOptions": [],
+          "lineTotal": 30000
+        },
+        {
+          "itemId": "ORD-LG-20261112-6-H12-L2",
+          "productId": "DRINK001",
+          "productName": "Trà tắc",
+          "quantity": 1,
+          "unitPrice": 18000,
+          "selectedOptions": [],
+          "lineTotal": 18000
+        }
+      ],
+      "subtotal": 48000,
+      "discount": 0,
+      "voucherCode": null,
+      "total": 48000,
+      "paymentMethod": "cod",
+      "paymentStatus": "paid",
+      "fulfillmentType": "delivery",
+      "estimatedDelivery": {
+        "earliestAt": "2026-11-12T04:05:00.000Z",
+        "latestAt": "2026-11-12T04:20:00.000Z"
+      },
+      "status": "completed",
+      "createdAt": "2026-11-12T03:35:00.000Z",
+      "completedAt": "2026-11-12T04:20:00.000Z"
+    },
+    {
+      "id": "M9nbWeG_zbA",
+      "orderId": "ORD-LG-20261113-6-H13",
+      "userId": 6,
+      "customer": {
+        "customerName": "Olivia Wilson",
+        "phone": "+91 607-295-6448",
+        "address": "Tầng 5, tòa nhà văn phòng, 123 Nguyễn Huệ, TP. Hồ Chí Minh",
+        "note": ""
+      },
+      "items": [
+        {
+          "itemId": "ORD-LG-20261113-6-H13-L1",
+          "productId": "FOOD001",
+          "productName": "Cơm tấm sườn bì chả",
+          "quantity": 1,
+          "unitPrice": 59000,
+          "selectedOptions": [],
+          "lineTotal": 59000
+        }
+      ],
+      "subtotal": 59000,
+      "discount": 0,
+      "voucherCode": null,
+      "total": 59000,
+      "paymentMethod": "cod",
+      "paymentStatus": "paid",
+      "fulfillmentType": "delivery",
+      "estimatedDelivery": {
+        "earliestAt": "2026-11-13T04:05:00.000Z",
+        "latestAt": "2026-11-13T04:20:00.000Z"
+      },
+      "status": "completed",
+      "createdAt": "2026-11-13T03:35:00.000Z",
+      "completedAt": "2026-11-13T04:20:00.000Z"
+    },
+    {
+      "id": "u4gsoioUoXo",
+      "orderId": "ORD-LG-20261114-6-H14",
+      "userId": 6,
+      "customer": {
+        "customerName": "Olivia Wilson",
+        "phone": "+91 607-295-6448",
+        "address": "Tầng 5, tòa nhà văn phòng, 123 Nguyễn Huệ, TP. Hồ Chí Minh",
+        "note": ""
+      },
+      "items": [
+        {
+          "itemId": "ORD-LG-20261114-6-H14-L1",
+          "productId": "FOOD002",
+          "productName": "Cơm gà xối mỡ",
+          "quantity": 1,
+          "unitPrice": 55000,
+          "selectedOptions": [],
+          "lineTotal": 55000
+        }
+      ],
+      "subtotal": 55000,
+      "discount": 0,
+      "voucherCode": null,
+      "total": 55000,
+      "paymentMethod": "cod",
+      "paymentStatus": "paid",
+      "fulfillmentType": "delivery",
+      "estimatedDelivery": {
+        "earliestAt": "2026-11-14T04:05:00.000Z",
+        "latestAt": "2026-11-14T04:20:00.000Z"
+      },
+      "status": "completed",
+      "createdAt": "2026-11-14T03:35:00.000Z",
+      "completedAt": "2026-11-14T04:20:00.000Z"
+    },
+    {
+      "id": "On7HETsw3fs",
+      "orderId": "ORD-LG-20261115-6-H15",
+      "userId": 6,
+      "customer": {
+        "customerName": "Olivia Wilson",
+        "phone": "+91 607-295-6448",
+        "address": "Tầng 5, tòa nhà văn phòng, 123 Nguyễn Huệ, TP. Hồ Chí Minh",
+        "note": ""
+      },
+      "items": [
+        {
+          "itemId": "ORD-LG-20261115-6-H15-L1",
+          "productId": "FOOD003",
+          "productName": "Cơm chiên Dương Châu",
+          "quantity": 1,
+          "unitPrice": 59000,
+          "selectedOptions": [],
+          "lineTotal": 59000
+        },
+        {
+          "itemId": "ORD-LG-20261115-6-H15-L2",
+          "productId": "DRINK001",
+          "productName": "Trà tắc",
+          "quantity": 1,
+          "unitPrice": 18000,
+          "selectedOptions": [],
+          "lineTotal": 18000
+        }
+      ],
+      "subtotal": 77000,
+      "discount": 0,
+      "voucherCode": null,
+      "total": 77000,
+      "paymentMethod": "cod",
+      "paymentStatus": "paid",
+      "fulfillmentType": "delivery",
+      "estimatedDelivery": {
+        "earliestAt": "2026-11-15T04:05:00.000Z",
+        "latestAt": "2026-11-15T04:20:00.000Z"
+      },
+      "status": "completed",
+      "createdAt": "2026-11-15T03:35:00.000Z",
+      "completedAt": "2026-11-15T04:20:00.000Z"
+    },
+    {
+      "id": "HuDodn-dS0k",
+      "orderId": "ORD-LG-20261116-6-H16",
+      "userId": 6,
+      "customer": {
+        "customerName": "Olivia Wilson",
+        "phone": "+91 607-295-6448",
+        "address": "Tầng 5, tòa nhà văn phòng, 123 Nguyễn Huệ, TP. Hồ Chí Minh",
+        "note": ""
+      },
+      "items": [
+        {
+          "itemId": "ORD-LG-20261116-6-H16-L1",
+          "productId": "FOOD004",
+          "productName": "Cơm bò xào rau củ",
+          "quantity": 1,
+          "unitPrice": 55000,
+          "selectedOptions": [],
+          "lineTotal": 55000
+        }
+      ],
+      "subtotal": 55000,
+      "discount": 0,
+      "voucherCode": null,
+      "total": 55000,
+      "paymentMethod": "cod",
+      "paymentStatus": "paid",
+      "fulfillmentType": "delivery",
+      "estimatedDelivery": {
+        "earliestAt": "2026-11-16T04:05:00.000Z",
+        "latestAt": "2026-11-16T04:20:00.000Z"
+      },
+      "status": "completed",
+      "createdAt": "2026-11-16T03:35:00.000Z",
+      "completedAt": "2026-11-16T04:20:00.000Z"
+    },
+    {
+      "id": "25DEmbD6G2Q",
+      "orderId": "ORD-LG-20261117-6-H17",
+      "userId": 6,
+      "customer": {
+        "customerName": "Olivia Wilson",
+        "phone": "+91 607-295-6448",
+        "address": "Tầng 5, tòa nhà văn phòng, 123 Nguyễn Huệ, TP. Hồ Chí Minh",
+        "note": ""
+      },
+      "items": [
+        {
+          "itemId": "ORD-LG-20261117-6-H17-L1",
+          "productId": "FOOD006",
+          "productName": "Bún bò Huế",
+          "quantity": 1,
+          "unitPrice": 55000,
+          "selectedOptions": [],
+          "lineTotal": 55000
+        }
+      ],
+      "subtotal": 55000,
+      "discount": 0,
+      "voucherCode": null,
+      "total": 55000,
+      "paymentMethod": "cod",
+      "paymentStatus": "paid",
+      "fulfillmentType": "delivery",
+      "estimatedDelivery": {
+        "earliestAt": "2026-11-17T04:05:00.000Z",
+        "latestAt": "2026-11-17T04:20:00.000Z"
+      },
+      "status": "completed",
+      "createdAt": "2026-11-17T03:35:00.000Z",
+      "completedAt": "2026-11-17T04:20:00.000Z"
+    },
+    {
+      "id": "zRYDH_f7h1M",
+      "orderId": "ORD-LG-20261118-6-H18",
+      "userId": 6,
+      "customer": {
+        "customerName": "Olivia Wilson",
+        "phone": "+91 607-295-6448",
+        "address": "Tầng 5, tòa nhà văn phòng, 123 Nguyễn Huệ, TP. Hồ Chí Minh",
+        "note": ""
+      },
+      "items": [
+        {
+          "itemId": "ORD-LG-20261118-6-H18-L1",
+          "productId": "FOOD010",
+          "productName": "Bánh mì thịt nguội",
+          "quantity": 1,
+          "unitPrice": 30000,
+          "selectedOptions": [],
+          "lineTotal": 30000
+        },
+        {
+          "itemId": "ORD-LG-20261118-6-H18-L2",
+          "productId": "DRINK001",
+          "productName": "Trà tắc",
+          "quantity": 1,
+          "unitPrice": 18000,
+          "selectedOptions": [],
+          "lineTotal": 18000
+        }
+      ],
+      "subtotal": 48000,
+      "discount": 0,
+      "voucherCode": null,
+      "total": 48000,
+      "paymentMethod": "cod",
+      "paymentStatus": "paid",
+      "fulfillmentType": "delivery",
+      "estimatedDelivery": {
+        "earliestAt": "2026-11-18T04:05:00.000Z",
+        "latestAt": "2026-11-18T04:20:00.000Z"
+      },
+      "status": "completed",
+      "createdAt": "2026-11-18T03:35:00.000Z",
+      "completedAt": "2026-11-18T04:20:00.000Z"
+    },
+    {
+      "id": "x3jAhaufDws",
+      "orderId": "ORD-LG-20261119-6-H19",
+      "userId": 6,
+      "customer": {
+        "customerName": "Olivia Wilson",
+        "phone": "+91 607-295-6448",
+        "address": "Tầng 5, tòa nhà văn phòng, 123 Nguyễn Huệ, TP. Hồ Chí Minh",
+        "note": ""
+      },
+      "items": [
+        {
+          "itemId": "ORD-LG-20261119-6-H19-L1",
+          "productId": "FOOD001",
+          "productName": "Cơm tấm sườn bì chả",
+          "quantity": 1,
+          "unitPrice": 59000,
+          "selectedOptions": [],
+          "lineTotal": 59000
+        }
+      ],
+      "subtotal": 59000,
+      "discount": 0,
+      "voucherCode": null,
+      "total": 59000,
+      "paymentMethod": "cod",
+      "paymentStatus": "paid",
+      "fulfillmentType": "delivery",
+      "estimatedDelivery": {
+        "earliestAt": "2026-11-19T04:05:00.000Z",
+        "latestAt": "2026-11-19T04:20:00.000Z"
+      },
+      "status": "completed",
+      "createdAt": "2026-11-19T03:35:00.000Z",
+      "completedAt": "2026-11-19T04:20:00.000Z"
+    },
+    {
+      "id": "UgevGx-lS0c",
+      "orderId": "ORD-LG-20261120-6-H20",
+      "userId": 6,
+      "customer": {
+        "customerName": "Olivia Wilson",
+        "phone": "+91 607-295-6448",
+        "address": "Tầng 5, tòa nhà văn phòng, 123 Nguyễn Huệ, TP. Hồ Chí Minh",
+        "note": ""
+      },
+      "items": [
+        {
+          "itemId": "ORD-LG-20261120-6-H20-L1",
+          "productId": "FOOD002",
+          "productName": "Cơm gà xối mỡ",
+          "quantity": 1,
+          "unitPrice": 55000,
+          "selectedOptions": [],
+          "lineTotal": 55000
+        }
+      ],
+      "subtotal": 55000,
+      "discount": 0,
+      "voucherCode": null,
+      "total": 55000,
+      "paymentMethod": "cod",
+      "paymentStatus": "paid",
+      "fulfillmentType": "delivery",
+      "estimatedDelivery": {
+        "earliestAt": "2026-11-20T04:05:00.000Z",
+        "latestAt": "2026-11-20T04:20:00.000Z"
+      },
+      "status": "completed",
+      "createdAt": "2026-11-20T03:35:00.000Z",
+      "completedAt": "2026-11-20T04:20:00.000Z"
+    },
+    {
+      "id": "9whVgZy4YB0",
+      "orderId": "ORD-LG-20261121-6-H21",
+      "userId": 6,
+      "customer": {
+        "customerName": "Olivia Wilson",
+        "phone": "+91 607-295-6448",
+        "address": "Tầng 5, tòa nhà văn phòng, 123 Nguyễn Huệ, TP. Hồ Chí Minh",
+        "note": ""
+      },
+      "items": [
+        {
+          "itemId": "ORD-LG-20261121-6-H21-L1",
+          "productId": "FOOD003",
+          "productName": "Cơm chiên Dương Châu",
+          "quantity": 1,
+          "unitPrice": 59000,
+          "selectedOptions": [],
+          "lineTotal": 59000
+        },
+        {
+          "itemId": "ORD-LG-20261121-6-H21-L2",
+          "productId": "DRINK001",
+          "productName": "Trà tắc",
+          "quantity": 1,
+          "unitPrice": 18000,
+          "selectedOptions": [],
+          "lineTotal": 18000
+        }
+      ],
+      "subtotal": 77000,
+      "discount": 0,
+      "voucherCode": null,
+      "total": 77000,
+      "paymentMethod": "cod",
+      "paymentStatus": "paid",
+      "fulfillmentType": "delivery",
+      "estimatedDelivery": {
+        "earliestAt": "2026-11-21T04:05:00.000Z",
+        "latestAt": "2026-11-21T04:20:00.000Z"
+      },
+      "status": "completed",
+      "createdAt": "2026-11-21T03:35:00.000Z",
+      "completedAt": "2026-11-21T04:20:00.000Z"
+    },
+    {
+      "id": "jK1uxdogm0k",
+      "orderId": "ORD-LG-20261122-6-H22",
+      "userId": 6,
+      "customer": {
+        "customerName": "Olivia Wilson",
+        "phone": "+91 607-295-6448",
+        "address": "Tầng 5, tòa nhà văn phòng, 123 Nguyễn Huệ, TP. Hồ Chí Minh",
+        "note": ""
+      },
+      "items": [
+        {
+          "itemId": "ORD-LG-20261122-6-H22-L1",
+          "productId": "FOOD004",
+          "productName": "Cơm bò xào rau củ",
+          "quantity": 1,
+          "unitPrice": 55000,
+          "selectedOptions": [],
+          "lineTotal": 55000
+        }
+      ],
+      "subtotal": 55000,
+      "discount": 0,
+      "voucherCode": null,
+      "total": 55000,
+      "paymentMethod": "cod",
+      "paymentStatus": "paid",
+      "fulfillmentType": "delivery",
+      "estimatedDelivery": {
+        "earliestAt": "2026-11-22T04:05:00.000Z",
+        "latestAt": "2026-11-22T04:20:00.000Z"
+      },
+      "status": "completed",
+      "createdAt": "2026-11-22T03:35:00.000Z",
+      "completedAt": "2026-11-22T04:20:00.000Z"
+    },
+    {
+      "id": "nwKPQXhG320",
+      "orderId": "ORD-LG-20261123-6-H23",
+      "userId": 6,
+      "customer": {
+        "customerName": "Olivia Wilson",
+        "phone": "+91 607-295-6448",
+        "address": "Tầng 5, tòa nhà văn phòng, 123 Nguyễn Huệ, TP. Hồ Chí Minh",
+        "note": ""
+      },
+      "items": [
+        {
+          "itemId": "ORD-LG-20261123-6-H23-L1",
+          "productId": "FOOD006",
+          "productName": "Bún bò Huế",
+          "quantity": 1,
+          "unitPrice": 55000,
+          "selectedOptions": [],
+          "lineTotal": 55000
+        }
+      ],
+      "subtotal": 55000,
+      "discount": 0,
+      "voucherCode": null,
+      "total": 55000,
+      "paymentMethod": "cod",
+      "paymentStatus": "paid",
+      "fulfillmentType": "delivery",
+      "estimatedDelivery": {
+        "earliestAt": "2026-11-23T04:05:00.000Z",
+        "latestAt": "2026-11-23T04:20:00.000Z"
+      },
+      "status": "completed",
+      "createdAt": "2026-11-23T03:35:00.000Z",
+      "completedAt": "2026-11-23T04:20:00.000Z"
+    },
+    {
+      "id": "fTx107UOmZ0",
+      "orderId": "ORD-LG-20261124-6-H24",
+      "userId": 6,
+      "customer": {
+        "customerName": "Olivia Wilson",
+        "phone": "+91 607-295-6448",
+        "address": "Tầng 5, tòa nhà văn phòng, 123 Nguyễn Huệ, TP. Hồ Chí Minh",
+        "note": ""
+      },
+      "items": [
+        {
+          "itemId": "ORD-LG-20261124-6-H24-L1",
+          "productId": "FOOD010",
+          "productName": "Bánh mì thịt nguội",
+          "quantity": 1,
+          "unitPrice": 30000,
+          "selectedOptions": [],
+          "lineTotal": 30000
+        },
+        {
+          "itemId": "ORD-LG-20261124-6-H24-L2",
+          "productId": "DRINK001",
+          "productName": "Trà tắc",
+          "quantity": 1,
+          "unitPrice": 18000,
+          "selectedOptions": [],
+          "lineTotal": 18000
+        }
+      ],
+      "subtotal": 48000,
+      "discount": 0,
+      "voucherCode": null,
+      "total": 48000,
+      "paymentMethod": "cod",
+      "paymentStatus": "paid",
+      "fulfillmentType": "delivery",
+      "estimatedDelivery": {
+        "earliestAt": "2026-11-24T04:05:00.000Z",
+        "latestAt": "2026-11-24T04:20:00.000Z"
+      },
+      "status": "completed",
+      "createdAt": "2026-11-24T03:35:00.000Z",
+      "completedAt": "2026-11-24T04:20:00.000Z"
+    },
+    {
+      "id": "9vnUoVc-wVc",
+      "orderId": "ORD-LG-20261125-6-H25",
+      "userId": 6,
+      "customer": {
+        "customerName": "Olivia Wilson",
+        "phone": "+91 607-295-6448",
+        "address": "Tầng 5, tòa nhà văn phòng, 123 Nguyễn Huệ, TP. Hồ Chí Minh",
+        "note": ""
+      },
+      "items": [
+        {
+          "itemId": "ORD-LG-20261125-6-H25-L1",
+          "productId": "FOOD001",
+          "productName": "Cơm tấm sườn bì chả",
+          "quantity": 1,
+          "unitPrice": 59000,
+          "selectedOptions": [],
+          "lineTotal": 59000
+        }
+      ],
+      "subtotal": 59000,
+      "discount": 0,
+      "voucherCode": null,
+      "total": 59000,
+      "paymentMethod": "cod",
+      "paymentStatus": "paid",
+      "fulfillmentType": "delivery",
+      "estimatedDelivery": {
+        "earliestAt": "2026-11-25T04:05:00.000Z",
+        "latestAt": "2026-11-25T04:20:00.000Z"
+      },
+      "status": "completed",
+      "createdAt": "2026-11-25T03:35:00.000Z",
+      "completedAt": "2026-11-25T04:20:00.000Z"
+    },
+    {
+      "id": "iq5Prr_EwvA",
+      "orderId": "ORD-LG-20261126-6-H26",
+      "userId": 6,
+      "customer": {
+        "customerName": "Olivia Wilson",
+        "phone": "+91 607-295-6448",
+        "address": "Tầng 5, tòa nhà văn phòng, 123 Nguyễn Huệ, TP. Hồ Chí Minh",
+        "note": ""
+      },
+      "items": [
+        {
+          "itemId": "ORD-LG-20261126-6-H26-L1",
+          "productId": "FOOD002",
+          "productName": "Cơm gà xối mỡ",
+          "quantity": 1,
+          "unitPrice": 55000,
+          "selectedOptions": [],
+          "lineTotal": 55000
+        }
+      ],
+      "subtotal": 55000,
+      "discount": 0,
+      "voucherCode": null,
+      "total": 55000,
+      "paymentMethod": "cod",
+      "paymentStatus": "paid",
+      "fulfillmentType": "delivery",
+      "estimatedDelivery": {
+        "earliestAt": "2026-11-26T04:05:00.000Z",
+        "latestAt": "2026-11-26T04:20:00.000Z"
+      },
+      "status": "completed",
+      "createdAt": "2026-11-26T03:35:00.000Z",
+      "completedAt": "2026-11-26T04:20:00.000Z"
+    },
+    {
+      "id": "fMDvEQH9z1E",
+      "orderId": "ORD-LG-20261127-6-H27",
+      "userId": 6,
+      "customer": {
+        "customerName": "Olivia Wilson",
+        "phone": "+91 607-295-6448",
+        "address": "Tầng 5, tòa nhà văn phòng, 123 Nguyễn Huệ, TP. Hồ Chí Minh",
+        "note": ""
+      },
+      "items": [
+        {
+          "itemId": "ORD-LG-20261127-6-H27-L1",
+          "productId": "FOOD003",
+          "productName": "Cơm chiên Dương Châu",
+          "quantity": 1,
+          "unitPrice": 59000,
+          "selectedOptions": [],
+          "lineTotal": 59000
+        },
+        {
+          "itemId": "ORD-LG-20261127-6-H27-L2",
+          "productId": "DRINK001",
+          "productName": "Trà tắc",
+          "quantity": 1,
+          "unitPrice": 18000,
+          "selectedOptions": [],
+          "lineTotal": 18000
+        }
+      ],
+      "subtotal": 77000,
+      "discount": 0,
+      "voucherCode": null,
+      "total": 77000,
+      "paymentMethod": "cod",
+      "paymentStatus": "paid",
+      "fulfillmentType": "delivery",
+      "estimatedDelivery": {
+        "earliestAt": "2026-11-27T04:05:00.000Z",
+        "latestAt": "2026-11-27T04:20:00.000Z"
+      },
+      "status": "completed",
+      "createdAt": "2026-11-27T03:35:00.000Z",
+      "completedAt": "2026-11-27T04:20:00.000Z"
+    },
+    {
+      "id": "1QnPAHVMNDs",
+      "orderId": "ORD-LG-20261128-6-H28",
+      "userId": 6,
+      "customer": {
+        "customerName": "Olivia Wilson",
+        "phone": "+91 607-295-6448",
+        "address": "Tầng 5, tòa nhà văn phòng, 123 Nguyễn Huệ, TP. Hồ Chí Minh",
+        "note": ""
+      },
+      "items": [
+        {
+          "itemId": "ORD-LG-20261128-6-H28-L1",
+          "productId": "FOOD004",
+          "productName": "Cơm bò xào rau củ",
+          "quantity": 1,
+          "unitPrice": 55000,
+          "selectedOptions": [],
+          "lineTotal": 55000
+        }
+      ],
+      "subtotal": 55000,
+      "discount": 0,
+      "voucherCode": null,
+      "total": 55000,
+      "paymentMethod": "cod",
+      "paymentStatus": "paid",
+      "fulfillmentType": "delivery",
+      "estimatedDelivery": {
+        "earliestAt": "2026-11-28T04:05:00.000Z",
+        "latestAt": "2026-11-28T04:20:00.000Z"
+      },
+      "status": "completed",
+      "createdAt": "2026-11-28T03:35:00.000Z",
+      "completedAt": "2026-11-28T04:20:00.000Z"
+    },
+    {
+      "id": "f8RktJMDAoc",
+      "orderId": "ORD-LG-20261129-6-H29",
+      "userId": 6,
+      "customer": {
+        "customerName": "Olivia Wilson",
+        "phone": "+91 607-295-6448",
+        "address": "Tầng 5, tòa nhà văn phòng, 123 Nguyễn Huệ, TP. Hồ Chí Minh",
+        "note": ""
+      },
+      "items": [
+        {
+          "itemId": "ORD-LG-20261129-6-H29-L1",
+          "productId": "FOOD006",
+          "productName": "Bún bò Huế",
+          "quantity": 1,
+          "unitPrice": 55000,
+          "selectedOptions": [],
+          "lineTotal": 55000
+        }
+      ],
+      "subtotal": 55000,
+      "discount": 0,
+      "voucherCode": null,
+      "total": 55000,
+      "paymentMethod": "cod",
+      "paymentStatus": "paid",
+      "fulfillmentType": "delivery",
+      "estimatedDelivery": {
+        "earliestAt": "2026-11-29T04:05:00.000Z",
+        "latestAt": "2026-11-29T04:20:00.000Z"
+      },
+      "status": "completed",
+      "createdAt": "2026-11-29T03:35:00.000Z",
+      "completedAt": "2026-11-29T04:20:00.000Z"
+    },
+    {
+      "id": "ZKo8yRZYA8g",
+      "orderId": "ORD-LG-20261130-6-H30",
+      "userId": 6,
+      "customer": {
+        "customerName": "Olivia Wilson",
+        "phone": "+91 607-295-6448",
+        "address": "Tầng 5, tòa nhà văn phòng, 123 Nguyễn Huệ, TP. Hồ Chí Minh",
+        "note": ""
+      },
+      "items": [
+        {
+          "itemId": "ORD-LG-20261130-6-H30-L1",
+          "productId": "FOOD010",
+          "productName": "Bánh mì thịt nguội",
+          "quantity": 1,
+          "unitPrice": 30000,
+          "selectedOptions": [],
+          "lineTotal": 30000
+        },
+        {
+          "itemId": "ORD-LG-20261130-6-H30-L2",
+          "productId": "DRINK001",
+          "productName": "Trà tắc",
+          "quantity": 1,
+          "unitPrice": 18000,
+          "selectedOptions": [],
+          "lineTotal": 18000
+        }
+      ],
+      "subtotal": 48000,
+      "discount": 0,
+      "voucherCode": null,
+      "total": 48000,
+      "paymentMethod": "cod",
+      "paymentStatus": "paid",
+      "fulfillmentType": "delivery",
+      "estimatedDelivery": {
+        "earliestAt": "2026-11-30T04:05:00.000Z",
+        "latestAt": "2026-11-30T04:20:00.000Z"
+      },
+      "status": "completed",
+      "createdAt": "2026-11-30T03:35:00.000Z",
+      "completedAt": "2026-11-30T04:20:00.000Z"
+    },
+    {
+      "id": "WBKj0rxz6AU",
+      "orderId": "ORD-LG-20261209-6-V1",
+      "userId": 6,
+      "customer": {
+        "customerName": "Olivia Wilson",
+        "phone": "+91 607-295-6448",
+        "address": "Tầng 5, tòa nhà văn phòng, 123 Nguyễn Huệ, TP. Hồ Chí Minh",
+        "note": ""
+      },
+      "items": [
+        {
+          "itemId": "ORD-LG-20261209-6-V1-L1",
+          "productId": "FOOD001",
+          "productName": "Cơm tấm sườn bì chả",
+          "quantity": 1,
+          "unitPrice": 59000,
+          "selectedOptions": [],
+          "lineTotal": 59000
+        }
+      ],
+      "subtotal": 59000,
+      "discount": 29500,
+      "voucherCode": "LUCKY50",
+      "total": 29500,
+      "paymentMethod": "cod",
+      "paymentStatus": "paid",
+      "fulfillmentType": "delivery",
+      "estimatedDelivery": {
+        "earliestAt": "2026-12-09T04:05:00.000Z",
+        "latestAt": "2026-12-09T04:20:00.000Z"
+      },
+      "status": "completed",
+      "createdAt": "2026-12-09T03:35:00.000Z",
+      "completedAt": "2026-12-09T04:20:00.000Z"
+    },
+    {
+      "id": "xbD4VxlTnKQ",
+      "orderId": "ORD-LG-20261215-6-V3",
+      "userId": 6,
+      "customer": {
+        "customerName": "Olivia Wilson",
+        "phone": "+91 607-295-6448",
+        "address": "Tầng 5, tòa nhà văn phòng, 123 Nguyễn Huệ, TP. Hồ Chí Minh",
+        "note": ""
+      },
+      "items": [
+        {
+          "itemId": "ORD-LG-20261215-6-V3-L1",
+          "productId": "FOOD001",
+          "productName": "Cơm tấm sườn bì chả",
+          "quantity": 1,
+          "unitPrice": 59000,
+          "selectedOptions": [],
+          "lineTotal": 59000
+        }
+      ],
+      "subtotal": 59000,
+      "discount": 29500,
+      "voucherCode": "LUCKY50",
+      "total": 29500,
+      "paymentMethod": "cod",
+      "paymentStatus": "paid",
+      "fulfillmentType": "delivery",
+      "estimatedDelivery": {
+        "earliestAt": "2026-12-15T04:05:00.000Z",
+        "latestAt": "2026-12-15T04:20:00.000Z"
+      },
+      "status": "completed",
+      "createdAt": "2026-12-15T03:35:00.000Z",
+      "completedAt": "2026-12-15T04:20:00.000Z"
+    },
+    {
+      "id": "xvCB1ahDEnE",
+      "orderId": "ORD-LG-20261217-6-RESERVE7",
+      "userId": 6,
+      "customer": {
+        "customerName": "Olivia Wilson",
+        "phone": "+91 607-295-6448",
+        "address": "",
+        "note": "Đặt trước 7 phần cơm cho nhóm văn phòng."
+      },
+      "items": [
+        {
+          "itemId": "ORD-LG-20261217-6-RESERVE7-L1",
+          "productId": "FOOD002",
+          "productName": "Cơm gà xối mỡ",
+          "quantity": 7,
+          "unitPrice": 55000,
+          "selectedOptions": [],
+          "lineTotal": 385000
+        }
+      ],
+      "subtotal": 385000,
+      "discount": 0,
+      "voucherCode": null,
+      "total": 385000,
+      "paymentMethod": "pay_at_counter",
+      "paymentStatus": "unpaid",
+      "fulfillmentType": "pickup",
+      "status": "placed",
+      "createdAt": "2026-12-17T03:35:00.000Z",
+      "pickupDate": "2026-12-18",
+      "pickupSlotId": "PICKUP008",
+      "mealCount": 7
+    },
+    {
+      "id": "cIMBqiBdWpU",
+      "orderId": "ORD-LG-20261108-6-H08",
+      "userId": 6,
+      "customer": {
+        "customerName": "Olivia Wilson",
+        "phone": "+91 607-295-6448",
+        "address": "Tầng 5, tòa nhà văn phòng, 123 Nguyễn Huệ, TP. Hồ Chí Minh",
+        "note": ""
+      },
+      "items": [
+        {
+          "itemId": "ORD-LG-20261108-6-H08-L1",
+          "productId": "FOOD002",
+          "productName": "Cơm gà xối mỡ",
+          "quantity": 1,
+          "unitPrice": 55000,
+          "selectedOptions": [],
+          "lineTotal": 55000
+        }
+      ],
+      "subtotal": 55000,
+      "discount": 0,
+      "voucherCode": null,
+      "total": 55000,
+      "paymentMethod": "cod",
+      "paymentStatus": "paid",
+      "fulfillmentType": "delivery",
+      "estimatedDelivery": {
+        "earliestAt": "2026-11-08T04:05:00.000Z",
+        "latestAt": "2026-11-08T04:20:00.000Z"
+      },
+      "status": "completed",
+      "createdAt": "2026-11-08T03:35:00.000Z",
+      "completedAt": "2026-11-08T04:20:00.000Z"
+    },
+    {
+      "id": "5Z_wYzWfKCo",
+      "orderId": "ORD-LG-20261212-6-V2",
+      "userId": 6,
+      "customer": {
+        "customerName": "Olivia Wilson",
+        "phone": "+91 607-295-6448",
+        "address": "Tầng 5, tòa nhà văn phòng, 123 Nguyễn Huệ, TP. Hồ Chí Minh",
+        "note": ""
+      },
+      "items": [
+        {
+          "itemId": "ORD-LG-20261212-6-V2-L1",
+          "productId": "FOOD001",
+          "productName": "Cơm tấm sườn bì chả",
+          "quantity": 1,
+          "unitPrice": 59000,
+          "selectedOptions": [],
+          "lineTotal": 59000
+        }
+      ],
+      "subtotal": 59000,
+      "discount": 29500,
+      "voucherCode": "LUCKY50",
+      "total": 29500,
+      "paymentMethod": "cod",
+      "paymentStatus": "paid",
+      "fulfillmentType": "delivery",
+      "estimatedDelivery": {
+        "earliestAt": "2026-12-12T04:05:00.000Z",
+        "latestAt": "2026-12-12T04:20:00.000Z"
+      },
+      "status": "completed",
+      "createdAt": "2026-12-12T03:35:00.000Z",
+      "completedAt": "2026-12-12T04:20:00.000Z"
     }
   ],
   "pickupSlots": [

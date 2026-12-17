@@ -32,6 +32,7 @@ function SiteHeader({ menuHref, cartQuantity, navigation, user, authLoading }: S
   const accountRoute = useMatch('/account/*')
   const ordersRoute = useMatch('/orders/*')
   const authRoute = /^\/(login|register)\/?$/.test(useLocation().pathname)
+  const accountName = user ? `${user.firstName} ${user.lastName}`.trim() || user.email : ''
   const accountMenu = useRef<HTMLDetailsElement>(null)
   const navigationState = { fromMenu: menuHref }
   const primaryLinks = [navigation.home, navigation.menu, navigation.cart, { id: 'checkout', to: '/checkout', label: 'Thanh toán' }]
@@ -82,12 +83,12 @@ function SiteHeader({ menuHref, cartQuantity, navigation, user, authLoading }: S
                 accountMenu.current?.querySelector('summary')?.focus()
               }
             }}>
-              <summary className="site-account-link" aria-label={`Tài khoản ${user.username}`} data-active={!!accountRoute || !!ordersRoute || undefined} title={`Tài khoản ${user.username}`}>
-                <HeaderIcon name="account" /><span className="site-action-label site-account-name">{user.firstName || user.username}</span>
+              <summary className="site-account-link" aria-label={`Tài khoản ${accountName}`} data-active={!!accountRoute || !!ordersRoute || undefined} title={`Tài khoản ${accountName}`}>
+                <HeaderIcon name="account" /><span className="site-action-label site-account-name">{accountName}</span>
               </summary>
               <div className="site-account-menu__panel">
                 <strong>{user.firstName} {user.lastName}</strong>
-                <p>@{user.username}</p>
+                <p>{user.email}</p>
                 <nav className="site-account-menu__links" aria-label="Lối tắt tài khoản">
                   {accountLinks.map(({ to, label }) => <Link key={to} to={to} state={navigationState} onClick={closeAccountMenu}>{label}</Link>)}
                 </nav>

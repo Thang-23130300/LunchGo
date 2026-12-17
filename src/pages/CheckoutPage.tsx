@@ -21,6 +21,8 @@ import { createPickupOrder, createDeliveryOrder } from '@/api'
 import { useDeliveryEstimate } from '@/features/checkout/useDeliveryEstimate'
 import { addOrder } from '@/features/orders/orderStorage'
 import { useOrders } from '@/features/orders/useOrders'
+import { useReputation } from '@/features/reputation/useReputation'
+import { refreshReputationFromOrders } from '@/features/reputation/reputationSync'
 import { formatSlotRange, usePickupSlots } from '@/features/pickup/usePickupSlots'
 import { isUserBanned } from '@/features/reputation/reputationStorage'
 import { isCartItemTypesValid } from '@/features/reputation/reputationRules'
@@ -407,6 +409,13 @@ function CheckoutConfirmation({ orderId }: { orderId: string }) {
   const menuHref = useOutletContext<string>()
   const userId = auth.status === 'authenticated' ? auth.user?.id ?? null : null
   const { orders, loading, apiError, refresh } = useOrders(userId)
+  const pendingPayment = useAppSelector((state) => state.onlinePayment.draft)
+  const cartSaved = useAppSelector((state) => state.cartPersistence.saved)
+  const order = orders.find((candidate) => candidate.orderId === orderId && candidate.userId === userId)
+  useEffect(() => {
+    if (order?.paymentMethod === 'online' && order.paymentStatus === 'paid' &&
+        pendingPayment?.order.orderId === order.orderId && cartSaved) dispatch(replaceOnlinePayment(null))
+  }, [order, pendingPayment, cartSaved, dispatch])
   const { slots } = usePickupSlots()
   const loginHref = buildLoginHref(`/checkout?${new URLSearchParams({ orderId })}`)
 
@@ -424,7 +433,6 @@ function CheckoutConfirmation({ orderId }: { orderId: string }) {
   if (userId === null) return <Navigate to={loginHref} replace state={{ fromMenu: menuHref }} />
   if (loading) return <section className="page-note"><p role="status">Đang tải kết quả đơn hàng…</p></section>
 
-  const order = orders.find((candidate) => candidate.orderId === orderId && candidate.userId === userId)
   if (!order) return <section className="page-note">
     <h1>{apiError ? 'Chưa tải được kết quả đơn hàng' : 'Không tìm thấy đơn hàng'}</h1>
     <p role={apiError ? 'alert' : undefined}>{apiError ?? 'Mã đơn không tồn tại hoặc không thuộc tài khoản đang đăng nhập.'}</p>
@@ -454,6 +462,8 @@ function AccountCheckout() {
   const { state: revalidationState, revalidate } = useRevalidator()
   const currentUser = useAppSelector(selectCurrentUser)
   const currentUserId = useAppSelector(selectCurrentUserId)
+  const reputation = useReputation(currentUserId)
+  const reputationReady = !reputation.loading && !reputation.error
   useSyncExternalStore(
   subscribeReputation,
   () =>
@@ -579,7 +589,7 @@ function AccountCheckout() {
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault()
     if (!currentUser || currentUserId === null || !canCheckout || hasConfirmed.current || submittingRef.current || submitting || auth.status === 'idle' || auth.status === 'loading' || (auth.tokens && !auth.user)) return
-    if (!fulfillmentReady) return
+    if (!fulfillmentReady || !reputationReady) return
 
     if (Object.keys(formErrors).length > 0) {
       setInvalidAttempts((attempts) => attempts + 1)
@@ -657,6 +667,13 @@ function AccountCheckout() {
     setSubmitError(null)
 
     try {
+      const checkedReputation = await refreshReputationFromOrders(currentUserId)
+      if (selectCurrentUserId(store.getState()) !== currentUserId) throw new Error('Phiên đăng nhập đã thay đổi.')
+      if (checkedReputation.banned || !isCartItemTypesValid(lines.map((line) => line.productId), checkedReputation.tier)) throw new Error('Tài khoản không còn đủ điều kiện đặt đơn. Vui lòng kiểm tra điểm uy tín và giỏ hàng.')
+      if (draft.voucherCode) {
+        const checkedVoucher = validateVoucher(draft.voucherCode, draft.subtotal, currentUserId)
+        if (!checkedVoucher.valid) throw new Error(checkedVoucher.error.message)
+      }
       const order = draft.fulfillmentType === 'pickup'
         ? await createPickupOrder({ ...draft, ...attempt })
         : await createDeliveryOrder({ ...draft, ...attempt })
@@ -664,7 +681,7 @@ function AccountCheckout() {
       // Chỉ trừ lượt sau khi API xác nhận đơn thành công.
       if (order.voucherCode === 'LUCKY50' && order.discount > 0 && order.userId === currentUserId) {
         try {
-          const consumed = consumeVoucherGrant(currentUserId, 'LUCKY50', undefined, order.orderId)
+          const consumed = consumeVoucherGrant(currentUserId, 'LUCKY50', undefined, order.orderId, order.createdAt)
           if (!consumed) console.warn('Không thể cập nhật lượt LUCKY50:', order.orderId)
         } catch (error) {
           console.warn('Không thể cập nhật lượt LUCKY50:', order.orderId, error)
@@ -707,6 +724,8 @@ function AccountCheckout() {
       <Link to={buildLoginHref('/checkout')} state={{ fromMenu: menuHref }}>Đăng nhập lại</Link>
     </section>
   }
+
+  if (!reputationReady) return <section className="page-note"><h1>Thanh toán</h1>{reputation.loading ? <p role="status">Đang xác nhận điểm uy tín và quyền đặt hàng…</p> : <div role="alert"><p>Chưa xác nhận được điểm uy tín. Vui lòng thử lại trước khi đặt hàng.</p><button className="site-button" type="button" onClick={reputation.retry}>Thử lại</button></div>}</section>
 
   // ── Catalog đang tải ───────────────────────────────────────────────────────
   if (catalogStatus === 'idle') {
@@ -859,7 +878,7 @@ function AccountCheckout() {
             grandTotal={grandTotal}
             appliedVoucher={appliedVoucher}
             voucherError={voucherError}
-            canCheckout={canCheckout && !!currentUser && currentUserId !== null && fulfillmentReady}
+            canCheckout={canCheckout && !!currentUser && currentUserId !== null && fulfillmentReady && reputationReady}
             submitting={submitting}
             online={online}
             onIncrease={(id) => dispatch(increaseQuantity(id))}

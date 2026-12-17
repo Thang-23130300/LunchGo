@@ -19,13 +19,12 @@ export interface UserProfile {
 }
 
 export interface LoginCredentials {
-  username: string
+  identifier: string
   password: string
   expiresInMins?: number
 }
 
 export interface RegisterCredentials {
-  username: string
   password: string
   email: string
   firstName: string

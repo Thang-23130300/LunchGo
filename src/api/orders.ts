@@ -1,7 +1,7 @@
 import type { ApiOrder, DeliveryOrderInput, DeliverySettings, FulfillmentType, Order, OrderStatus, PaymentStatus, PickupCapacity, PickupOrder, PickupRules, PickupSlot } from '@/models'
 import { getJson, patchJson, postJson } from './client'
 import { getProducts } from './products'
-import { calculateMealCount, checkPickupCapacity, isPickupDate, isPickupRules, isPickupSlot, PickupError, validatePickupOrder } from '@/features/pickup'
+import { assertPickupTimeAvailable, calculateMealCount, checkPickupCapacity, isPickupDate, isPickupRules, isPickupSlot, PickupError, validatePickupOrder } from '@/features/pickup'
 import { isValidOrder, getOrderFulfillmentType, getOrderRequestKey } from '@/features/orders/orderValidation'
 import { calculateDeliveryEstimate, isDeliverySettings, validateDeliveryOrder } from '@/features/delivery'
 
@@ -83,8 +83,13 @@ async function submitPickupOrder(order: PickupOrder, signal?: AbortSignal): Prom
   if (existing) return existing
   const products = await getProducts(signal)
   validatePickupOrder(order, products)
+  const slots = await getPickupSlots(signal)
+  const slot = slots.find((candidate) => candidate.id === order.pickupSlotId)
+  if (!slot) throw new PickupError('INVALID_SLOT', 'Không tìm thấy khung giờ nhận món.')
+  assertPickupTimeAvailable(order.pickupDate, slot)
   const capacity = await getPickupCapacity(order.pickupDate, order.pickupSlotId, calculateMealCount(order.items, products), signal)
   if (!capacity.isAvailable) throw new PickupError('SLOT_FULL', `Khung giờ này chỉ còn ${capacity.remainingMeals} phần ăn.`)
+  assertPickupTimeAvailable(order.pickupDate, slot)
   return postWithRecovery(order, signal)
 }
 

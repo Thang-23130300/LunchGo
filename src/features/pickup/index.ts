@@ -5,6 +5,16 @@ export { isPickupDate, isPickupSlot } from '@/features/orders/orderValidation'
 
 export const MAX_MEALS_PER_SLOT = 20
 
+/** Booking closes at the start of the slot, using Vietnam time. */
+export function assertPickupTimeAvailable(pickupDate: string, slot: PickupSlot, now = new Date()): void {
+  const today = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Ho_Chi_Minh', year: 'numeric', month: '2-digit', day: '2-digit' }).format(now)
+  const time = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Ho_Chi_Minh', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(now)
+  if (!isPickupDate(pickupDate) || pickupDate < today) throw new PickupError('INVALID_DATE', 'Ngày nhận món phải từ hôm nay trở đi.')
+  if (!isPickupSlot(slot) || !slot.isActive || (pickupDate === today && slot.startTime <= time)) {
+    throw new PickupError('INVALID_SLOT', 'Khung giờ nhận món đã bắt đầu hoặc ngừng nhận đơn. Vui lòng chọn khung khác.')
+  }
+}
+
 export class PickupError extends Error {
   readonly code: 'INVALID_ORDER' | 'INVALID_DATE' | 'INVALID_SLOT' | 'INVALID_RULES' | 'UNKNOWN_PRODUCT' | 'SLOT_FULL' | 'ORDER_EXISTS' | 'ORDER_NOT_FOUND' | 'INVALID_TRANSITION'
 

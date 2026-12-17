@@ -6,6 +6,7 @@ import {
   getPendingVoucherGrants,
 } from './reputationStorage'
 import { getMaxItemTypes } from './reputationRules'
+import { useOrders } from '@/features/orders/useOrders'
 
 export interface UseReputationResult {
   record: ReputationRecord | null
@@ -18,11 +19,15 @@ export interface UseReputationResult {
   maxItemTypes: number | null
   /** Có voucher thưởng pending không. */
   hasPendingVoucher: boolean
+  loading: boolean
+  error: string | null
+  retry: () => void
 }
 
 export function useReputation(
   userId: number | null,
 ): UseReputationResult {
+  const { loading, apiError: error, refresh: retry } = useOrders(userId)
   const snapshot = useSyncExternalStore(
     subscribeReputation,
     () => (userId === null ? '' : JSON.stringify(getReputation(userId))),
@@ -42,9 +47,11 @@ export function useReputation(
   return useMemo<UseReputationResult>(() => {
     const hasPendingVoucher =
       voucherSnapshot !== '' && voucherSnapshot !== '[]'
+    const status = { loading, error, retry }
 
     if (!snapshot) {
       return {
+        ...status,
         record: null,
         score: 100,
         tier: 'diamond',
@@ -58,6 +65,7 @@ export function useReputation(
       const record = JSON.parse(snapshot) as ReputationRecord
 
       return {
+        ...status,
         record,
         score: record.score,
         tier: record.tier,
@@ -67,6 +75,7 @@ export function useReputation(
       }
     } catch {
       return {
+        ...status,
         record: null,
         score: 100,
         tier: 'diamond',
@@ -75,5 +84,5 @@ export function useReputation(
         hasPendingVoucher,
       }
     }
-  }, [snapshot, voucherSnapshot])
+  }, [snapshot, voucherSnapshot, loading, error, retry])
 }

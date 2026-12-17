@@ -10,7 +10,6 @@ import '@/styles/login.scss'
 
 const INPUTS: { key: keyof RegisterFields; label: string; placeholder: string; type: string; autoComplete: string }[] = [
   { key: 'fullName', label: 'Họ và tên', placeholder: 'Nhập họ và tên', type: 'text', autoComplete: 'name' },
-  { key: 'username', label: 'Tên đăng nhập', placeholder: 'Nhập tên đăng nhập', type: 'text', autoComplete: 'username' },
   { key: 'email', label: 'Email', placeholder: 'Nhập địa chỉ email', type: 'email', autoComplete: 'email' },
   { key: 'phone', label: 'Số điện thoại', placeholder: 'Nhập số điện thoại', type: 'tel', autoComplete: 'tel' },
   { key: 'password', label: 'Mật khẩu', placeholder: 'Nhập mật khẩu', type: 'password', autoComplete: 'new-password' },
@@ -36,7 +35,7 @@ function RegisterPage() {
       <Breadcrumb items={[{ label: 'Đăng ký' }]} />
       <div className="login-page__content">
         <h1 id="register-title">Đăng ký</h1>
-        <p className="login-page__intro">Tạo tài khoản để đặt món cùng LunchGo.</p>
+        <p className="login-page__intro">Điền thông tin để thử chức năng đăng ký LunchGo.</p>
         <form className="login-form" aria-label="Đăng ký tài khoản LunchGo" aria-busy={loading} noValidate onSubmit={submit}>
           {INPUTS.map(({ key, label, placeholder, type, autoComplete }) => {
             const password = type === 'password'
@@ -44,8 +43,8 @@ function RegisterPage() {
             const errorId = `register-${key}-error`
             const input = (
               <input id={`register-${key}`} name={key} type={password && visible ? 'text' : type}
-                autoComplete={autoComplete} autoCapitalize={key === 'username' ? 'none' : undefined}
-                spellCheck={key === 'username' ? false : undefined} required placeholder={placeholder}
+                autoComplete={autoComplete} autoCapitalize={key === 'email' ? 'none' : undefined}
+                spellCheck={key === 'email' ? false : undefined} required placeholder={placeholder}
                 value={fields[key]} disabled={loading || status === 'success'}
                 aria-invalid={!!fieldErrors[key] || undefined}
                 aria-describedby={[fieldErrors[key] ? errorId : '', key === 'password' ? 'register-password-hint' : ''].filter(Boolean).join(' ') || undefined}
@@ -74,7 +73,7 @@ function RegisterPage() {
             {loading ? 'Đang đăng ký…' : status === 'success' ? 'Đã gửi yêu cầu mô phỏng' : 'Đăng ký'}
           </button>
           {apiError && <div ref={errorRef} className="login-form__error" role="alert" tabIndex={-1}><p>{apiError}</p><button className="site-button" type="submit" disabled={loading}>Thử lại</button></div>}
-          {status === 'success' && <p className="login-form__notice" role="status">DummyJSON đã nhận yêu cầu đăng ký mô phỏng. Dịch vụ không lưu tài khoản mới; tài khoản này chưa thể dùng để đăng nhập.</p>}
+          {status === 'success' && <p className="login-form__notice" role="status">DummyJSON đã nhận yêu cầu đăng ký mô phỏng. Tài khoản mới không được lưu và chưa thể dùng để đăng nhập. Hãy dùng email hoặc số điện thoại của tài khoản mẫu có sẵn.</p>}
           <p className="login-form__switch">Đã có tài khoản? <Link to={loginHref} state={{ fromMenu: menuHref }}>Đăng nhập</Link></p>
         </form>
       </div>

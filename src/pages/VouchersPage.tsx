@@ -6,7 +6,6 @@ import { usePageTitle } from '@/app/usePageTitle'
 import { selectCurrentUserId } from '@/features/auth/authSlice'
 import {
   getAllVoucherGrants,
-  getPendingVoucherGrants,
   subscribeReputation,
   type VoucherGrant,
 } from '@/features/reputation/reputationStorage'
@@ -181,13 +180,13 @@ function VouchersPage() {
   // ── Nguồn 1: voucher thưởng uy tín từ reputationStorage ──────────────────
   const reputationSnapshot = useSyncExternalStore(
     subscribeReputation,
-    () => userId === null ? '' : JSON.stringify(getPendingVoucherGrants(userId)),
+    () => userId === null ? '[]' : JSON.stringify(getAllVoucherGrants(userId)),
     () => '',
   )
 
   const grantEntries = useMemo<VoucherEntry[]>(
-    () => (userId === null ? [] : getAllVoucherGrants(userId)).map(g => ({ ...g, source: 'grant' as const })),
-    [userId, reputationSnapshot],
+    () => (JSON.parse(reputationSnapshot || '[]') as VoucherGrant[]).map(g => ({ ...g, source: 'grant' as const })),
+    [reputationSnapshot],
   )
 
   // ── Nguồn 2: mã nhập tay trích từ đơn hàng ───────────────────────────────
@@ -246,7 +245,7 @@ function VouchersPage() {
   }, [allEntries, filter])
 
   const availableCount = allEntries.filter(e => e.uses > 0).length
-  const usedCount = allEntries.filter(e => e.uses === 0).length
+  const usedCount = allEntries.filter(e => e.uses === 0 || (e.source === 'grant' && (e.consumedOrderIds?.length ?? 0) > 0)).length
 
   return (
     <div className="vouchers-page">

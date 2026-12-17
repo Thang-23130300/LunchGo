@@ -138,6 +138,10 @@ const order = orders !== undefined
 }
 
 if (typeof window !== 'undefined') {
+  window.addEventListener('lunchgo:reviews-changed', () => {
+    reviews = loadReviews()
+    notify()
+  })
   window.addEventListener('storage', (event) => {
     if (
       event.key === REVIEWS_STORAGE_KEY ||

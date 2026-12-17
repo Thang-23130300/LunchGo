@@ -58,13 +58,14 @@ function CartPage() {
       : JSON.stringify(getPendingVoucherGrants(userId)),
   () => '',
 )
-  const { banned, tier, maxItemTypes } = useReputation(isAuthenticated ? userId : null)
+  const { banned, tier, maxItemTypes, loading: reputationLoading, error: reputationError, retry: retryReputation } = useReputation(isAuthenticated ? userId : null)
+  const reputationReady = !reputationLoading && !reputationError
 
   // Danh sách productId trong giỏ (mỗi dòng 1 phần tử)
   const cartProductIds = lines.map((l) => l.productId)
   const uniqueItemTypes = new Set(cartProductIds).size
   const itemTypesExceeded = isAuthenticated && !isCartItemTypesValid(cartProductIds, tier)
-  const canProceed = canCheckout && !banned && !itemTypesExceeded
+  const canProceed = canCheckout && reputationReady && !banned && !itemTypesExceeded
   const clearDialog = useRef<HTMLDialogElement>(null)
   const cancelButton = useRef<HTMLButtonElement>(null)
   const emptyHeading = useRef<HTMLHeadingElement>(null)
@@ -280,6 +281,8 @@ function CartPage() {
               </dl>
 
               {/* Cảnh báo reputation */}
+              {reputationLoading && <p role="status">Đang xác nhận điểm uy tín và quyền đặt hàng…</p>}
+              {reputationError && <div role="alert"><p>Chưa xác nhận được điểm uy tín. Vui lòng thử lại trước khi thanh toán.</p><button className="site-button" type="button" onClick={retryReputation}>Thử lại</button></div>}
               {isAuthenticated && banned && (
                 <div className="cart-page__warning cart-page__warning--banned" role="alert">
                   <strong>⛔ Tài khoản bị tạm khóa mua hàng</strong>
@@ -305,7 +308,7 @@ function CartPage() {
             </aside>
           </div>
 
-          {!canProceed && !banned && !itemTypesExceeded && (
+          {!canProceed && reputationReady && !banned && !itemTypesExceeded && (
             <div className="cart-page__warning" role="alert">
               <strong>Không thể thanh toán khi còn món không khả dụng.</strong>
               <p>Hãy xóa món không khả dụng để tiếp tục.</p>

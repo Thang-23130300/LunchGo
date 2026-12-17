@@ -6,6 +6,7 @@ import { getCustomizationProductId } from '@/data/customizationProductMap'
 import { selectCurrentUserId, selectIsAuthenticated } from '@/features/auth/authSlice'
 import { isUserBanned, getReputation, consumeVoucherGrant } from '@/features/reputation/reputationStorage'
 import { isCartItemTypesValid } from '@/features/reputation/reputationRules'
+import { refreshReputationFromOrders } from '@/features/reputation/reputationSync'
 import { clearCart } from '@/features/cart/cartSlice'
 import { catalogLoaded } from '@/features/catalog/catalogSlice'
 import { cacheApiOrder } from '@/features/orders/orderStorage'
@@ -51,6 +52,8 @@ function matchingOrder(order: Order, draft: OnlinePaymentDraft) {
 }
 
 async function recheck(draft: OnlinePaymentDraft) {
+  assertOwner(draft)
+  await refreshReputationFromOrders(draft.order.userId!)
   assertOwner(draft)
   const [products, groups, options] = await Promise.all([
     getProducts(), getJson<OptionGroup[]>('optionGroups'), getJson<CustomizationOption[]>('options'),
@@ -133,7 +136,7 @@ export async function confirmOnlinePayment(original: OnlinePaymentDraft): Promis
     // API đã xác nhận; lỗi cache không được dẫn đến POST lần hai.
     try { cacheApiOrder(order) } catch (error) { console.warn('Order cache failed', error) }
     if (order.voucherCode === 'LUCKY50' && order.discount > 0) {
-      try { consumeVoucherGrant(userId, 'LUCKY50', undefined, order.orderId) }
+      try { consumeVoucherGrant(userId, 'LUCKY50', undefined, order.orderId, order.createdAt) }
       catch (error) { console.warn('Voucher cache failed', error) }
     }
     const state = store.getState()
@@ -141,11 +144,9 @@ export async function confirmOnlinePayment(original: OnlinePaymentDraft): Promis
       // Không xóa giỏ mới nếu người dùng đã sửa giỏ trong lúc chờ API.
       if (getPaymentCartKey(state.cart) === draft.cartKey) {
         store.dispatch(clearCart())
-        // Giữ mã đối soát nếu xóa giỏ không lưu được; lần sau chỉ đọc đơn đã có.
-        if (store.getState().cartPersistence.saved) store.dispatch(replaceOnlinePayment(null))
-      } else {
-        store.dispatch(replaceOnlinePayment(null))
       }
+      // The receipt clears this draft after navigation. Clearing it here
+      // unmounts PaymentView before it can navigate to the saved order.
     }
     return order
   } catch (error) {

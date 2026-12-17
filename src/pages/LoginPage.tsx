@@ -17,7 +17,7 @@ function LoginPage() {
   const restoring = useAppSelector(selectIsRestoringSession)
   const {
     fields, fieldErrors, loading, error, showPassword, setShowPassword,
-    usernameRef, passwordRef, errorRef, changeField, blurField, submit,
+    identifierRef, passwordRef, errorRef, changeField, blurField, submit,
   } = useLoginForm()
   const legacyReturnTo: unknown = (state as { returnTo?: unknown } | null)?.returnTo
   const destination = getLoginDestination(searchParams.has('returnTo') ? searchParams.get('returnTo') : legacyReturnTo)
@@ -34,25 +34,25 @@ function LoginPage() {
         {loading && <p className="visually-hidden" role="status">{restoring ? 'Đang khôi phục phiên đăng nhập…' : 'Đang đăng nhập…'}</p>}
         <form className="login-form" aria-label="Đăng nhập LunchGo" aria-busy={loading} noValidate onSubmit={submit}>
           <div className="login-form__field">
-            <label htmlFor="login-username">Tên đăng nhập</label>
+            <label htmlFor="login-identifier">Email hoặc số điện thoại</label>
             <input
-              ref={usernameRef}
-              id="login-username"
-              name="username"
+              ref={identifierRef}
+              id="login-identifier"
+              name="identifier"
               type="text"
-              placeholder="Nhập tên đăng nhập"
+              placeholder="Nhập email hoặc số điện thoại"
               autoComplete="username"
               autoCapitalize="none"
               spellCheck={false}
               required
-              value={fields.username}
+              value={fields.identifier}
               disabled={loading}
-              aria-invalid={!!fieldErrors.username || invalidCredentials || undefined}
-              aria-describedby={fieldErrors.username ? 'login-username-error' : invalidCredentials ? 'login-api-error' : undefined}
-              onChange={(event) => changeField('username', event.target.value)}
-              onBlur={() => blurField('username')}
+              aria-invalid={!!fieldErrors.identifier || invalidCredentials || undefined}
+              aria-describedby={fieldErrors.identifier ? 'login-identifier-error' : invalidCredentials ? 'login-api-error' : undefined}
+              onChange={(event) => changeField('identifier', event.target.value)}
+              onBlur={() => blurField('identifier')}
             />
-            {fieldErrors.username && <p className="login-form__field-error" id="login-username-error">{fieldErrors.username}</p>}
+            {fieldErrors.identifier && <p className="login-form__field-error" id="login-identifier-error">{fieldErrors.identifier}</p>}
           </div>
           <div className="login-form__field">
             <label htmlFor="login-password">Mật khẩu</label>
@@ -95,7 +95,7 @@ function LoginPage() {
           </button>
           {error && (
             <div ref={errorRef} className="login-form__error" id="login-api-error" role="alert" tabIndex={-1}>
-              <p>{invalidCredentials ? 'Tên đăng nhập hoặc mật khẩu không đúng.' : error.message}</p>
+              <p>{invalidCredentials ? 'Email, số điện thoại hoặc mật khẩu không đúng.' : error.message}</p>
               <button className="site-button" type="submit" disabled={loading}>Thử lại</button>
             </div>
           )}

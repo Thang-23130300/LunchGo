@@ -46,7 +46,9 @@ export function useOrders(userId: number | null) {
           if (cancelled || signal.aborted || currentRequest !== requestId) return
           const valid = filterValidApiOrders(orders)
           // Chỉ giữ đơn thuộc đúng tài khoản (phòng API trả rộng).
-          setApiSnapshot({ userId, orders: valid.filter((order) => order.userId === userId), error: null })
+          const ownOrders = valid.filter((order) => order.userId === userId)
+          syncReputationWithOrders(userId, mergeLocalAndApiOrders(getOrdersByUserId(userId), ownOrders))
+          setApiSnapshot({ userId, orders: ownOrders, error: null })
         })
         .catch(() => {
           if (cancelled || signal.aborted || currentRequest !== requestId) return
@@ -79,14 +81,6 @@ export function useOrders(userId: number | null) {
     ),
     [localOrders, apiSnapshot, userId],
   )
-
-  // Đối soát điểm uy tín: đơn completed/cancelled chưa có event sẽ được
-  // cộng/trừ đúng một lần (guard theo orderId). Người mua không thể tự
-  // xác nhận nhận món; trạng thái chỉ đến từ quầy hoặc dữ liệu kiểm thử.
-  useEffect(() => {
-    if (userId === null || orders.length === 0) return
-    syncReputationWithOrders(userId, orders)
-  }, [userId, orders])
 
   return { orders, apiError: apiSnapshot?.userId === userId ? apiSnapshot.error : null,
     loading: userId !== null && apiSnapshot?.userId !== userId, refresh }

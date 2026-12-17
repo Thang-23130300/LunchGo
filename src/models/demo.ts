@@ -8,7 +8,19 @@ export interface DemoSeedMetadata {
   userModified?: boolean
 }
 
-export type DemoOrderStateHistory = Record<string, Record<string, 'placed' | 'completed' | 'cancelled'>>
+/** IDs from retired account scenarios, not orders placed through Checkout. */
+export function isLegacySampleOrderId(value: unknown): boolean {
+  return typeof value === 'string' && (
+    /^T-ORD-00[1-6]$/.test(value) ||
+    /^DEMO-PERSON[123]-V\d+-U\d+-[A-Z0-9][A-Z0-9_-]*$/.test(value)
+  )
+}
+
+export function isLegacySampleOrder(value: unknown): boolean {
+  if (typeof value !== 'object' || value === null) return false
+  const order = value as { orderId?: unknown; demoSeed?: { source?: unknown } }
+  return order.demoSeed?.source === 'lunchgo-demo' || isLegacySampleOrderId(order.orderId)
+}
 
 /** Chỉ nhận diện các ID từng được ứng dụng cung cấp, không suy đoán theo tên tác giả. */
 export const LEGACY_DEMO_REVIEW_IDS = new Set([
