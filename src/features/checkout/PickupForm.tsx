@@ -54,7 +54,7 @@ export default function PickupForm({ info, visibleError, handleChange, handleBlu
       <p className="checkout-pickup-location">Địa điểm nhận món: Quầy LunchGo. Xuất trình mã nhận món và đến đúng giờ đã chọn.</p>
       <section className="checkout-schedule" aria-label="Lịch nhận món">
         <label htmlFor="pickup-date">Ngày nhận món *</label>
-        <input id="pickup-date" className="form-control" type="date" value={schedule.date} onChange={e => schedule.setDate(e.target.value)} />
+        <input id="pickup-date" className="form-control" type="date" value={schedule.date} min={schedule.today} onChange={e => schedule.setDate(e.target.value)} />
         <p>Số phần FOOD trong giỏ: {schedule.mealCount ?? '—'} / 20</p>
         {schedule.loading && <p role="status">Đang kiểm tra sức chứa…</p>}
         {schedule.error && <p role="alert">{schedule.error}</p>}
@@ -68,7 +68,7 @@ export default function PickupForm({ info, visibleError, handleChange, handleBlu
               return <label key={slot.id} className="checkout-schedule__slot">
                 <input type="radio" name="pickup-slot" checked={schedule.slotId === slot.id} disabled={!available} onChange={() => schedule.setSlotId(slot.id)} />
                 <strong>{slot.startTime} – {slot.endTime}</strong>
-                <span>{!slot.isActive ? 'Ngừng hoạt động' : capacity ? capacity.remainingMeals === 0 ? 'Đã đầy' : 'Còn ' + capacity.remainingMeals + ' phần' : 'Chưa có dữ liệu'}</span>
+                <span>{!slot.isActive ? ((slot as { _pastSlot?: boolean })._pastSlot ? 'Đã qua' : 'Ngừng hoạt động') : capacity ? capacity.remainingMeals === 0 ? 'Đã đầy' : 'Còn ' + capacity.remainingMeals + ' phần' : 'Chưa có dữ liệu'}</span>
                 {slot.isActive && capacity && !capacity.isAvailable && <span>Không đủ sức chứa</span>}
               </label>
             })}

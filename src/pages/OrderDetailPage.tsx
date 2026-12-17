@@ -4,7 +4,7 @@ import { useAppSelector } from '@/app/hooks'
 import { usePageTitle } from '@/app/usePageTitle'
 import { useMenuHref } from '@/app/useMenuHref'
 import { selectCurrentUserId } from '@/features/auth/authSlice'
-import { cancelOrderForUser } from '@/features/orders/orderSync'
+import { cancelOrderForUser, confirmOrderForUser } from '@/features/orders/orderSync'
 import { getOrderFulfillmentType } from '@/features/orders/orderValidation'
 import { useOrders } from '@/features/orders/useOrders'
 import { formatPickupCode } from '@/features/orders/pickupCode'
@@ -49,7 +49,7 @@ type ConfirmDialogProps = {
   title: string
   description: string
   confirmLabel: string
-  confirmVariant: 'cancel'
+  confirmVariant: 'cancel' | 'confirm'
   onConfirm: () => void
 }
 
@@ -111,6 +111,7 @@ function OrderDetails({ orderId, currentUserId }: { orderId: string | undefined;
   usePageTitle(order ? `Đơn hàng ${order.orderId}` : 'Chi tiết đơn hàng')
 
   const cancelDialogRef = useRef<HTMLDialogElement>(null)
+  const confirmDialogRef = useRef<HTMLDialogElement>(null)
   const [updating, setUpdating] = useState(false)
   const [updateError, setUpdateError] = useState('')
   const updatingRef = useRef(false)
@@ -133,6 +134,25 @@ function OrderDetails({ orderId, currentUserId }: { orderId: string | undefined;
       refresh()
     } catch (error) {
       setUpdateError(error instanceof Error ? `Chưa xác nhận hủy đơn: ${error.message}` : 'Chưa thể hủy đơn. Vui lòng thử lại.')
+    } finally {
+      updatingRef.current = false
+      setUpdating(false)
+    }
+  }, [orderId, currentUserId, order, refresh])
+
+  const handleConfirm = useCallback(async () => {
+    if (!orderId || !order || currentUserId === null || updatingRef.current) return
+    updatingRef.current = true
+    setUpdating(true)
+    setUpdateError('')
+    try {
+      const result = await confirmOrderForUser(order, currentUserId)
+      setCancelledOrder(result.order)
+      setUpdateError(!result.cacheSaved || !result.reputationSaved
+        ? 'Đơn đã được xác nhận. Trình duyệt chưa lưu đầy đủ dữ liệu cục bộ; vui lòng tải lại.' : '')
+      refresh()
+    } catch (error) {
+      setUpdateError(error instanceof Error ? `Chưa xác nhận được: ${error.message}` : 'Chưa thể xác nhận. Vui lòng thử lại.')
     } finally {
       updatingRef.current = false
       setUpdating(false)
@@ -174,6 +194,14 @@ function OrderDetails({ orderId, currentUserId }: { orderId: string | undefined;
   const isPlaced = order.status === 'placed'
   const isCompleted = order.status === 'completed'
   const isCancelled = order.status === 'cancelled'
+
+  // Không cho hủy nếu đã thanh toán online thành công.
+  const isPaidOnline = order.paymentMethod === 'online' && order.paymentStatus === 'paid'
+  const canCancel = isPlaced && !isPaidOnline
+
+  // Cho phép tự xác nhận nhận món/nhận hàng nếu đơn thật đang placed.
+  // Đơn demo không hỗ trợ vì không có API thật để cập nhật.
+  const canConfirm = isPlaced && !order.demoSeed
 
   const fulfillmentType = getOrderFulfillmentType(order)
   const isPickup = fulfillmentType === 'pickup'
@@ -410,7 +438,7 @@ function OrderDetails({ orderId, currentUserId }: { orderId: string | undefined;
             </div>
 
             {/* Nút hành động: CHỈ cho phép hủy đơn — không tự xác nhận nhận món */}
-            {isPlaced && (
+            {canCancel && (
               <div className="order-detail__actions">
                 <button
                   type="button"
@@ -419,6 +447,26 @@ function OrderDetails({ orderId, currentUserId }: { orderId: string | undefined;
                   onClick={() => cancelDialogRef.current?.showModal()}
                 >
                   Hủy đơn hàng
+                </button>
+              </div>
+            )}
+
+            {isPaidOnline && isPlaced && (
+              <div className="order-detail__notice">
+                Đơn hàng đã được thanh toán online và không thể hủy.
+              </div>
+            )}
+
+            {/* Nút xác nhận đã nhận món / đã nhận hàng */}
+            {canConfirm && (
+              <div className="order-detail__actions">
+                <button
+                  type="button"
+                  className="order-detail__action-btn order-detail__action-btn--confirm"
+                  disabled={updating}
+                  onClick={() => confirmDialogRef.current?.showModal()}
+                >
+                  {isPickup ? '✅ Xác nhận đã nhận món' : '✅ Xác nhận đã nhận hàng'}
                 </button>
               </div>
             )}
@@ -467,6 +515,20 @@ function OrderDetails({ orderId, currentUserId }: { orderId: string | undefined;
         confirmLabel="Hủy đơn"
         confirmVariant="cancel"
         onConfirm={handleCancel}
+      />
+
+      {/* Dialog xác nhận đã nhận */}
+      <ConfirmDialog
+        dialogRef={confirmDialogRef}
+        title={isPickup ? 'Xác nhận đã nhận món?' : 'Xác nhận đã nhận hàng?'}
+        description={
+          isPickup
+            ? 'Bạn xác nhận đã đến quầy nhận món thành công. Đơn sẽ chuyển sang Hoàn tất và không thể thay đổi.'
+            : 'Bạn xác nhận đã nhận hàng thành công. Đơn sẽ chuyển sang Hoàn tất và không thể thay đổi.'
+        }
+        confirmLabel={isPickup ? 'Đã nhận món' : 'Đã nhận hàng'}
+        confirmVariant="confirm"
+        onConfirm={handleConfirm}
       />
     </section>
   )

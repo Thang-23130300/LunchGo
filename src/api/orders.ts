@@ -48,6 +48,35 @@ export async function getPickupCapacity(pickupDate: string, pickupSlotId: string
   return checkPickupCapacity(pickupDate, slot, requestedMeals, orders.filter(isValidOrder), products)
 }
 
+/**
+ * Tải sức chứa cho TẤT CẢ slot active trong 1 ngày bằng ~4 API calls.
+ * So với getPickupCapacity gọi N lần (34 calls cho 8 slots), hàm này:
+ *   1. GET /pickupSlots          — 1 lần
+ *   2. GET /pickupRules/default  — 1 lần
+ *   3. GET /products             — 1 lần
+ *   4. GET /orders?pickupDate=X  — 1 lần (lấy tất cả đơn của ngày, filter theo slot ở client)
+ */
+export async function getPickupCapacityBatch(
+  pickupDate: string,
+  requestedMeals = 0,
+  signal?: AbortSignal,
+): Promise<{ slots: PickupSlot[]; capacities: PickupCapacity[] }> {
+  if (!isPickupDate(pickupDate)) throw new PickupError('INVALID_DATE', 'Ngày nhận món không hợp lệ.')
+  const [slots, , allOrders, products] = await Promise.all([
+    getPickupSlots(signal),
+    getPickupRules(signal),
+    getOrders({ pickupDate }, signal),
+    getProducts(signal),
+  ])
+  const validOrders = allOrders.filter(isValidOrder)
+  const activeSlots = slots.filter((s) => s.isActive)
+  const capacities = activeSlots.map((slot) => {
+    const slotOrders = validOrders.filter((o) => o.pickupSlotId === slot.id)
+    return checkPickupCapacity(pickupDate, slot, requestedMeals, slotOrders, products)
+  })
+  return { slots: [...slots].sort((a, b) => a.startTime.localeCompare(b.startTime)), capacities }
+}
+
 async function submitPickupOrder(order: PickupOrder, signal?: AbortSignal): Promise<ApiOrder> {
   if (!isValidOrder(order)) throw new PickupError('INVALID_ORDER', 'Cấu trúc đơn nhận tại quầy không hợp lệ.')
   const existing = await findMatchingOrder(order, signal)

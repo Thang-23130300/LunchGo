@@ -344,6 +344,15 @@
       &:disabled { opacity: .5; cursor: not-allowed; }
     }
 
+    &--confirm {
+      background: var(--site-primary);
+      border-color: var(--site-primary);
+      color: white;
+
+      &:hover { background: var(--site-deep); border-color: var(--site-deep); }
+      &:disabled { opacity: .5; cursor: not-allowed; }
+    }
+
     &--review {
       background: #fff;
       border-color: var(--site-border);

@@ -11,7 +11,7 @@
 
 import type { Order } from '@/models'
 import { isValidOrder } from './orderValidation'
-import { getOrderByOrderId, updateOrderStatus as updateApiOrderStatus } from '@/api/orders'
+import { getOrderByOrderId, updateOrderStatus as updateApiOrderStatus, updateOrderPaymentStatus as updateApiPaymentStatus } from '@/api/orders'
 import { cacheApiOrder, getOrderById, updateOrderStatus } from './orderStorage'
 import { applyReputationEvent } from '@/features/reputation/reputationStorage'
 import { getBrowserStorage, type KeyValueStorage } from '@/utils/safeStorage'
@@ -81,4 +81,38 @@ export async function cancelOrderForUser(
     type: 'order_cancelled', orderId: cancelled.orderId, orderTotal: cancelled.total, appliedAt: cancelled.cancelledAt,
   }, storage)
   return { order: cancelled, cacheSaved, reputationSaved: reputation !== null }
+}
+
+/**
+ * Xác nhận đã nhận món / nhận hàng: chuyển đơn sang trạng thái 'completed'.
+ * Chỉ áp dụng cho đơn thật (không phải demo) đang ở trạng thái 'placed'.
+ * Nếu đơn Pickup chưa thanh toán, đồng thời xác nhận đã thanh toán tại quầy.
+ */
+export async function confirmOrderForUser(
+  order: Order,
+  userId: number,
+  storage: KeyValueStorage | undefined = getBrowserStorage(),
+): Promise<{ order: Order; cacheSaved: boolean; reputationSaved: boolean }> {
+  if (!Number.isSafeInteger(userId) || userId <= 0 || order.userId !== userId) throw new Error('Bạn không có quyền xác nhận đơn này.')
+  if (order.status !== 'placed') throw new Error('Chỉ đơn đang chờ xử lý mới có thể xác nhận.')
+  if (order.demoSeed) throw new Error('Đơn demo không thể xác nhận theo cách này.')
+
+  const remote = await getOrderByOrderId(order.orderId)
+  if (!remote) throw new Error('Không tìm thấy đơn trên máy chủ.')
+  if (remote.userId !== userId) throw new Error('Bạn không có quyền xác nhận đơn này.')
+
+  // Nếu Pickup chưa thanh toán, cập nhật thanh toán trước.
+  if (order.fulfillmentType === 'pickup' && remote.paymentStatus === 'unpaid') {
+    await updateApiPaymentStatus(order.orderId, 'paid')
+  }
+
+  const completed = await updateApiOrderStatus(order.orderId, 'completed')
+  if (!isValidOrder(completed) || completed.userId !== userId || completed.status !== 'completed') {
+    throw new Error('Máy chủ chưa xác nhận hoàn tất đơn.')
+  }
+  const cacheSaved = cacheApiOrder(completed, storage)
+  const reputation = applyReputationEvent(userId, {
+    type: 'order_completed', orderId: completed.orderId, orderTotal: completed.total, appliedAt: completed.completedAt,
+  }, storage)
+  return { order: completed, cacheSaved, reputationSaved: reputation !== null }
 }
