@@ -224,7 +224,7 @@ function CartPage() {
               <dl>
                 <div><dt>Số lượng sản phẩm</dt><dd>{totalQuantity}</dd></div>
                 <div><dt>Tiền món ăn</dt><dd>{formatPrice(foodTotal)}</dd></div>
-                <div><dt>Phụ phí Add-on</dt><dd>{formatPrice(addonTotal)}</dd></div>
+                <div><dt>Phụ phí</dt><dd>{formatPrice(addonTotal)}</dd></div>
                 <div className="cart-summary__subtotal"><dt>Tạm tính</dt><dd>{formatPrice(total)}</dd></div>
               </dl>
 
@@ -325,7 +325,7 @@ function CartPage() {
             }}
           >
             <h2 id="clear-cart-title">Xóa toàn bộ giỏ hàng?</h2>
-            <p id="clear-cart-description">Tất cả món và Add-on đã chọn sẽ được xóa khỏi giỏ hàng.</p>
+            <p id="clear-cart-description">Tất cả món và tùy chọn đã chọn sẽ được xóa khỏi giỏ hàng.</p>
             <form method="dialog">
               <button ref={cancelButton} type="submit" value="cancel" className="site-button">Hủy</button>
               <button type="submit" value="clear" className="site-button cart-page__danger">Xóa toàn bộ</button>

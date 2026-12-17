@@ -22,6 +22,7 @@ function AccountIcon({ name }: { name: string }) {
     {name === '/account' && <><circle cx="12" cy="7" r="4" /><path d="M4 22v-3a8 8 0 0 1 16 0v3" /></>}
     {name.endsWith('favorites') && <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z" />}
     {name.endsWith('orders') && <><rect x="5" y="3" width="14" height="18" rx="2" /><path d="M9 8h6M9 12h6M9 16h4" /></>}
+    {name.endsWith('vouchers') && <><rect x="2" y="7" width="20" height="10" rx="2" /><path d="M9 7v10M6 11h.01M6 13h.01" /></>}
     {name === 'logout' && <><path d="M13 3h7v18h-7M3 12h12m-4-4 4 4-4 4" /></>}
   </svg>
 }
@@ -34,17 +35,18 @@ function AccountLayout() {
   const isOrders = useMatch('/account/orders/*') !== null
   const isOrderDetail = useMatch('/account/orders/:orderId') !== null
   const isFavorites = useMatch('/account/favorites') !== null
-  const title = isOrders ? 'Đơn hàng của tôi' : isFavorites ? 'Món yêu thích' : 'Tài khoản của tôi'
+  const isVouchers = useMatch('/account/vouchers') !== null
+  const title = isOrders ? 'Đơn hàng của tôi' : isFavorites ? 'Món yêu thích' : isVouchers ? 'Voucher của tôi' : 'Tài khoản của tôi'
   usePageTitle(title)
   if (!user) return null
 
-  const section = isOrders ? 'Đơn hàng' : isFavorites ? 'Yêu thích' : 'Hồ sơ'
+  const section = isOrders ? 'Đơn hàng' : isFavorites ? 'Yêu thích' : isVouchers ? 'Voucher' : 'Hồ sơ'
   return (
     <section className="account-page" aria-labelledby={isOrderDetail ? undefined : 'account-title'}>
       {!isOrderDetail && <Breadcrumb items={section ? [{ label: 'Tài khoản', to: '/account' }, { label: section }] : [{ label: 'Tài khoản' }]} />}
       {!isOrderDetail && <header className="account-page__heading">
         <h1 id="account-title">{title}</h1>
-        <p>{isOrders ? 'Lịch sử đơn hàng của tài khoản của bạn.' : isFavorites ? 'Các món bạn đã lưu để đặt lại khi cần.' : 'Quản lý thông tin cá nhân và theo dõi các đơn hàng của bạn.'}</p>
+        <p>{isOrders ? 'Lịch sử đơn hàng của tài khoản của bạn.' : isFavorites ? 'Các món bạn đã lưu để đặt lại khi cần.' : isVouchers ? 'Danh sách voucher của tài khoản bạn.' : 'Quản lý thông tin cá nhân và theo dõi các đơn hàng của bạn.'}</p>
       </header>}
       <div className="account-page__grid">
         <aside className="account-sidebar">

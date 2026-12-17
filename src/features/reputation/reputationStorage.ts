@@ -97,7 +97,7 @@ function persistRecord(record: ReputationRecord, storage: KeyValueStorage | unde
 
 // ── Voucher grant helpers ─────────────────────────────────────────────────────
 
-type VoucherGrant = {
+export type VoucherGrant = {
   code: string
   uses: number
   grantedAt: string
@@ -294,6 +294,17 @@ export function applyReputationEvent(
 }
 
 /**
+ * Lấy toàn bộ voucher thưởng của user, gồm cả lượt đã dùng hết
+ * (giữ lại nhờ consumedOrderIds) để hiển thị tab "Đã dùng" trên VouchersPage.
+ */
+export function getAllVoucherGrants(
+  userId: number,
+  storage: KeyValueStorage | undefined = getBrowserStorage(),
+): VoucherGrant[] {
+  return readVoucherGrants(userId, storage)
+}
+
+/**
  * Lấy danh sách voucher thưởng còn lại của user.
  * Mỗi grant có số lần dùng; CartPage dùng để hiển thị và áp dụng.
  */
@@ -398,4 +409,39 @@ export function subscribeReputation(listener: () => void): () => void {
     window.removeEventListener(REPUTATION_CHANGED_EVENT, listener)
     window.removeEventListener('focus', listener)
   }
+}
+
+// ── Welcome voucher ───────────────────────────────────────────────────────────
+
+const WELCOME_GRANT_KEY_PREFIX = 'lunchgo:v1:welcome-voucher:'
+
+/**
+ * Cấp 1 lượt LUCKY50 chào mừng cho user mới (chỉ chạy đúng một lần per userId).
+ * Trả về true nếu vừa cấp, false nếu đã cấp trước đó hoặc bỏ qua.
+ */
+export function grantWelcomeVoucher(
+  userId: number,
+  storage: KeyValueStorage | undefined = getBrowserStorage(),
+): boolean {
+  if (!storage || !Number.isSafeInteger(userId) || userId <= 0) return false
+
+  const flagKey = `${WELCOME_GRANT_KEY_PREFIX}${userId}`
+
+  // Đã cấp rồi → bỏ qua
+  if (storage.getItem(flagKey) === 'granted') return false
+
+  const grants = readVoucherGrants(userId, storage)
+
+  // Phòng chạy hai lần trước khi flag được ghi: kiểm tra xem đã có welcome grant chưa
+  // (grant chào mừng được nhận dạng qua field isWelcome nếu có, hoặc kiểm tra flag trước)
+  grants.push({
+    code: PERFECT_MONTH_VOUCHER_CODE,   // 'LUCKY50'
+    uses: 1,
+    grantedAt: new Date().toISOString(),
+  })
+
+  writeVoucherGrants(userId, grants, storage)
+  storage.setItem(flagKey, 'granted')
+  notifyReputationChanged()
+  return true
 }

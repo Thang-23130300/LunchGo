@@ -1,4 +1,5 @@
 import { Link, NavLink } from 'react-router'
+import lunchGoLogo from '@/assets/branding/lunchgo-logo.webp'
 import type { SiteNavigation } from '@/components/layouts/siteNavigation'
 
 function SiteFooter({ menuHref, compact, navigation }: { menuHref: string; compact: boolean; navigation: SiteNavigation }) {
@@ -11,6 +12,7 @@ function SiteFooter({ menuHref, compact, navigation }: { menuHref: string; compa
           <div className="site-footer__bar">
             <div>
               <Link className="site-brand" to="/" aria-label="LunchGo" state={navigationState}>
+                <span className="site-brand__mark" aria-hidden="true"><img src={lunchGoLogo} alt="" /></span>
                 <span>Lunch <span className="site-brand__accent">Go.</span></span>
               </Link>
               <p className="site-footer__description">Cửa hàng đồ ăn trưa tại tòa nhà văn phòng · Nhận tại quầy hoặc giao tận nơi.</p>
@@ -32,6 +34,7 @@ function SiteFooter({ menuHref, compact, navigation }: { menuHref: string; compa
         <div className="site-footer__columns">
           <div>
             <Link className="site-brand" to="/" state={navigationState} aria-label="LunchGo">
+              <span className="site-brand__mark" aria-hidden="true"><img src={lunchGoLogo} alt="" /></span>
               <span>Lunch <span className="site-brand__accent">Go.</span></span>
             </Link>
             <p className="site-footer__description">

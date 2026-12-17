@@ -49,7 +49,7 @@ const selectCartSummaryMemoized = createSelector(
         0
       )
 
-      // Giá bán thực tế của món (sau giảm giá NEW nếu có), cộng thêm phụ phí add-on.
+      // Giá bán thực tế của món (sau giảm giá NEW nếu có), cộng thêm phụ phí.
       const { effectivePrice: baseEffectivePrice } = product
         ? getProductPricing(product)
         : { effectivePrice: 0 }

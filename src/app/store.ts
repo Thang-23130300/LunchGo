@@ -27,6 +27,7 @@ import type { KeyValueStorage } from '@/utils/safeStorage'
 import { seedDemoDataForUser } from '@/features/demo/seedDemoData'
 import { seedSampleOrders } from '@/data/sampleOrders'
 import { seedSampleReputation } from '@/data/sampleReputation'
+import { grantWelcomeVoucher } from '@/features/reputation/reputationStorage'
 
 const persistence = createSlice({
   name: "cartPersistence",
@@ -177,6 +178,8 @@ export function createAppStore(
         reputationReady
       ) {
         seededUserId = auth.user.id
+        // Cấp 1 lượt LUCKY50 chào mừng cho user mới (idempotent – chỉ chạy đúng 1 lần)
+        grantWelcomeVoucher(auth.user.id, storage)
       }
     }
   })
