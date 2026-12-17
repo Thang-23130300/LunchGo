@@ -1,10 +1,34 @@
 import { useEffect, useMemo, useState } from 'react'
-import { getPickupSlots, getPickupRules, getPickupCapacity } from '@/api'
+import { getPickupCapacityBatch } from '@/api'
 import { calculateMealCount, isPickupDate, MAX_MEALS_PER_SLOT } from '@/features/pickup'
 import type { OrderItem, Product, PickupSlot, PickupCapacity } from '@/models'
 
+/** Trả về ngày hôm nay theo múi giờ Việt Nam, dạng YYYY-MM-DD. */
+export function getTodayVN(): string {
+  return new Intl.DateTimeFormat('sv-SE', {
+    timeZone: 'Asia/Ho_Chi_Minh',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+  }).format(new Date())
+}
+
+/** Trả về giờ:phút hiện tại theo múi giờ Việt Nam, dạng HH:MM. */
+function getNowTimeVN(): string {
+  return new Intl.DateTimeFormat('sv-SE', {
+    timeZone: 'Asia/Ho_Chi_Minh',
+    hour: '2-digit',
+    minute: '2-digit',
+  }).format(new Date())
+}
+
 export function usePickupSchedule(enabled: boolean, items: readonly OrderItem[], products: readonly Product[], initial?: { date: string; slotId: string }) {
-  const [date, updateDate] = useState(() => initial?.date ?? new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Ho_Chi_Minh', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date()))
+  const today = getTodayVN()
+  const [date, updateDate] = useState(() => {
+    const init = initial?.date ?? today
+    // Nếu giá trị khởi tạo là ngày trong quá khứ, dùng hôm nay.
+    return init >= today ? init : today
+  })
   const [slotId, setSlotId] = useState(initial?.slotId ?? '')
   const [revision, setRevision] = useState(0)
   const count = useMemo(() => {
@@ -13,17 +37,18 @@ export function usePickupSchedule(enabled: boolean, items: readonly OrderItem[],
   }, [items, products])
   const key = JSON.stringify([date, count.value, revision])
   const [result, setResult] = useState<{ key: string; slots: PickupSlot[]; capacities: PickupCapacity[]; error: string } | null>(null)
-  const dateValid = isPickupDate(date)
+
+  // Ngày hợp lệ: đúng định dạng VÀ không phải ngày đã qua.
+  const dateValid = isPickupDate(date) && date >= today
+
   useEffect(() => {
     if (!enabled || !dateValid || count.value === null) return
     const controller = new AbortController()
-    const requested = count.value
     const signal = controller.signal
     async function load() {
       try {
-        const [slots] = await Promise.all([getPickupSlots(signal), getPickupRules(signal)])
-        const capacities = await Promise.all(slots.filter(s => s.isActive).map(s => getPickupCapacity(date, s.id, requested, signal)))
-        if (!signal.aborted) setResult({ key, slots: [...slots].sort((a,b) => a.startTime.localeCompare(b.startTime)), capacities, error: '' })
+        const { slots, capacities } = await getPickupCapacityBatch(date, count.value!, signal)
+        if (!signal.aborted) setResult({ key, slots, capacities, error: '' })
       } catch (e) {
         if (!signal.aborted) setResult({ key, slots: [], capacities: [], error: e instanceof Error ? e.message : 'Không thể tải lịch nhận món.' })
       }
@@ -31,10 +56,22 @@ export function usePickupSchedule(enabled: boolean, items: readonly OrderItem[],
     void load()
     return () => controller.abort()
   }, [enabled, date, dateValid, count.value, key])
+
   const current = result?.key === key ? result : null
   const loading = enabled && dateValid && count.value !== null && !current
-  const error = count.error || (!dateValid ? 'Ngày nhận món không hợp lệ.' : current?.error || '')
+
+  // Lọc slot đã qua nếu ngày được chọn là hôm nay.
+  const nowTime = getNowTimeVN()
+  const slots = (current?.slots ?? []).map(slot => {
+    if (date === today && slot.startTime <= nowTime) {
+      return { ...slot, isActive: false, _pastSlot: true } as PickupSlot & { _pastSlot?: boolean }
+    }
+    return slot
+  })
+
+  const dateError = !dateValid ? 'Ngày nhận món phải từ hôm nay trở đi.' : ''
+  const error = count.error || dateError || current?.error || ''
   const capacities = current?.capacities ?? []
-  const valid = enabled && !loading && !error && count.value !== null && count.value <= MAX_MEALS_PER_SLOT && capacities.some(c => c.pickupSlotId === slotId && c.isAvailable)
-  return { date, setDate: (value: string) => { updateDate(value); setSlotId('') }, slotId, setSlotId, mealCount: count.value, slots: current?.slots ?? [], capacities, loading, error, valid, retry: () => setRevision(v => v + 1) }
+  const valid = enabled && !loading && !error && count.value !== null && count.value <= MAX_MEALS_PER_SLOT && capacities.some(c => c.pickupSlotId === slotId && c.isAvailable && slots.find(s => s.id === slotId)?.isActive !== false)
+  return { date, today, setDate: (value: string) => { updateDate(value); setSlotId('') }, slotId, setSlotId, mealCount: count.value, slots, capacities, loading, error, valid, retry: () => setRevision(v => v + 1) }
 }
