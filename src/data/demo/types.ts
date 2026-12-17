@@ -1,4 +1,4 @@
-import type { DemoDataOwner, DemoSeedMetadata, DemoOrderStateHistory, Order, Review } from '@/models'
+import type { DemoDataOwner, DemoSeedMetadata, Review } from '@/models'
 
 /** Nhận xét lịch sử công khai, độc lập với đánh giá người dùng đang đăng nhập gửi. */
 export interface DemoReview extends Omit<Review, 'userId' | 'orderId'> {
@@ -7,16 +7,8 @@ export interface DemoReview extends Omit<Review, 'userId' | 'orderId'> {
 
 export interface DemoProductStat {
   productId: string
-  /** Chưa bao gồm số lượng trong các đơn được khởi tạo bởi bộ dữ liệu này. */
+  /** Lượt mua nền công khai của sản phẩm. */
   baseSoldCount: number
-}
-
-export interface DemoOrderTemplate extends Omit<Order, 'orderId' | 'userId' | 'customer'> {
-  templateId: string
-  deliveryAddress: string
-  note?: string
-  useAccountAddress?: boolean
-  demoSeed: DemoSeedMetadata
 }
 
 export interface DemoDataSet {
@@ -26,6 +18,4 @@ export interface DemoDataSet {
   productIds: string[]
   productStats: DemoProductStat[]
   reviews: DemoReview[]
-  orders: DemoOrderTemplate[]
-  legacyOrderStates?: DemoOrderStateHistory
 }

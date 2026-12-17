@@ -1,6 +1,7 @@
-import type { DemoSeedMetadata, DemoOrderStateHistory, Order, OrderStatus } from '@/models'
+import type { Order, OrderStatus } from '@/models'
+import { isLegacySampleOrder } from '@/models/demo'
 import { getBrowserStorage, readJson, type KeyValueStorage } from '@/utils/safeStorage'
-import { isDemoSeed, isUserId, isValidOrder } from './orderValidation'
+import { isUserId, isValidOrder } from './orderValidation'
 
 /** Khóa cũ chỉ dùng để đọc tương thích dữ liệu trước L07. */
 export const ORDERS_STORAGE_KEY = 'lunchgo:v1:orders'
@@ -15,7 +16,7 @@ function readOrders(key: string, storage: KeyValueStorage | undefined): Order[] 
   const saved = readJson(key, storage)
   if (typeof saved !== 'object' || saved === null || !('version' in saved) || saved.version !== 1 ||
       !('orders' in saved) || !Array.isArray(saved.orders)) return []
-  return saved.orders.filter(isValidOrder)
+  return saved.orders.filter(isValidOrder).filter((order) => !isLegacySampleOrder(order))
 }
 
 function scopedKeys(storage: KeyValueStorage | undefined): string[] {
@@ -30,15 +31,7 @@ function scopedKeys(storage: KeyValueStorage | undefined): string[] {
 }
 
 function mergeOrders(orders: Order[]): Order[] {
-  const unique = [...new Map(orders.map((order) => [JSON.stringify([order.userId, order.orderId]), order])).values()]
-  const versions = new Map<string, number>()
-  for (const order of unique) {
-    if (!order.demoSeed) continue
-    const key = JSON.stringify([order.userId, order.demoSeed.owner])
-    versions.set(key, Math.max(versions.get(key) ?? 0, order.demoSeed.version))
-  }
-  return unique.filter((order) => !order.demoSeed || order.demoSeed.userModified ||
-    order.demoSeed.version === versions.get(JSON.stringify([order.userId, order.demoSeed.owner])))
+  return [...new Map(orders.map((order) => [JSON.stringify([order.userId, order.orderId]), order])).values()]
 }
 
 function loadStoredUserOrders(userId: number | null, storage: KeyValueStorage | undefined): Order[] {
@@ -97,52 +90,6 @@ export function cacheApiOrder(order: Order, storage: KeyValueStorage | undefined
   const next = current.filter((saved) => saved.orderId !== order.orderId)
   next.push(order)
   return persistOrders(getOrdersKey(order.userId), next, storage)
-}
-
-/** Thay phiên bản seed của đúng người phụ trách, giữ đơn tự đặt và trạng thái đã sửa. */
-export function installDemoOrders(
-  userId: number,
-  seed: DemoSeedMetadata,
-  orders: Order[],
-  storage: KeyValueStorage | undefined = getBrowserStorage(),
-  history: DemoOrderStateHistory = {},
-): boolean {
-  if (!isUserId(userId) || !isDemoSeed(seed) || !orders.length ||
-      !orders.every((order) => isValidOrder(order) && order.userId === userId &&
-        order.demoSeed?.owner === seed.owner && order.demoSeed.version === seed.version) ||
-      new Set(orders.map((order) => order.orderId)).size !== orders.length) return false
-  const current = loadStoredUserOrders(userId, storage)
-  if (current.some((order) => order.demoSeed?.owner === seed.owner && order.demoSeed.version > seed.version)) return false
-  const savedReviews = readJson('lunchgo:v1:reviews', storage)
-  const reviewedOrders = new Set<string>()
-  if (typeof savedReviews === 'object' && savedReviews !== null && 'version' in savedReviews &&
-      savedReviews.version === 1 && 'reviews' in savedReviews && Array.isArray(savedReviews.reviews)) {
-    for (const review of savedReviews.reviews) {
-      if (typeof review === 'object' && review !== null && 'userId' in review && review.userId === userId &&
-          'orderId' in review && typeof review.orderId === 'string') reviewedOrders.add(review.orderId)
-    }
-  }
-  const retained: Order[] = []
-  for (const order of current) {
-    if (order.demoSeed?.owner !== seed.owner || order.demoSeed.version === seed.version) {
-      retained.push(order)
-      continue
-    }
-    const prefix = `DEMO-${seed.owner.toUpperCase()}-V${order.demoSeed.version}-U${userId}-`
-    const templateId = order.orderId.startsWith(prefix) ? order.orderId.slice(prefix.length) : ''
-    const originalStatus = history[String(order.demoSeed.version)]?.[templateId]
-    if (order.demoSeed.userModified || reviewedOrders.has(order.orderId) || (originalStatus && order.status !== originalStatus)) {
-      retained.push({ ...order, demoSeed: { ...order.demoSeed, userModified: true } })
-    }
-  }
-  const next = new Map(retained.map((order) => [order.orderId, order]))
-  for (const order of orders) {
-    const existing = next.get(order.orderId)
-    if (existing && (existing.demoSeed?.owner !== seed.owner || existing.demoSeed.version !== seed.version)) return false
-    if (!existing) next.set(order.orderId, order)
-  }
-  const merged = [...next.values()]
-  return JSON.stringify(merged) === JSON.stringify(current) || persistOrders(getOrdersKey(userId), merged, storage)
 }
 
 /** Không trả đơn khách hoặc đơn thuộc tài khoản khác. */

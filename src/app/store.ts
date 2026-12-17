@@ -24,10 +24,8 @@ import {
 } from '@/features/cart/cartStorage'
 import { getBrowserStorage } from '@/utils/safeStorage'
 import type { KeyValueStorage } from '@/utils/safeStorage'
-import { seedDemoDataForUser } from '@/features/demo/seedDemoData'
-import { seedSampleOrders } from '@/data/sampleOrders'
-import { seedSampleReputation } from '@/data/sampleReputation'
 import { grantWelcomeVoucher } from '@/features/reputation/reputationStorage'
+import { clearLegacySamples } from '@/features/demo/clearLegacySamples'
 
 const persistence = createSlice({
   name: "cartPersistence",
@@ -38,6 +36,7 @@ const persistence = createSlice({
 export function createAppStore(
   storage: KeyValueStorage | undefined = getBrowserStorage(),
 ) {
+  clearLegacySamples(storage)
   const cartSession: Middleware<{}, { auth: AuthState; cart: CartState }> = (api) => (next) => (action) => {
     const before = api.getState()
     if (typeof action === 'object' && action !== null && 'type' in action &&
@@ -89,8 +88,6 @@ export function createAppStore(
   // null tương ứng với Guest.
   let previousUserId: number | null = null
 
-  let seededUserId: number | null = null
-
   // Lưu giỏ hàng Guest khi khởi tạo.
   appStore.dispatch(persistence.actions.setSaved(saveCart(previousCart, storage, previousUserId)))
   saveAuthTokens(previousAuthTokens, storage)
@@ -127,6 +124,11 @@ export function createAppStore(
       previousUserId = currentUserId
       previousCart = nextCart
 
+      if (currentUserId !== null) {
+        try { grantWelcomeVoucher(currentUserId, storage) }
+        catch { /* Keep login usable when browser storage is blocked. */ }
+      }
+
       appStore.dispatch(replaceCart(nextCart))
       const nextPayment = currentUserId === null ? null : loadOnlinePayment(currentUserId, storage)
       previousPayment = nextPayment
@@ -150,38 +152,6 @@ export function createAppStore(
       appStore.dispatch(persistence.actions.setSaved(saveCart(currentCart, storage, currentUserId)))
     }
 
-    // Giữ nguyên cơ chế khởi tạo dữ liệu demo.
-    const auth = appStore.getState().auth
-
-    if (auth.status !== 'authenticated' || !auth.user) {
-      seededUserId = null
-    } else if (seededUserId !== auth.user.id) {
-      const ownDataReady = seedDemoDataForUser(
-        auth.user,
-        storage,
-      )
-
-      const teammateDataReady = seedSampleOrders(
-        auth.user.id,
-        storage,
-        auth.user,
-      )
-
-      const reputationReady = seedSampleReputation(
-        auth.user.id,
-        storage,
-      )
-
-      if (
-        ownDataReady &&
-        teammateDataReady &&
-        reputationReady
-      ) {
-        seededUserId = auth.user.id
-        // Cấp 1 lượt LUCKY50 chào mừng cho user mới (idempotent – chỉ chạy đúng 1 lần)
-        grantWelcomeVoucher(auth.user.id, storage)
-      }
-    }
   })
 
   return appStore

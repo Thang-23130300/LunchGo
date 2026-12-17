@@ -7,7 +7,6 @@ type RegisterStatus = 'idle' | 'loading' | 'success' | 'error'
 const INITIAL_FIELDS: RegisterFields = {
   fullName: '',
   email: '',
-  username: '',
   phone: '',
   password: '',
   confirmPassword: '',
@@ -80,7 +79,6 @@ export function useRegisterForm() {
           firstName: firstName!,
           lastName: lastName.join(' '),
           email: fields.email.trim(),
-          username: fields.username.trim(),
           phone: fields.phone.trim(),
           password: fields.password,
         },

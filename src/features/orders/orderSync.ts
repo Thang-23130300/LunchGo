@@ -10,7 +10,7 @@
  */
 
 import type { Order } from '@/models'
-import { isValidOrder } from './orderValidation'
+import { getOrderFulfillmentType, isValidOrder } from './orderValidation'
 import { getOrderByOrderId, updateOrderStatus as updateApiOrderStatus, updateOrderPaymentStatus as updateApiPaymentStatus } from '@/api/orders'
 import { cacheApiOrder, getOrderById, updateOrderStatus } from './orderStorage'
 import { applyReputationEvent } from '@/features/reputation/reputationStorage'
@@ -86,7 +86,7 @@ export async function cancelOrderForUser(
 /**
  * Xác nhận đã nhận món / nhận hàng: chuyển đơn sang trạng thái 'completed'.
  * Chỉ áp dụng cho đơn thật (không phải demo) đang ở trạng thái 'placed'.
- * Nếu đơn Pickup chưa thanh toán, đồng thời xác nhận đã thanh toán tại quầy.
+ * Xác nhận thanh toán tại quầy/COD trước khi hoàn thành đơn.
  */
 export async function confirmOrderForUser(
   order: Order,
@@ -101,8 +101,7 @@ export async function confirmOrderForUser(
   if (!remote) throw new Error('Không tìm thấy đơn trên máy chủ.')
   if (remote.userId !== userId) throw new Error('Bạn không có quyền xác nhận đơn này.')
 
-  // Nếu Pickup chưa thanh toán, cập nhật thanh toán trước.
-  if (order.fulfillmentType === 'pickup' && remote.paymentStatus === 'unpaid') {
+  if (getOrderFulfillmentType(remote) !== undefined && remote.paymentStatus === 'unpaid') {
     await updateApiPaymentStatus(order.orderId, 'paid')
   }
 

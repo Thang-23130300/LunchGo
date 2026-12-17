@@ -1,6 +1,6 @@
 
 import type { Review } from '@/models/review'
-import { LEGACY_DEMO_REVIEW_IDS } from '@/models/demo'
+import { LEGACY_DEMO_REVIEW_IDS, isLegacySampleOrderId } from '@/models/demo'
 import {
   getBrowserStorage,
   readJson,
@@ -58,7 +58,7 @@ export function loadReviews(
   const seen = new Set<string>()
 
   return saved.reviews.filter(isValidReview).filter((review) => {
-    if (LEGACY_DEMO_REVIEW_IDS.has(review.id)) return false
+    if (LEGACY_DEMO_REVIEW_IDS.has(review.id) || isLegacySampleOrderId(review.orderId)) return false
     const key = JSON.stringify([
       review.userId,
       review.orderId,

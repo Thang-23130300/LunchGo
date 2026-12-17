@@ -9,10 +9,10 @@ export function useLoginForm() {
   const dispatch = useAppDispatch()
   const loading = useAppSelector(selectAuthLoading)
   const error = useAppSelector(selectAuthError)
-  const [fields, setFields] = useState<LoginFields>({ username: '', password: '' })
+  const [fields, setFields] = useState<LoginFields>({ identifier: '', password: '' })
   const [fieldErrors, setFieldErrors] = useState<LoginFieldErrors>({})
   const [showPassword, setShowPassword] = useState(false)
-  const usernameRef = useRef<HTMLInputElement>(null)
+  const identifierRef = useRef<HTMLInputElement>(null)
   const passwordRef = useRef<HTMLInputElement>(null)
   const errorRef = useRef<HTMLDivElement>(null)
   const submitted = useRef(false)
@@ -46,13 +46,13 @@ export function useLoginForm() {
     submitted.current = true
     const errors = validateLoginFields(fields)
     setFieldErrors(errors)
-    if (errors.username || errors.password) {
-      if (errors.username) usernameRef.current?.focus()
+    if (errors.identifier || errors.password) {
+      if (errors.identifier) identifierRef.current?.focus()
       else passwordRef.current?.focus()
       return
     }
 
-    const task = dispatch(login({ username: fields.username.trim(), password: fields.password }))
+    const task = dispatch(login({ identifier: fields.identifier.trim(), password: fields.password }))
     request.current = task
     await task
     if (request.current === task) request.current = null
@@ -60,6 +60,6 @@ export function useLoginForm() {
 
   return {
     fields, fieldErrors, loading, error, showPassword, setShowPassword,
-    usernameRef, passwordRef, errorRef, changeField, blurField, submit,
+    identifierRef, passwordRef, errorRef, changeField, blurField, submit,
   }
 }

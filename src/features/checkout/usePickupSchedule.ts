@@ -4,26 +4,33 @@ import { calculateMealCount, isPickupDate, MAX_MEALS_PER_SLOT } from '@/features
 import type { OrderItem, Product, PickupSlot, PickupCapacity } from '@/models'
 
 /** Trả về ngày hôm nay theo múi giờ Việt Nam, dạng YYYY-MM-DD. */
-export function getTodayVN(): string {
+export function getTodayVN(now = new Date()): string {
   return new Intl.DateTimeFormat('sv-SE', {
     timeZone: 'Asia/Ho_Chi_Minh',
     year: 'numeric',
     month: '2-digit',
     day: '2-digit',
-  }).format(new Date())
+  }).format(now)
 }
 
 /** Trả về giờ:phút hiện tại theo múi giờ Việt Nam, dạng HH:MM. */
-function getNowTimeVN(): string {
+function getNowTimeVN(now = new Date()): string {
   return new Intl.DateTimeFormat('sv-SE', {
     timeZone: 'Asia/Ho_Chi_Minh',
     hour: '2-digit',
     minute: '2-digit',
-  }).format(new Date())
+    hourCycle: 'h23',
+  }).format(now)
 }
 
 export function usePickupSchedule(enabled: boolean, items: readonly OrderItem[], products: readonly Product[], initial?: { date: string; slotId: string }) {
-  const today = getTodayVN()
+  const [now, setNow] = useState(() => new Date())
+  useEffect(() => {
+    if (!enabled) return
+    const timer = window.setInterval(() => setNow(new Date()), 1000)
+    return () => window.clearInterval(timer)
+  }, [enabled])
+  const today = getTodayVN(now)
   const [date, updateDate] = useState(() => {
     const init = initial?.date ?? today
     // Nếu giá trị khởi tạo là ngày trong quá khứ, dùng hôm nay.
@@ -61,7 +68,7 @@ export function usePickupSchedule(enabled: boolean, items: readonly OrderItem[],
   const loading = enabled && dateValid && count.value !== null && !current
 
   // Lọc slot đã qua nếu ngày được chọn là hôm nay.
-  const nowTime = getNowTimeVN()
+  const nowTime = getNowTimeVN(now)
   const slots = (current?.slots ?? []).map(slot => {
     if (date === today && slot.startTime <= nowTime) {
       return { ...slot, isActive: false, _pastSlot: true } as PickupSlot & { _pastSlot?: boolean }

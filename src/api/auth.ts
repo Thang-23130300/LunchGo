@@ -13,9 +13,9 @@ export class AuthError extends Error {
   }
 }
 
-type AuthEndpoint = '/auth/login' | '/auth/me' | '/auth/refresh' | '/users/add'
+type AuthEndpoint = '/auth/login' | '/auth/me' | '/auth/refresh' | '/users/add' | `/users?${string}`
 
-// Auth uses its own host; product/order requests continue to use JSON Server.
+// Authentication uses DummyJSON; product/order requests keep using JSON Server.
 export async function authRequest(
   endpoint: AuthEndpoint,
   init: RequestInit,
@@ -34,7 +34,7 @@ export async function authRequest(
 
     if (!response.ok) {
       if (endpoint === '/auth/login' && (response.status === 400 || response.status === 401)) {
-        throw new AuthError('INVALID_CREDENTIALS', 'Tên đăng nhập hoặc mật khẩu chưa đúng.', response.status)
+        throw new AuthError('INVALID_CREDENTIALS', 'Email, số điện thoại hoặc mật khẩu chưa đúng.', response.status)
       }
       if (response.status === 401 || response.status === 403) {
         throw new AuthError('UNAUTHORIZED', 'Phiên đăng nhập không hợp lệ hoặc đã hết hạn.', response.status)

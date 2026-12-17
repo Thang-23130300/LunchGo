@@ -16,12 +16,15 @@
  *   - Người mua KHÔNG tự xác nhận đã nhận món. Trạng thái 'completed'
  *     chỉ đến từ quầy / dữ liệu kiểm thử có kiểm soát.
  *   - Sự kiện no_pickup KHÔNG suy ra từ trạng thái đơn; nó được ghi
- *     bằng dữ liệu kiểm thử riêng (xem sampleReputation.ts).
+ *     bằng sự kiện riêng khi phát sinh nghiệp vụ này.
  */
 
 import type { Order } from '@/models'
 import { getBrowserStorage, type KeyValueStorage } from '@/utils/safeStorage'
-import { applyReputationEvent, getReputation } from './reputationStorage'
+import { getOrders } from '@/api/orders'
+import { getOrdersByUserId } from '@/features/orders/orderStorage'
+import { filterValidApiOrders, mergeLocalAndApiOrders } from '@/features/orders/orderSync'
+import { applyReputationEvent, consumeVoucherGrant, getReputation, reconcileVoucherGrantHistory } from './reputationStorage'
 
 /** Thời điểm nghiệp vụ dùng để đối soát điểm của một đơn. */
 function eventAppliedAt(order: Order): string {
@@ -61,24 +64,41 @@ export function syncReputationWithOrders(
   let applied = 0
   for (const { order } of pending) {
     if (order.status === 'completed') {
-      applyReputationEvent(userId, {
+      const saved = applyReputationEvent(userId, {
         type: 'order_completed',
         orderId: order.orderId,
         orderTotal: order.total,
         appliedAt: order.completedAt,
         note: order.demoSeed ? 'Đơn demo hoàn tất' : undefined,
       }, storage)
+      if (!saved) throw new Error('Không thể lưu điểm uy tín. Vui lòng kiểm tra quyền lưu trữ trình duyệt.')
       applied++
     } else {
-      applyReputationEvent(userId, {
+      const saved = applyReputationEvent(userId, {
         type: 'order_cancelled',
         orderId: order.orderId,
         orderTotal: order.total,
         appliedAt: order.cancelledAt,
         note: order.demoSeed ? 'Đơn demo bị hủy' : undefined,
       }, storage)
+      if (!saved) throw new Error('Không thể lưu điểm uy tín. Vui lòng kiểm tra quyền lưu trữ trình duyệt.')
       applied++
     }
   }
+  // Keep the original entitlement dates when reconstructing imported history.
+  getReputation(userId, storage)
+  reconcileVoucherGrantHistory(userId, orders, storage)
+  for (const order of [...orders].sort((a, b) => Date.parse(a.createdAt) - Date.parse(b.createdAt))) {
+    if (order.userId !== userId || order.status === 'cancelled' ||
+        order.voucherCode !== 'LUCKY50' || order.discount <= 0) continue
+    consumeVoucherGrant(userId, 'LUCKY50', storage, order.orderId, order.createdAt)
+  }
   return applied
+}
+
+/** Always verify the account's history before a new order is submitted. */
+export async function refreshReputationFromOrders(userId: number, storage: KeyValueStorage | undefined = getBrowserStorage()) {
+  const orders = filterValidApiOrders(await getOrders({ userId })).filter((order) => order.userId === userId)
+  syncReputationWithOrders(userId, mergeLocalAndApiOrders(getOrdersByUserId(userId, storage), orders), storage)
+  return getReputation(userId, storage)
 }

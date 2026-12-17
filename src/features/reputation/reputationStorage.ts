@@ -11,6 +11,7 @@
  */
 
 import type { ReputationEvent, ReputationRecord, PerfectMonthRecord } from '@/models/reputation'
+import type { Order } from '@/models/order'
 import { PERFECT_MONTH_VOUCHER_CODE, PERFECT_MONTH_VOUCHER_USES } from '@/models/reputation'
 import { getBrowserStorage, readJson, type KeyValueStorage } from '@/utils/safeStorage'
 import {
@@ -102,6 +103,8 @@ export type VoucherGrant = {
   uses: number
   grantedAt: string
   consumedOrderIds?: string[]
+  origin?: 'welcome' | 'perfect_month'
+  rewardMonth?: string
 }
 
 function readVoucherGrants(userId: number, storage: KeyValueStorage | undefined): VoucherGrant[] {
@@ -156,15 +159,17 @@ function tryGrantPerfectMonthVoucher(
 
   if (!isPerfectMonth(record, prevYearMonth, now)) return false
 
-  // Cấp voucher
+  // The monthly entitlement starts on the first day, even when history is loaded later.
   const grants = readVoucherGrants(record.userId, storage)
+  if (grants.some((grant) => grant.origin === 'perfect_month' && grant.rewardMonth === prevYearMonth)) return true
   grants.push({
     code: PERFECT_MONTH_VOUCHER_CODE,
     uses: PERFECT_MONTH_VOUCHER_USES,
-    grantedAt: now.toISOString(),
+    grantedAt: new Date(now.getFullYear(), now.getMonth(), 1).toISOString(),
+    origin: 'perfect_month',
+    rewardMonth: prevYearMonth,
   })
-  writeVoucherGrants(record.userId, grants, storage)
-  return true
+  return writeVoucherGrants(record.userId, grants, storage)
 }
 
 // ── Hồi phục ban & kiểm tra voucher đầu tháng ────────────────────────────────
@@ -324,6 +329,7 @@ export function consumeVoucherGrant(
   code: string,
   storage: KeyValueStorage | undefined = getBrowserStorage(),
   orderId?: string,
+  orderCreatedAt?: string,
 ): boolean {
   const grants = readVoucherGrants(userId, storage)
 
@@ -340,9 +346,11 @@ export function consumeVoucherGrant(
     return true
   }
 
-  // Tìm voucher còn lượt sử dụng.
+  const usedAt = orderCreatedAt === undefined ? Date.now() : Date.parse(orderCreatedAt)
+  if (!Number.isFinite(usedAt)) return false
+  // A new grant cannot pay for an order placed before that grant existed.
   const idx = grants.findIndex(
-    (g) => g.code === code && g.uses > 0,
+    (g) => g.code === code && g.uses > 0 && Date.parse(g.grantedAt) <= usedAt,
   )
 
   if (idx === -1) return false
@@ -415,6 +423,52 @@ export function subscribeReputation(listener: () => void): () => void {
 
 const WELCOME_GRANT_KEY_PREFIX = 'lunchgo:v1:welcome-voucher:'
 
+/** Migrate old grant metadata and repair only uses proven to predate a welcome grant. */
+export function reconcileVoucherGrantHistory(
+  userId: number,
+  orders: readonly Order[],
+  storage: KeyValueStorage | undefined = getBrowserStorage(),
+): boolean {
+  if (!storage) return false
+  const record = readJson(getReputationKey(userId), storage)
+  const ownOrders = new Map(orders.filter((order) => order.userId === userId).map((order) => [order.orderId, order]))
+  const grants = readVoucherGrants(userId, storage)
+  let changed = false
+  const next = grants.map((saved) => {
+    let grant = saved
+    const initialUses = saved.uses + (saved.consumedOrderIds?.length ?? 0)
+    if (!saved.origin && saved.code === PERFECT_MONTH_VOUCHER_CODE) {
+      const rewardMonth = previousYearMonth(new Date(saved.grantedAt))
+      if (initialUses === PERFECT_MONTH_VOUCHER_USES && isValidRecord(record) && record.perfectMonths.some((month) => month.yearMonth === rewardMonth)) {
+        const date = new Date(saved.grantedAt)
+        grant = { ...saved, origin: 'perfect_month', rewardMonth, grantedAt: new Date(date.getFullYear(), date.getMonth(), 1).toISOString() }
+      } else if (initialUses === 1) {
+        // Old welcome grants have one total use; the raw flag is not JSON.
+        try {
+          if (storage.getItem(getWelcomeKey(userId)) === 'granted') grant = { ...saved, origin: 'welcome' }
+        } catch { /* A blocked storage cannot be migrated. */ }
+      }
+    }
+    if (grant.origin === 'welcome' && grant.consumedOrderIds) {
+      const ids = grant.consumedOrderIds.filter((id) => {
+        const order = ownOrders.get(id)
+        return !order || Date.parse(order.createdAt) >= Date.parse(grant.grantedAt)
+      })
+      if (ids.length !== grant.consumedOrderIds.length) grant = { ...grant, uses: grant.uses + grant.consumedOrderIds.length - ids.length, consumedOrderIds: ids }
+    }
+    changed ||= grant !== saved
+    return grant
+  })
+  if (!changed) return true
+  const saved = writeVoucherGrants(userId, next, storage)
+  if (saved) notifyReputation()
+  return saved
+}
+
+function getWelcomeKey(userId: number): string {
+  return `${WELCOME_GRANT_KEY_PREFIX}${userId}`
+}
+
 /**
  * Cấp 1 lượt LUCKY50 chào mừng cho user mới (chỉ chạy đúng một lần per userId).
  * Trả về true nếu vừa cấp, false nếu đã cấp trước đó hoặc bỏ qua.
@@ -425,23 +479,21 @@ export function grantWelcomeVoucher(
 ): boolean {
   if (!storage || !Number.isSafeInteger(userId) || userId <= 0) return false
 
-  const flagKey = `${WELCOME_GRANT_KEY_PREFIX}${userId}`
+  const flagKey = getWelcomeKey(userId)
 
   // Đã cấp rồi → bỏ qua
-  if (storage.getItem(flagKey) === 'granted') return false
-
-  const grants = readVoucherGrants(userId, storage)
-
-  // Phòng chạy hai lần trước khi flag được ghi: kiểm tra xem đã có welcome grant chưa
-  // (grant chào mừng được nhận dạng qua field isWelcome nếu có, hoặc kiểm tra flag trước)
-  grants.push({
-    code: PERFECT_MONTH_VOUCHER_CODE,   // 'LUCKY50'
-    uses: 1,
-    grantedAt: new Date().toISOString(),
-  })
-
-  writeVoucherGrants(userId, grants, storage)
-  storage.setItem(flagKey, 'granted')
-  notifyReputationChanged()
-  return true
+  try {
+    if (storage.getItem(flagKey) === 'granted') return false
+    const grants = readVoucherGrants(userId, storage)
+    // If the voucher saved but the marker failed, do not issue a second grant.
+    if (grants.some((grant) => grant.origin === 'welcome')) {
+      try { storage.setItem(flagKey, 'granted') } catch { /* Retry the marker next login. */ }
+      return false
+    }
+    grants.push({ code: PERFECT_MONTH_VOUCHER_CODE, uses: 1, grantedAt: new Date().toISOString(), origin: 'welcome' })
+    if (!writeVoucherGrants(userId, grants, storage)) return false
+    try { storage.setItem(flagKey, 'granted') } catch { /* The saved grant itself prevents duplication. */ }
+    notifyReputation()
+    return true
+  } catch { return false }
 }

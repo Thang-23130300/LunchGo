@@ -1,6 +1,5 @@
 export interface RegisterFields {
   fullName: string
-  username: string
   email: string
   phone: string
   password: string
@@ -21,21 +20,15 @@ export function validateRegisterFields(fields: RegisterFields): RegisterFieldErr
     errors.email = 'Email không hợp lệ.'
   }
 
-  if (!fields.username.trim()) {
-    errors.username = 'Vui lòng nhập tên đăng nhập.'
-  } else if (!/^[A-Za-z0-9_]{3,30}$/.test(fields.username.trim())) {
-    errors.username = 'Dùng 3–30 ký tự chữ không dấu, số hoặc dấu gạch dưới.'
-  }
-
   if (!fields.phone.trim()) errors.phone = 'Vui lòng nhập số điện thoại.'
   else if (!/^(?:0\d{9}|\+84\d{9})$/.test(fields.phone.trim())) {
     errors.phone = 'Nhập 10 chữ số bắt đầu bằng 0 hoặc +84 và 9 chữ số.'
   }
 
-  if (!fields.password) {
+  if (!fields.password.trim()) {
     errors.password = 'Vui lòng nhập mật khẩu.'
-  } else if (fields.password.length < 8) {
-    errors.password = 'Mật khẩu phải có ít nhất 8 ký tự.'
+  } else if (fields.password.length < 8 || fields.password.length > 256) {
+    errors.password = 'Mật khẩu phải có từ 8 đến 256 ký tự.'
   }
 
   if (!fields.confirmPassword) {

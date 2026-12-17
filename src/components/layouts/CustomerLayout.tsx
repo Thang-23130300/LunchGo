@@ -5,6 +5,7 @@ import SiteHeader from '@/components/SiteHeader'
 import { selectAuthLoading, selectCurrentUser } from '@/features/auth/authSlice'
 import { createSiteNavigation } from './siteNavigation'
 import { buildLoginHref } from '@/features/auth/loginForm'
+import { useOrders } from '@/features/orders/useOrders'
 
 function CustomerLayout({ loading = false }: { loading?: boolean }) {
   const location = useLocation()
@@ -13,6 +14,8 @@ function CustomerLayout({ loading = false }: { loading?: boolean }) {
   const isProduct = useMatch('/product/:id') !== null
   const isAccountUI = /^\/(login|register|account)(\/|$)/.test(location.pathname)
   const user = useAppSelector(selectCurrentUser)
+  // Reconcile API history before the customer visits Account or Orders.
+  useOrders(user?.id ?? null)
   const authLoading = useAppSelector(selectAuthLoading)
   const cartQuantity = useAppSelector((state) =>
     state.cart.items.reduce((quantity, item) => quantity + item.quantity, 0),

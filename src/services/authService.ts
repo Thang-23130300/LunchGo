@@ -61,34 +61,51 @@ function validateExpiry(expiresInMins: number | undefined) {
   }
 }
 
+/** DummyJSON logs in with username; resolve the form's email/phone from public demo profiles. */
+async function resolveUsername(identifier: string, signal?: AbortSignal): Promise<string> {
+  const data = await authRequest('/users?limit=0&select=username,email,phone', { method: 'GET' }, signal)
+  if (!isRecord(data) || !Array.isArray(data.users) || !data.users.every((user) =>
+    isRecord(user) && typeof user.username === 'string' && user.username.trim() &&
+    typeof user.email === 'string' && typeof user.phone === 'string',
+  )) throw new AuthError('INVALID_RESPONSE', 'Danh sách tài khoản mẫu trả về không hợp lệ.')
+
+  const email = identifier.toLowerCase()
+  const phoneKey = (phone: string) => phone.replace(/\D/g, '')
+  const matches = data.users.filter((user) => identifier.includes('@')
+    ? user.email.toLowerCase() === email
+    : phoneKey(user.phone) === phoneKey(identifier))
+  if (matches.length !== 1) throw new AuthError('INVALID_CREDENTIALS', 'Email, số điện thoại hoặc mật khẩu chưa đúng.')
+  return matches[0].username
+}
+
 export const authService: AuthService = {
   async register(credentials, signal) {
-    const username = credentials.username.trim()
     const email = credentials.email.trim()
     const firstName = credentials.firstName.trim()
     const lastName = credentials.lastName.trim()
-    if (!username || !credentials.password || !email || !firstName) {
+    if (!credentials.password || !email || !firstName || !credentials.phone?.trim()) {
       throw new AuthError('INVALID_INPUT', 'Vui lòng điền đầy đủ thông tin đăng ký.')
     }
     const data = await authRequest('/users/add', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ username, password: credentials.password, email, firstName, lastName, phone: credentials.phone }),
+      body: JSON.stringify({ username: email, password: credentials.password, email, firstName, lastName, phone: credentials.phone }),
     }, signal)
-    // /users/add is a simulation and may omit the avatar field.
+    // DummyJSON /users/add only simulates registration and may omit the avatar field.
     return readUser(isRecord(data) ? { ...data, image: typeof data.image === 'string' ? data.image : '' } : data)
   },
 
   async login(credentials, signal) {
-    const username = credentials.username.trim()
-    if (!username || !credentials.password.trim()) {
-      throw new AuthError('INVALID_INPUT', 'Vui lòng nhập tên đăng nhập và mật khẩu.')
+    const identifier = credentials.identifier.trim()
+    if (!identifier || !credentials.password.trim()) {
+      throw new AuthError('INVALID_INPUT', 'Vui lòng nhập email hoặc số điện thoại và mật khẩu.')
     }
     validateExpiry(credentials.expiresInMins)
+    const username = await resolveUsername(identifier, signal)
     const data = await authRequest('/auth/login', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ ...credentials, username }),
+      body: JSON.stringify({ username, password: credentials.password, expiresInMins: credentials.expiresInMins }),
     }, signal)
     return { user: applyProfileExtras(readUser(data)), tokens: readTokens(data) }
   },
