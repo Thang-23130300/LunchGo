@@ -37,6 +37,9 @@ import { getCartOptionGroups, validateCartOptions } from '@/features/cart/cartOp
 import PickupForm from '@/features/checkout/PickupForm'
 import { usePickupSchedule } from '@/features/checkout/usePickupSchedule'
 import DeliveryForm from '@/features/checkout/DeliveryForm'
+import 'bootstrap-icons/font/bootstrap-icons.css'
+import '@fortawesome/fontawesome-free/css/fontawesome.min.css'
+import '@fortawesome/fontawesome-free/css/solid.min.css'
 import '../styles/checkout.scss'
 import { useSyncExternalStore } from 'react'
 import {
@@ -220,7 +223,7 @@ function OrderSummary({
               <span>Tiền món</span>
               <span>{formatPrice(total - items.reduce((sum, item) => sum + item.quantity * item.selectedOptions.reduce((n, option) => n + option.additionalPrice, 0), 0))}</span>
             </div>
-            <div className="checkout-summary__row"><span>Phụ phí Add-on</span><span>{formatPrice(items.reduce((sum, item) => sum + item.quantity * item.selectedOptions.reduce((n, option) => n + option.additionalPrice, 0), 0))}</span></div>
+            <div className="checkout-summary__row"><span>Phụ phí</span><span>{formatPrice(items.reduce((sum, item) => sum + item.quantity * item.selectedOptions.reduce((n, option) => n + option.additionalPrice, 0), 0))}</span></div>
             <div className="checkout-summary__row"><span>Tạm tính</span><span>{formatPrice(total)}</span>
             </div>
             {discount > 0 && appliedVoucher && (
@@ -282,9 +285,6 @@ function OrderResult({ order, menuHref, pickupSlotLabel }: OrderResultProps) {
           <h1 ref={headingRef} tabIndex={-1} className="order-result__heading">{order.paymentMethod === 'online' ? 'Thanh toán thành công!' : 'Đặt hàng thành công!'}</h1>
           <p className="order-result__thank-you">Cảm ơn bạn đã lựa chọn LunchGo.</p>
 
-          <div className="order-result__notice">
-            Đây là đơn hàng minh họa. Không có giao dịch tiền thật và không có đơn hàng thực tế được tạo.
-          </div>
 
           <div className="order-result__card">
             <div className="order-result__card-header">
@@ -793,8 +793,8 @@ function AccountCheckout() {
                 <fieldset className="checkout-fulfillment" disabled={submitting}>
                   <legend className="checkout-form-card__section-title">1. Hình thức nhận món</legend>
                   <div className="checkout-fulfillment__options">
-                    <label><input type="radio" name="fulfillment" checked={mode === 'pickup'} onChange={() => { invalidateUnsentPayment(); setMode('pickup'); setOnline(false) }} /> <span className="checkout-method-icon" aria-hidden="true">▣</span><span><strong>Nhận tại quầy</strong><small>Click & Collect</small></span></label>
-                    <label><input type="radio" name="fulfillment" checked={mode === 'delivery'} onChange={() => { invalidateUnsentPayment(); setMode('delivery'); setOnline(false) }} /> <span className="checkout-method-icon" aria-hidden="true">↗</span><span><strong>Giao tận nơi</strong><small>Delivery</small></span></label>
+                    <label><input type="radio" name="fulfillment" checked={mode === 'pickup'} onChange={() => { invalidateUnsentPayment(); setMode('pickup'); setOnline(false) }} /> <span className="checkout-method-icon" aria-hidden="true"><i className="bi bi-shop" /></span><span><strong>Nhận tại quầy</strong><small>Click & Collect</small></span></label>
+                    <label><input type="radio" name="fulfillment" checked={mode === 'delivery'} onChange={() => { invalidateUnsentPayment(); setMode('delivery'); setOnline(false) }} /> <span className="checkout-method-icon" aria-hidden="true"><i className="bi bi-truck" /></span><span><strong>Giao tận nơi</strong><small>Delivery</small></span></label>
                   </div>
                 </fieldset>
                 <h2 className="checkout-form-card__section-title">2. Thông tin người nhận</h2>
@@ -812,7 +812,7 @@ function AccountCheckout() {
 
                 <label className="checkout-form-card__cod-card checkout-payment-option">
                   <input type="radio" name="payment" checked={!online} onChange={() => { invalidateUnsentPayment(); setOnline(false) }} />
-                  <span className="checkout-form-card__cod-card-icon" aria-hidden="true">▣</span>
+                  <span className="checkout-form-card__cod-card-icon" aria-hidden="true"><svg width="26" height="20" viewBox="0 0 48 32" fill="none" focusable="false"><path d="M2.5 6C10 1 17 1 24 5C31 9 38 9 45.5 5V26C38 30 31 30 24 26C17 22 10 22 2.5 27Z" fill="currentColor" fillOpacity=".2" stroke="currentColor" strokeWidth="3" strokeLinejoin="round" /><path d="M3 6C7 4 10 3 13 3C13 8 9 11 3 11ZM45 5V12C41 13 38 10 37 8C40 7 43 6 45 5ZM3 20C8 18 12 19 14 23C10 24 6 25 3 27ZM45 20V26C40 28 36 29 34 28C34 23 40 21 45 20Z" fill="currentColor" /><ellipse cx="24" cy="15.5" rx="8.2" ry="11" fill="currentColor" /><path d="M27.5 10.5C26.5 9.3 25.3 9 24 9C22 9 20.5 10.2 20.5 12C20.5 14.2 22.4 14.8 24.3 15.5C26.3 16.2 27.6 17.1 27.6 19C27.6 21 25.8 22.2 23.7 22.2C22 22.2 20.5 21.6 19.8 20.3M24 7V24" fill="none" stroke="#fff" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" /></svg></span>
                   <span>
                     <span className="checkout-form-card__cod-card-label">{mode === 'pickup' ? 'Thanh toán tại quầy' : 'Thanh toán khi nhận hàng (COD)'}</span>
                     <span className="checkout-form-card__cod-card-sublabel">Không thu tiền thật</span>
@@ -820,7 +820,7 @@ function AccountCheckout() {
                 </label>
                 <label className="checkout-form-card__cod-card checkout-payment-option">
                   <input type="radio" name="payment" checked={online} onChange={() => setOnline(true)} />
-                  <span className="checkout-form-card__cod-card-icon" aria-hidden="true">▦</span>
+                  <span className="checkout-form-card__cod-card-icon" aria-hidden="true"><i className="fa-solid fa-qrcode" /></span>
                   <span><strong>Thanh toán online</strong><small className="checkout-form-card__cod-card-sublabel">Quét mã QR · Mô phỏng</small></span>
                 </label>
                 {paymentDraft?.submittedAt && !paymentDraft.reviewRequired && <p role="status">
